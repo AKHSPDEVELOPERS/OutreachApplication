@@ -6,7 +6,7 @@
     android:id="@+id/dashboardLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HomePage_Activity">
+    tools:context=".DashboardActivities.HomePage_Activity">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -16,7 +16,7 @@
         <RelativeLayout
             android:id="@+id/rl_home_top"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="@dimen/_45sdp"
             android:layout_alignParentTop="true">
 
             <RelativeLayout
@@ -33,7 +33,7 @@
                     android:layout_centerInParent="true"
                     android:text="Dashboard"
                     android:textColor="@color/color_white"
-                    android:textSize="@dimen/_15sdp"
+                    android:textSize="@dimen/_16sdp"
                     android:textStyle="bold" />
 
             </RelativeLayout>

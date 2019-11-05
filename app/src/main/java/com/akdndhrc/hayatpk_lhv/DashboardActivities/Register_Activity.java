@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.DashboardActivities;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -6,7 +6,6 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.support.design.widget.Snackbar;
 import android.text.Editable;
@@ -14,18 +13,18 @@ import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Switch;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.R;
+import com.akdndhrc.hayatpk_lhv.Utils;
 
 import net.sqlcipher.database.SQLiteDatabase;
 

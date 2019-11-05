@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.MotherAHSActivities;
 
 import android.content.Context;
 import android.content.Intent;
@@ -11,22 +11,23 @@ import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ListView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
-import com.akdndhrc.hayatpk_lhv.Adapter.Adt_ChildOPDRecordList;
+import com.akdndhrc.hayatpk_lhv.Adapter.Adt_MotherAHSRecordList;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.R;
 
 import net.sqlcipher.database.SQLiteDatabase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class Child_OPDRecordList_Activity extends AppCompatActivity {
+public class Mother_AHSRecordList_Activity extends AppCompatActivity {
 
-    Context ctx = Child_OPDRecordList_Activity.this;
+    Context ctx = Mother_AHSRecordList_Activity.this;
 
     TextView txt_age, txt_naam;
     ListView lv;
@@ -34,23 +35,23 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
 
 
     ArrayList<HashMap<String, String>> hashMapArrayList = new ArrayList<HashMap<String, String>>();
-    Adt_ChildOPDRecordList adt;
+    Adt_MotherAHSRecordList adt;
 
     ImageView iv_navigation_drawer, iv_home, image_gender;
-    String child_uid, child_name, child_age, child_gender;
+    String mother_uid, mother_name, mother_age;
     String[][] mData;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_child_opd_record_list);
+        setContentView(R.layout.activity_mother_ahs_record_list);
 
-        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_OPDRecordList_Activity.class));
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Mother_AHSRecordList_Activity.class));
 
-        child_uid = getIntent().getExtras().getString("u_id");
-        child_name = getIntent().getExtras().getString("child_name");
-        child_age = getIntent().getExtras().getString("child_age");
-        child_gender = getIntent().getExtras().getString("child_gender");
+        mother_uid = getIntent().getExtras().getString("u_id");
+        mother_name = getIntent().getExtras().getString("mother_name");
+        mother_age = getIntent().getExtras().getString("mother_age");
+
 
         //ListView
         lv = findViewById(R.id.lv);
@@ -59,8 +60,8 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
         txt_age = findViewById(R.id.txt_age);
         txt_naam = findViewById(R.id.txt_naam);
 
-        txt_naam.setText(child_name);
-        txt_age.setText(child_age);
+        txt_naam.setText(mother_name);
+        txt_age.setText(mother_age);
 
 
         //ImageView
@@ -70,12 +71,6 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
 
         image_gender = findViewById(R.id.image_gender);
 
-        if (child_gender.equalsIgnoreCase("0")) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.pink_color));
-            }
-
-        }
 
         //Button
         btn_addform = findViewById(R.id.btn_addform);
@@ -102,9 +97,9 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(ctx, OPD_Activity.class);
-                intent.putExtra("u_id", child_uid);
-                intent.putExtra("type", "belowTwo");
+                Intent intent = new Intent(ctx, Mother_AHSForm_Activity.class);
+                intent.putExtra("u_id", mother_uid);
+
                 startActivity(intent);
             }
         });
@@ -113,12 +108,11 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-             /*   Intent newIntent = new Intent(ctx, Child_NashoNumaFormLive_Activity.class);
-                newIntent.putExtra("u_id", child_uid);
+                Intent newIntent = new Intent(ctx, Mother_AHSFormView_Activity.class);
+                newIntent.putExtra("u_id", mother_uid);
                 newIntent.putExtra("record_date", mData[position][0]);
                 newIntent.putExtra("added_on", mData[position][1]);
-                newIntent.putExtra("temp_value", "0");
-                startActivity(newIntent);*/
+                startActivity(newIntent);
 
                 Log.d("000777", "record_date" + mData[position][0]);
                 Log.d("000777", "added_on" + mData[position][1]);
@@ -135,13 +129,13 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
 
         try {
 
-            Lister ls = new Lister(Child_OPDRecordList_Activity.this);
+            Lister ls = new Lister(Mother_AHSRecordList_Activity.this);
             SQLiteDatabase.loadLibs(ctx);
             ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
 
 
-            mData = ls.executeReader("Select record_date,added_on from OPD where member_uid = '" + child_uid + "'");
-            Log.d("000555","Child OPD Data LEN: "+ String.valueOf(mData.length));
+            mData = ls.executeReader("Select record_date,added_on from AHS where member_uid = '" + mother_uid + "'");
+            Log.d("000777","Mother AHS Data LEN: "+ String.valueOf(mData.length));
 
             HashMap<String, String> map;
             for (int i = 0; i < mData.length; i++) {
@@ -152,12 +146,12 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
                 hashMapArrayList.add(map);
             }
 
-            adt = new Adt_ChildOPDRecordList(ctx, hashMapArrayList);
+            adt = new Adt_MotherAHSRecordList(ctx, hashMapArrayList);
             adt.notifyDataSetChanged();
             lv.setAdapter(adt);
 
         } catch (Exception e) {
-            Log.d("000555", "Error: " + e.getMessage());
+            Log.d("000777", "Error: " + e.getMessage());
             Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
 
         }

@@ -27,11 +27,8 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
-
-import net.sqlcipher.database.SQLiteDatabase;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
 
 import org.jsoup.Jsoup;
 

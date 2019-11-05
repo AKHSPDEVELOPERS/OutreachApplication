@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildOPDActivities;
 
 import android.app.Activity;
 import android.content.Context;
@@ -18,6 +18,11 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.NothingSelectedSpinnerAdapter;
+import com.akdndhrc.hayatpk_lhv.R;
+import com.akdndhrc.hayatpk_lhv.Utils;
 
 import net.sqlcipher.database.SQLiteDatabase;
 
@@ -25,11 +30,10 @@ import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.UUID;
 
-public class OPD_Activity extends Activity {
+public class Child_OPDForm_Activity extends Activity {
 
-    Context ctx = OPD_Activity.this;
+    Context ctx = Child_OPDForm_Activity.this;
 
     EditText et_PatientCondition, et_TreatmentGiven;
     Spinner spMorbidity, spReferred, spFacilityName, spReferralReason;
@@ -44,13 +48,12 @@ public class OPD_Activity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_opd);
+        setContentView(R.layout.activity_child_opd_activity);
 
-        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, OPD_Activity.class));
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_OPDForm_Activity.class));
 
 
         child_uid = getIntent().getExtras().getString("u_id");
-        type = getIntent().getExtras().getString("type");
 
         SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd");
         final Calendar c = Calendar.getInstance();
@@ -157,7 +160,7 @@ public class OPD_Activity extends Activity {
                 }
 
                 try {
-                    Lister ls = new Lister(OPD_Activity.this);
+                    Lister ls = new Lister(Child_OPDForm_Activity.this);
                     SQLiteDatabase.loadLibs(ctx);
                     ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
                     
@@ -170,7 +173,6 @@ public class OPD_Activity extends Activity {
                     JSONObject jobj = new JSONObject();
                     jobj.put("lat", "" + String.valueOf(latitude));
                     jobj.put("lng", "" + String.valueOf(longitude));
-                    jobj.put("type", "" + type);
                     jobj.put("spMorbidity", "" + String.valueOf(spMorbidity.getSelectedItem()));
                     jobj.put("spMorbidity_pos", "" + String.valueOf(spMorbidity.getSelectedItemPosition() - 1));
                     jobj.put("spReferred", "" + String.valueOf(spReferred.getSelectedItem()));
@@ -205,7 +207,7 @@ public class OPD_Activity extends Activity {
                     Log.d("000666", "Query: " + ans1);
                     Log.d("000666", "OPD Data: " + res.toString());
 
-                    Toast.makeText(OPD_Activity.this, "Data Saved", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Child_OPDForm_Activity.this, "Data Saved", Toast.LENGTH_SHORT).show();
 
                 } catch (Exception e) {
                     Log.d("000666", "OPD Err: " + e.getMessage());

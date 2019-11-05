@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.ChildDashboardActivities;
 
 import android.content.Context;
 import android.content.Intent;
@@ -9,12 +9,15 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildOPDActivities.Child_OPDRecordList_Activity;
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildSHSActivities.Child_SHSRecordList_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.R;
 
 import net.sqlcipher.database.SQLiteDatabase;
 
@@ -101,7 +104,7 @@ public class Child_Dashboard_Activity extends AppCompatActivity implements View.
              break;
 
             case R.id.rl_SHS:
-                Intent intent1 = new Intent(ctx, SHS_Activity.class);
+                Intent intent1 = new Intent(ctx, Child_SHSRecordList_Activity.class);
                 intent1.putExtra("u_id", child_uid);
                 intent1.putExtra("child_name", child_name);
                 intent1.putExtra("child_age", child_age);
@@ -111,11 +114,8 @@ public class Child_Dashboard_Activity extends AppCompatActivity implements View.
 
             case R.id.rl_Profile:
 
-                Intent intent2 = new Intent(ctx, OPD_Activity.class);
+                Intent intent2 = new Intent(ctx, Child_Profile_Activity.class);
                 intent2.putExtra("u_id", child_uid);
-                intent2.putExtra("child_name", child_name);
-                intent2.putExtra("child_age", child_age);
-                intent2.putExtra("child_gender", child_gender);
                 startActivity(intent2);
                 break;
 

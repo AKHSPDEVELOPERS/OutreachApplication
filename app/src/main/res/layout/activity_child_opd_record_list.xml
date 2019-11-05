@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Child_OPDRecordList_Activity">
+    tools:context=".ChildDashboardActivities.ChildOPDActivities.Child_OPDRecordList_Activity">
 
     <RelativeLayout
         android:layout_width="match_parent"

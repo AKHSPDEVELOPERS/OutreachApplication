@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.MotherDashboardActivities;
 
 import android.content.Context;
 import android.content.Intent;
@@ -8,11 +8,16 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.MotherAHSActivities.Mother_AHSForm_Activity;
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildOPDActivities.Child_OPDForm_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.MotherAHSActivities.Mother_AHSRecordList_Activity;
+import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.MotherOPDActivities.Mother_OPDRecordList_Activity;
+import com.akdndhrc.hayatpk_lhv.R;
 
 import net.sqlcipher.database.SQLiteDatabase;
 
@@ -82,7 +87,7 @@ public class Mother_Dashboard_Activity extends AppCompatActivity implements View
 
 
             case R.id.rl_OPD:
-                Intent intent = new Intent(ctx, OPD_Activity.class);
+                Intent intent = new Intent(ctx, Mother_OPDRecordList_Activity.class);
                 intent.putExtra("u_id", mother_uid);
                 intent.putExtra("mother_name", mother_name);
                 intent.putExtra("mother_age", mother_age);
@@ -91,7 +96,7 @@ public class Mother_Dashboard_Activity extends AppCompatActivity implements View
                 break;
 
             case R.id.rl_AHS:
-                Intent intent1 = new Intent(ctx, AHS_Activity.class);
+                Intent intent1 = new Intent(ctx, Mother_AHSRecordList_Activity.class);
                 intent1.putExtra("u_id", mother_uid);
                 intent1.putExtra("mother_name", mother_name);
                 intent1.putExtra("mother_age", mother_age);
@@ -101,11 +106,8 @@ public class Mother_Dashboard_Activity extends AppCompatActivity implements View
 
             case R.id.rl_Profile:
 
-                Intent intent2 = new Intent(ctx, OPD_Activity.class);
+                Intent intent2 = new Intent(ctx, Mother_Profile_Activity.class);
                 intent2.putExtra("u_id", mother_uid);
-                intent2.putExtra("mother_name", mother_name);
-                intent2.putExtra("mother_age", mother_age);
-
                 startActivity(intent2);
                 break;
 

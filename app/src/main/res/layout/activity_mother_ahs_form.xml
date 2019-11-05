@@ -5,7 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".OPD_Activity">
+    tools:context=".MotherDashboardActivities.MotherAHSActivities.Mother_AHSForm_Activity">
+
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,8 +33,10 @@
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
                     android:layout_centerInParent="true"
-                    android:text="OutPatient Department"
+                    android:text="Adult Health Screening"
+                    android:maxLines="1"
                     android:textColor="@color/color_white"
+                    android:ellipsize="end"
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
 
@@ -121,25 +124,20 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_PatientCondition_txt"
+                        android:text="@string/ahs_BMI_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <EditText
-                        android:id="@+id/et_PatientCondition"
+                        android:id="@+id/et_BMI"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:inputType="textCapSentences|textMultiLine"
-                        android:isScrollContainer="true"
-                        android:padding="@dimen/_10sdp"
-                        android:scrollIndicators="right"
-                        android:scrollbarSize="@dimen/_1sdp"
-                        android:scrollbarThumbVertical="@color/dark_blue_color"
-                        android:scrollbars="vertical"
-                        android:singleLine="false"
+                        android:inputType="numberDecimal"
+                        android:padding="@dimen/_5sdp"
+                        android:singleLine="true"
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
 
@@ -148,25 +146,20 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_TreatmentGiven_txt"
+                        android:text="@string/ahs_BP_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <EditText
-                        android:id="@+id/et_TreatmentGiven"
+                        android:id="@+id/et_BP"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:inputType="textCapSentences|textMultiLine"
-                        android:isScrollContainer="true"
-                        android:padding="@dimen/_10sdp"
-                        android:scrollIndicators="right"
-                        android:scrollbarSize="@dimen/_1sdp"
-                        android:scrollbarThumbVertical="@color/dark_blue_color"
-                        android:scrollbars="vertical"
-                        android:singleLine="false"
+                        android:inputType="number"
+                        android:padding="@dimen/_5sdp"
+                        android:singleLine="true"
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
 
@@ -175,25 +168,67 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_Morbidity_txt"
+                        android:text="@string/ahs_BloodGlucoseLevel_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
-
-                    <Spinner
-                        android:id="@+id/spMorbidity"
+                    <EditText
+                        android:id="@+id/et_BloodGlucoseLevel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:padding="@dimen/_10sdp" />
-
+                        android:inputType="number"
+                        android:padding="@dimen/_5sdp"
+                        android:singleLine="true"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_Referred_txt"
+                        android:text="@string/ahs_CholesterolLevel_txt"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <EditText
+                        android:id="@+id/et_CholesterolLevel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:inputType="numberDecimal"
+                        android:padding="@dimen/_5sdp"
+                        android:singleLine="true"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:text="@string/ahs_HBLevel_txt"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <EditText
+                        android:id="@+id/et_HBLevel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:inputType="numberDecimal"
+                        android:padding="@dimen/_5sdp"
+                        android:singleLine="true"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:text="@string/ahs_Referred_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -204,7 +239,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:padding="@dimen/_10sdp" />
+                        android:paddingBottom="13dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:paddingTop="13dp" />
 
 
                     <LinearLayout
@@ -218,7 +256,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/opd_FacilityName_txt"
+                            android:text="@string/ahs_FacilityName_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
 
@@ -229,7 +267,10 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:background="@drawable/edittext_background_layout"
-                            android:padding="@dimen/_10sdp" />
+                            android:paddingBottom="13dp"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:paddingTop="13dp" />
 
                     </LinearLayout>
 
@@ -237,7 +278,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_ReasonOfReferral_txt"
+                        android:text="@string/ahs_ReasonOfReferral_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -247,16 +288,18 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:padding="@dimen/_10sdp"
                         android:background="@drawable/edittext_background_layout"
-                       />
+                        android:paddingBottom="13dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:paddingTop="13dp" />
 
                     <Button
                         android:id="@+id/btn_submit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_50sdp"
+                        android:layout_marginTop="@dimen/_30sdp"
                         android:background="@drawable/login_button_shape_layout"
                         android:text="Submit"
                         android:textAllCaps="false"

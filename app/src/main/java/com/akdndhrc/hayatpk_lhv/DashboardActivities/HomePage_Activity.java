@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.DashboardActivities;
 
 import android.app.Activity;
 import android.content.Context;
@@ -15,11 +15,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.Adapter.Adt_ExpandableList;
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.Child_Dashboard_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.Mother_Dashboard_Activity;
+import com.akdndhrc.hayatpk_lhv.R;
 
 import net.sqlcipher.database.SQLiteDatabase;
-
-import org.json.JSONObject;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -29,7 +31,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
-import static com.akdndhrc.hayatpk_lhv.Register_Activity.var_registerform;
+import static com.akdndhrc.hayatpk_lhv.DashboardActivities.Register_Activity.var_registerform;
 
 
 public class HomePage_Activity extends Activity {
@@ -116,6 +118,14 @@ public class HomePage_Activity extends Activity {
             }
         });
 
+        iv_searchvillage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(ctx, SearchVillages_Activity.class);
+                startActivity(intent);
+            }
+        });
+
         prepareListData();
 
         expListView.setOnChildClickListener(new ExpandableListView.OnChildClickListener() {
@@ -165,7 +175,7 @@ public class HomePage_Activity extends Activity {
 
             //Women age from Fourteen to 48
             String[][] mData_count_mother = ls.executeReader("Select count(*) from REGISTRATION where gender = '0' AND age >= 15 and age <=49");
-            listDataHeader.add("Women between 15 to 49 age" + "@" + mData_count_mother[0][0]);
+            listDataHeader.add("Women Between 15 To 49 Age" + "@" + mData_count_mother[0][0]);
             Log.d("000654", "MotherCount: " + mData_count_mother[0][0]);
             mDatafemale = ls.executeReader("Select *from REGISTRATION where gender = '0' AND age >= 15 and age <=49 ORDER BY added_on DESC ");
 
@@ -186,10 +196,10 @@ public class HomePage_Activity extends Activity {
 
 
             //Children under age two
-            String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where age < 3");
+            String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where age <= 12");
             Log.d("000654", "ChildCount: " + mData_count_child[0][0]);
-            listDataHeader.add("Children under 2 years" + "@" + mData_count_child[0][0]);
-            mDatachild = ls.executeReader("Select *from REGISTRATION where age < 3 ORDER BY added_on DESC ");
+            listDataHeader.add("Children Under 12 Years" + "@" + mData_count_child[0][0]);
+            mDatachild = ls.executeReader("Select *from REGISTRATION where age <= 12 ORDER BY added_on DESC ");
 
             if (mDatachild != null) {
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".SHS_Activity">
-
+    tools:context=".MotherDashboardActivities.MotherOPDActivities.Mother_OPDForm_Activity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,10 +32,8 @@
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
                     android:layout_centerInParent="true"
-                    android:text="School Health Screening"
-                    android:maxLines="1"
+                    android:text="OutPatient Department"
                     android:textColor="@color/color_white"
-                    android:ellipsize="end"
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
 
@@ -123,103 +121,90 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/shs_BMI_txt"
+                        android:text="@string/opd_PatientCondition_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <EditText
-                        android:id="@+id/et_BMI"
+                        android:id="@+id/et_PatientCondition"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:inputType="numberDecimal"
-                        android:padding="@dimen/_5sdp"
-                        android:singleLine="true"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:isScrollContainer="true"
+                        android:padding="@dimen/_10sdp"
+                        android:scrollIndicators="right"
+                        android:scrollbarSize="@dimen/_1sdp"
+                        android:scrollbarThumbVertical="@color/dark_blue_color"
+                        android:scrollbars="vertical"
+                        android:singleLine="false"
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
 
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/shs_ProblemIdentified_txt"
+                        android:text="@string/opd_TreatmentGiven_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
-                    <Spinner
-                        android:id="@+id/sp_ProblemIdentified"
+                    <EditText
+                        android:id="@+id/et_TreatmentGiven"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:paddingBottom="13dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:paddingTop="13dp" />
-
-
-                    <LinearLayout
-                        android:id="@+id/ll_WhatProblem"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/shs_WhatProblem_txt"
-                            android:textColor="@color/dark_blue_color"
-                            android:textSize="@dimen/_12sdp" />
-
-
-                        <ListView
-                            android:visibility="gone"
-                            android:listSelector="@android:color/transparent"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                           android:id="@+id/lv"
-                            />
-
-
-                        <Spinner
-
-                            android:id="@+id/sp_WhatProblem"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:background="@drawable/edittext_background_layout"
-                            android:paddingBottom="13dp"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:paddingTop="13dp" />
-
-                    </LinearLayout>
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:isScrollContainer="true"
+                        android:padding="@dimen/_10sdp"
+                        android:scrollIndicators="right"
+                        android:scrollbarSize="@dimen/_1sdp"
+                        android:scrollbarThumbVertical="@color/dark_blue_color"
+                        android:scrollbars="vertical"
+                        android:singleLine="false"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
 
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/shs_Referred_txt"
+                        android:text="@string/opd_Morbidity_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <Spinner
-                        android:id="@+id/sp_Referred"
+                        android:id="@+id/spMorbidity"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:paddingBottom="13dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:paddingTop="13dp" />
+                        android:padding="@dimen/_10sdp" />
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:text="@string/opd_Referred_txt"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+
+                    <Spinner
+                        android:id="@+id/spReferred"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp" />
 
 
                     <LinearLayout
@@ -233,21 +218,18 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/shs_FacilityName_txt"
+                            android:text="@string/opd_FacilityName_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
 
 
                         <Spinner
-                            android:id="@+id/sp_FacilityName"
+                            android:id="@+id/spFacilityName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:background="@drawable/edittext_background_layout"
-                            android:paddingBottom="13dp"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:paddingTop="13dp" />
+                            android:padding="@dimen/_10sdp" />
 
                     </LinearLayout>
 
@@ -255,21 +237,19 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/shs_ReasonOfReferral_txt"
+                        android:text="@string/opd_ReasonOfReferral_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <Spinner
-                        android:id="@+id/sp_ReferralReason"
+                        android:id="@+id/spReferralReason"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:padding="@dimen/_10sdp"
                         android:background="@drawable/edittext_background_layout"
-                        android:paddingBottom="13dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:paddingTop="13dp" />
+                       />
 
                     <Button
                         android:id="@+id/btn_submit"
@@ -293,5 +273,6 @@
         </com.github.captain_miao.optroundcardview.OptRoundCardView>
 
     </LinearLayout>
+
 
 </android.support.constraint.ConstraintLayout>

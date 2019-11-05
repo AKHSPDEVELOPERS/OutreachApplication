@@ -23,10 +23,7 @@
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
 
     <uses-feature android:name="android.hardware.camera.autofocus" />
-    <uses-feature android:name="android.hardware.location.gps" />
-
-    <!-- Permission: Allow Connect to Internet -->
-
+    <uses-feature android:name="android.hardware.location.gps" /> <!-- Permission: Allow Connect to Internet -->
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
 
     <uses-feature
@@ -45,11 +42,11 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning">
+        <activity android:name=".DashboardActivities.SearchVillages_Activity"></activity>
 
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
-
 
         <activity
             android:name=".Login_Activity"
@@ -62,52 +59,93 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-
-        <activity android:name=".HomePage_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-
-        <activity android:name=".Register_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-
-        <activity android:name=".OPD_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-
-        <activity android:name=".AHS_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-
-        <activity android:name=".SHS_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-
-        <activity android:name=".Register_QRCode_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait" />
-
-        <activity android:name=".Child_Dashboard_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait" />
-
-        <activity android:name=".Mother_Dashboard_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait" />
-
         <activity
-            android:name=".Child_OPDRecordList_Activity"
+            android:name=".DashboardActivities.HomePage_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".DashboardActivities.Register_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".DashboardActivities.Register_QRCode_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" /> <!-- Child Dashboard Activities -->
+        <activity
+            android:name=".ChildDashboardActivities.Child_Dashboard_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ChildDashboardActivities.ChildOPDActivities.Child_OPDRecordList_Activity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustPan" />
-
-
+        <activity
+            android:name=".ChildDashboardActivities.ChildOPDActivities.Child_OPDForm_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ChildDashboardActivities.ChildOPDActivities.Child_OPDFormView_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ChildDashboardActivities.ChildSHSActivities.Child_SHSRecordList_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustPan" />
+        <activity
+            android:name=".ChildDashboardActivities.ChildSHSActivities.Child_SHSForm_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ChildDashboardActivities.Child_Profile_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" /> <!-- Mother Dashboard Activities -->
+        <activity
+            android:name=".MotherDashboardActivities.Mother_Dashboard_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherOPDActivities.Mother_OPDRecordList_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustPan" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherOPDActivities.Mother_OPDForm_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherOPDActivities.Mother_OPDFormView_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherAHSActivities.Mother_AHSRecordList_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustPan" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherAHSActivities.Mother_AHSForm_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".MotherDashboardActivities.MotherAHSActivities.Mother_AHSFormView_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".MotherDashboardActivities.Mother_Profile_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
     </application>
 
 </manifest>

@@ -1,11 +1,11 @@
-package com.akdndhrc.hayatpk_lhv;
+package com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildSHSActivities;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.support.design.widget.Snackbar;
 import android.support.v7.app.AppCompatActivity;
-import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -19,7 +19,13 @@ import android.widget.SimpleAdapter;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.ChildOPDActivities.Child_OPDForm_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.NothingSelectedSpinnerAdapter;
+import com.akdndhrc.hayatpk_lhv.R;
+import com.akdndhrc.hayatpk_lhv.Utils;
 import com.rey.material.widget.CheckBox;
 
 import net.sqlcipher.database.SQLiteDatabase;
@@ -31,10 +37,10 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 
-public class SHS_Activity extends AppCompatActivity {
+public class Child_SHSFormView_Activity extends AppCompatActivity {
 
 
-    Context ctx = SHS_Activity.this;
+    Context ctx = Child_SHSFormView_Activity.this;
 
     EditText et_BMI;
     Spinner sp_ProblemIdentified,sp_WhatProblem, sp_Referred, sp_FacilityName, sp_ReferralReason;
@@ -54,12 +60,12 @@ public class SHS_Activity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_shs);
+        setContentView(R.layout.activity_child_shs_form);
 
-        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, SHS_Activity.class));
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_SHSFormView_Activity.class));
 
 
-        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, OPD_Activity.class));
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_OPDForm_Activity.class));
 
 
         child_uid = getIntent().getExtras().getString("u_id");
@@ -189,7 +195,7 @@ public class SHS_Activity extends AppCompatActivity {
                 }
 
                 try {
-                    Lister ls = new Lister(SHS_Activity.this);
+                    Lister ls = new Lister(Child_SHSFormView_Activity.this);
                     SQLiteDatabase.loadLibs(ctx);
                     ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
 
@@ -237,7 +243,7 @@ public class SHS_Activity extends AppCompatActivity {
                     Log.d("000777", "Query: " + ans1);
                     Log.d("000777", "SHS Data: " + res.toString());
 
-                    Toast.makeText(SHS_Activity.this, "Data Saved", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Child_SHSFormView_Activity.this, "Data Saved", Toast.LENGTH_SHORT).show();
 
                 } catch (Exception e) {
                     Log.d("000777", "OPD Err: " + e.getMessage());
@@ -408,6 +414,7 @@ public class SHS_Activity extends AppCompatActivity {
         }
 
     }
+
 
     @Override
     public void onBackPressed() {
