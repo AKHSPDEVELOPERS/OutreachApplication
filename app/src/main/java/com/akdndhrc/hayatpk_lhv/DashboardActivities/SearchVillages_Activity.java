@@ -1,12 +1,14 @@
 package com.akdndhrc.hayatpk_lhv.DashboardActivities;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.AsyncTask;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
@@ -14,8 +16,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.Adapter.Adt_SearchVillages;
+import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.Child_Dashboard_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.MaleProfile_Activity;
+import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.Mother_Dashboard_Activity;
 import com.akdndhrc.hayatpk_lhv.R;
 import com.akdndhrc.hayatpk_lhv.Utils;
 
@@ -34,6 +39,7 @@ public class SearchVillages_Activity extends AppCompatActivity {
 
     Adt_SearchVillages adt;
     ListView lv;
+    ImageView iv_home;
     ArrayList<HashMap<String, String>> hashMapArrayList = new ArrayList<HashMap<String, String>>();
     String[][] mData_search;
 
@@ -41,6 +47,7 @@ public class SearchVillages_Activity extends AppCompatActivity {
     TextView tv_record;
     LinearLayout ll_listview, ll_pbProgress;
     String temp_var = "null";
+
 
 
     @Override
@@ -53,6 +60,8 @@ public class SearchVillages_Activity extends AppCompatActivity {
 
         temp_var = "0";
 
+        //ImageView
+        iv_home = findViewById(R.id.iv_home);
 
         //ListView
         lv = findViewById(R.id.lv);
@@ -68,6 +77,19 @@ public class SearchVillages_Activity extends AppCompatActivity {
         ll_pbProgress = findViewById(R.id.ll_pbProgress);
 
 
+        iv_home.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent newIntent = new Intent(ctx, HomePage_Activity.class);
+                newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(newIntent);
+            }
+        });
+
+
+
+
 
         ///////////////////////Select Villagesssss ////////////////////////////////////
         try {
@@ -77,7 +99,14 @@ public class SearchVillages_Activity extends AppCompatActivity {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
-                    SearchQueryData(spVillage.getSelectedItem().toString());
+                    if (spVillage.getSelectedItemPosition()==0)
+                    {
+                        Log.d("000321", "SPVILLAGE IF !!!!!!!!");
+                    }
+                    else{
+                       // Toast.makeText(ctx, "1", Toast.LENGTH_SHORT).show();
+                        SearchQueryData(spVillage.getSelectedItem().toString());
+                    }
                 }
 
                 @Override
@@ -86,13 +115,41 @@ public class SearchVillages_Activity extends AppCompatActivity {
 
             });
         } catch (Exception e) {
-            Log.d("000111", "Error Village:  " + e.getMessage());
+            Log.d("000321", "Error Village:  " + e.getMessage());
         }
 
 
         adt = new Adt_SearchVillages(ctx, hashMapArrayList);
         lv.setAdapter(adt);
         new Task().execute();
+
+        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+
+                if (Integer.parseInt(mData_search[position][2]) <= 12) {
+                    Intent intent = new Intent(ctx, Child_Dashboard_Activity.class);
+                    intent.putExtra("u_id", mData_search[position][4]);
+                    intent.putExtra("child_gender", mData_search[position][3]);
+                    startActivity(intent);
+                } else {
+                    if (mData_search[position][3].equalsIgnoreCase("0")) {
+                        Intent intent = new Intent(ctx, Mother_Dashboard_Activity.class);
+                        intent.putExtra("mother_name", mData_search[position][0]);
+                        intent.putExtra("u_id", mData_search[position][4]);
+                        startActivity(intent);
+                    } else if (mData_search[position][3].equalsIgnoreCase("1")) {
+                        Intent intent = new Intent(ctx, MaleProfile_Activity.class);
+                        intent.putExtra("u_id", mData_search[position][4]);
+                        startActivity(intent);
+                    } else {
+                        Toast.makeText(ctx, "Something wrong !!!", Toast.LENGTH_SHORT).show();
+                    }
+
+                }
+            }
+        });
+
 
     }
 
@@ -107,13 +164,15 @@ public class SearchVillages_Activity extends AppCompatActivity {
             ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
 
 
-            mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender from REGISTRATION t1  " +
+            mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender,t1.member_uid from REGISTRATION t1  " +
                     "INNER JOIN VILLAGES t2 ON t1.village_id = t2.uid " +
                     "WHERE t2.name = '" + query + "' ");
 
             Log.d("000321", "SearchQueryData LEN: " + String.valueOf(mData_search.length));
 
-            temp_var = "1";
+            if (mData_search != null) {
+
+                tv_record.setVisibility(View.GONE);
 
             HashMap<String, String> map;
             for (int i = 0; i < mData_search.length; i++) {
@@ -136,10 +195,16 @@ public class SearchVillages_Activity extends AppCompatActivity {
                 }
 
                 hashMapArrayList.add(map);
+                adt.notifyDataSetChanged();
             }
 
-
+            } else {
+                adt.notifyDataSetChanged();
+            }
         } catch (Exception e) {
+            adt.notifyDataSetChanged();
+            tv_record.setText("No record found for "+spVillage.getSelectedItem().toString());
+            tv_record.setVisibility(View.VISIBLE);
             Log.d("000321", "Error: " + e.getMessage());
 
         }
@@ -155,10 +220,9 @@ public class SearchVillages_Activity extends AppCompatActivity {
             SQLiteDatabase.loadLibs(ctx);
             ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
 
-
-            mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender from REGISTRATION t1  " +
+            mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender,t1.member_uid from REGISTRATION t1  " +
                     "INNER JOIN VILLAGES t2 ON t1.village_id = t2.uid " +
-                    "ORDER BY UPPER(t1.name)");
+                    "ORDER BY UPPER(t2.name)");
 
             Log.d("000321", "ONRESUME LEN: " + String.valueOf(mData_search.length));
 
@@ -207,7 +271,7 @@ public class SearchVillages_Activity extends AppCompatActivity {
         protected Boolean doInBackground(String... params) {
             try {
                 Log.d("000321", "ON BACkGROUND: ");
-               SearchQueryData(spVillage.getSelectedItem().toString());
+           read_all_data();
                 Thread.sleep(1500);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -223,7 +287,7 @@ public class SearchVillages_Activity extends AppCompatActivity {
             if (temp_var.equalsIgnoreCase("1")) {
                 ll_listview.setVisibility(View.VISIBLE);
                 tv_record.setVisibility(View.GONE);
-            } else { ll_listview.setVisibility(View.VISIBLE);
+            } else {
                 tv_record.setVisibility(View.VISIBLE);
             }
 

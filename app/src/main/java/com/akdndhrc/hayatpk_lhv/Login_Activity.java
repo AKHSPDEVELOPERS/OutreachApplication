@@ -185,7 +185,7 @@ public class Login_Activity extends AppCompatActivity {
 
         try {
 
-            String folder = Environment.getExternalStorageDirectory() + File.separator + "HayatPK_LHV";
+            String folder = Environment.getExternalStorageDirectory() + File.separator + "HayatPK_LHV"+ File.separator + "Videos";
 
             File directory = new File(folder);
 
@@ -217,7 +217,7 @@ public class Login_Activity extends AppCompatActivity {
         ActivityCompat.requestPermissions(Login_Activity.this, new String[]
                 {
                         // SEND_SMS,READ_PHONE_STATE,WRITE_SYNC_SETTINGS
-                        WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, CAMERA, ACCESS_FINE_LOCATION
+                        WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, ACCESS_FINE_LOCATION
                 }, RequestPermissionCodeLogin);
 
     }
@@ -232,15 +232,15 @@ public class Login_Activity extends AppCompatActivity {
 
                     boolean WriteEXtPermission = grantResults[0] == PackageManager.PERMISSION_GRANTED;
                     boolean ReadExtPermission = grantResults[1] == PackageManager.PERMISSION_GRANTED;
-                    boolean CameraPermission = grantResults[2] == PackageManager.PERMISSION_GRANTED;
-                    boolean LocationStatePermission = grantResults[3] == PackageManager.PERMISSION_GRANTED;
+                    //boolean CameraPermission = grantResults[2] == PackageManager.PERMISSION_GRANTED;
+                    boolean LocationStatePermission = grantResults[2] == PackageManager.PERMISSION_GRANTED;
                     //  boolean RecvMSGPermission = grantResults[1] == PackageManager.PERMISSION_GRANTED;
                     // boolean ReadPhoneStatePermission = grantResults[2] == PackageManager.PERMISSION_GRANTED;
                     //  boolean WritesyncPermission = grantResults[3] == PackageManager.PERMISSION_GRANTED;
                     //  boolean CallPhoneStatePermission = grantResults[5] == PackageManager.PERMISSION_GRANTED;
                     // boolean SendSMSStatePermission = grantResults[7] == PackageManager.PERMISSION_GRANTED;
 
-                    if (WriteEXtPermission && ReadExtPermission && CameraPermission && LocationStatePermission) {
+                    if (WriteEXtPermission && ReadExtPermission  && LocationStatePermission) {
 
                         Log.d("000222", "All Permission Allowed");
 
@@ -270,7 +270,7 @@ public class Login_Activity extends AppCompatActivity {
         //  int ForthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), WRITE_SYNC_SETTINGS);
         int FifthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), WRITE_EXTERNAL_STORAGE);
         // int SixthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), CALL_PHONE);
-        int SixthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), CAMERA);
+      //  int SixthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), CAMERA);
         int SeventhPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), ACCESS_FINE_LOCATION);
         //int EigthPermissionResult = ContextCompat.checkSelfPermission(getApplicationContext(), READ_PHONE_STATE);
 
@@ -279,7 +279,7 @@ public class Login_Activity extends AppCompatActivity {
                         // ThirdPermissionResult == PackageManager.PERMISSION_GRANTED &&
                         //ForthPermissionResult == PackageManager.PERMISSION_GRANTED &&
                         FifthPermissionResult == PackageManager.PERMISSION_GRANTED &&
-                        SixthPermissionResult == PackageManager.PERMISSION_GRANTED &&
+                       // SixthPermissionResult == PackageManager.PERMISSION_GRANTED &&
                         SeventhPermissionResult == PackageManager.PERMISSION_GRANTED;
         //EigthPermissionResult == PackageManager.PERMISSION_GRANTED;
 

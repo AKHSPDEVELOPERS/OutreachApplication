@@ -16,6 +16,8 @@ import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.Adapter.Adt_ExpandableList;
 import com.akdndhrc.hayatpk_lhv.ChildDashboardActivities.Child_Dashboard_Activity;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.RegisterActivities.Register_Activity;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.VideoActivities.VideoList_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
 import com.akdndhrc.hayatpk_lhv.MotherDashboardActivities.Mother_Dashboard_Activity;
@@ -31,7 +33,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
-import static com.akdndhrc.hayatpk_lhv.DashboardActivities.Register_Activity.var_registerform;
+import static com.akdndhrc.hayatpk_lhv.DashboardActivities.RegisterActivities.Register_Activity.var_registerform;
 
 
 public class HomePage_Activity extends Activity {
@@ -114,7 +116,8 @@ public class HomePage_Activity extends Activity {
         rl_videos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(ctx, "Videos", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(ctx, VideoList_Activity.class);
+                startActivity(intent);
             }
         });
 

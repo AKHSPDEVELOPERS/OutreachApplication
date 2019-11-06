@@ -1,4 +1,4 @@
-package com.akdndhrc.hayatpk_lhv.DashboardActivities;
+package com.akdndhrc.hayatpk_lhv.DashboardActivities.RegisterActivities;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -21,6 +21,7 @@ import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
 
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
 import com.akdndhrc.hayatpk_lhv.R;

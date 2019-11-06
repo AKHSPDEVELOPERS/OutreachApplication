@@ -3,18 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.akdndhrc.hayatpk_lhv">
 
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
@@ -22,9 +15,8 @@
     <uses-permission android:name="android.permission.ACTION_MANAGE_OVERLAY_PERMISSION" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
 
-    <uses-feature android:name="android.hardware.camera.autofocus" />
     <uses-feature android:name="android.hardware.location.gps" /> <!-- Permission: Allow Connect to Internet -->
-    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -65,12 +57,12 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />
         <activity
-            android:name=".DashboardActivities.Register_Activity"
+            android:name=".DashboardActivities.RegisterActivities.Register_Activity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />
         <activity
-            android:name=".DashboardActivities.Register_QRCode_Activity"
+            android:name=".DashboardActivities.RegisterActivities.Register_QRCode_Activity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait" /> <!-- Child Dashboard Activities -->
         <activity
@@ -146,6 +138,18 @@
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />
+
+        <activity
+            android:name=".DashboardActivities.VideoActivities.VideoList_Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustPan" />
+        <activity
+            android:name=".DashboardActivities.VideoActivities.VideoPlay_Activity"
+            android:launchMode="singleTask"
+            android:theme="@style/fullscreen_theme"
+            android:screenOrientation="landscape" />
+
     </application>
 
 </manifest>

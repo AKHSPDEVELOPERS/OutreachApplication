@@ -115,9 +115,9 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/_5sdp"
+                    android:layout_marginLeft="@dimen/_8sdp"
                     android:layout_marginTop="5dp"
-                    android:text="Village Name"
+                    android:text="Select Village Name"
                     android:textColor="@color/dark_blue_color"
                     android:textSize="@dimen/_12sdp" />
 
@@ -129,6 +129,8 @@
                     android:layout_marginLeft="@dimen/_5sdp"
                     android:layout_marginTop="2dp"
                     android:layout_marginRight="@dimen/_5sdp"
+                    android:scrollbarSize="@dimen/_1sdp"
+                    android:scrollbarThumbVertical="@android:color/transparent"
                     android:background="@drawable/edittext_background_layout"
                     android:padding="@dimen/_10sdp" />
 
@@ -139,7 +141,6 @@
                         android:layout_marginTop="@dimen/_5sdp"
                         android:divider="#00ffffff"
                         android:dividerHeight="1dp"
-
                         android:scrollbarSize="@dimen/_1sdp"
                         android:scrollbarThumbVertical="@color/grey_color"
                         android:scrollbars="vertical" />
@@ -151,10 +152,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
+                    android:gravity="center"
                     android:text="No record found"
                     android:textColor="@color/dark_blue_color"
-                    android:textSize="@dimen/_14sdp"
-                    android:textStyle="bold"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold|italic"
                     android:visibility="gone" />
 
 
@@ -187,9 +189,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_5sdp"
-                        android:text="Loading Data..."
+                        android:text="Loading Data.."
                         android:textColor="@color/dark_blue_color"
-                        android:textSize="@dimen/_15sdp"
+                        android:textSize="@dimen/_14sdp"
                         android:textStyle="bold|italic" />
 
                 </LinearLayout>

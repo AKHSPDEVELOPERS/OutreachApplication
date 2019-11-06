@@ -18,7 +18,7 @@ import android.widget.Switch;
 import android.widget.Toast;
 
 import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
-import com.akdndhrc.hayatpk_lhv.DashboardActivities.Register_QRCode_Activity;
+import com.akdndhrc.hayatpk_lhv.DashboardActivities.RegisterActivities.Register_QRCode_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 import com.akdndhrc.hayatpk_lhv.R;
 import com.akdndhrc.hayatpk_lhv.Utils;

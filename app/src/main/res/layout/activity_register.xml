@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DashboardActivities.Register_Activity">
+    tools:context=".DashboardActivities.RegisterActivities.Register_Activity">
 
 
     <LinearLayout

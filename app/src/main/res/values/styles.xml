@@ -72,5 +72,13 @@
     <item name="android:layout_marginRight">7dp</item>
     </style>
 
+    <!-- Base application theme. -->
+    <style name="fullscreen_theme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+
+    </style>
+
+
 </resources>
 
