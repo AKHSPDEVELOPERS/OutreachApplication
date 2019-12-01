@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MotherDashboardActivities.Mother_Dashboard_Activity">
+    tools:context=".LHV_App.MotherDashboardActivities.Mother_Dashboard_Activity">
 
     <RelativeLayout
         android:background="@drawable/bg_secarch_family_background"
@@ -29,6 +29,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/raleway_medium"
                     android:layout_centerInParent="true"
                     android:text="Profile"
                     android:textColor="@color/color_white"
@@ -112,10 +113,10 @@
                     app:cardElevation="10dp">
 
                     <ImageView
+                        android:id="@+id/image_gender"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/ic_woman_icon" />
+                        android:layout_gravity="center" />
 
                 </android.support.v7.widget.CardView>
 
@@ -141,8 +142,9 @@
                     android:layout_gravity="center_horizontal"
                     android:gravity="center_horizontal"
                     android:text="Name"
+                    android:fontFamily="@font/raleway_medium"
                     android:textColor="@color/register_khandan_text_color"
-                    android:textSize="@dimen/_16sdp" />
+                    android:textSize="@dimen/_14sdp" />
 
                 <View
                     android:layout_width="@dimen/_150sdp"
@@ -169,6 +171,7 @@
                         android:layout_weight="1"
                         android:gravity="left"
                         android:text="Age: "
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/light_grey_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -178,6 +181,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="right"
+
+                        android:fontFamily="@font/raleway_medium"
                         android:text="2 Years"
                         android:textColor="@color/register_khandan_text_color"
                         android:textSize="@dimen/_12sdp" />
@@ -190,12 +195,22 @@
         </RelativeLayout>
 
 
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_below="@+id/rl_naam"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
+            android:layout_above="@+id/ll_bottom"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:scrollbarSize="0dp"
+            android:scrollbarThumbVertical="@android:color/transparent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center_vertical"
+            android:paddingBottom="@dimen/_10sdp">
 
             <android.support.v7.widget.CardView
                 android:id="@+id/card_1"
@@ -230,6 +245,7 @@
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:text="OutPatient Department"
                         android:textColor="@color/pink_color"
+                        android:fontFamily="@font/raleway_medium"
                         android:textSize="@dimen/_16sdp" />
 
 
@@ -271,6 +287,7 @@
                         android:layout_gravity="center_vertical"
                         android:layout_marginLeft="@dimen/_10sdp"
                         android:text="Adult Health Screening"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/pink_color"
                         android:textSize="@dimen/_16sdp" />
 
@@ -293,17 +310,17 @@
                 app:cardCornerRadius="@dimen/_10sdp">
 
                 <LinearLayout
-                    android:id="@+id/rl_Profile"
+                    android:id="@+id/rl_Billing"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="@dimen/_25sdp"
                         android:layout_gravity="center_vertical"
                         android:layout_marginLeft="@dimen/_15sdp"
-                        android:src="@drawable/ic_man_icon" />
+                        android:src="@drawable/ic_coins65" />
 
 
                     <TextView
@@ -311,7 +328,8 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_marginLeft="@dimen/_15sdp"
-                        android:text="Profile"
+                        android:text="Billing"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/pink_color"
                         android:textSize="@dimen/_16sdp" />
 
@@ -320,6 +338,66 @@
 
 
             </android.support.v7.widget.CardView>
+
+
+
+        </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/ll_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/bg_bottom_rect_image"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <RelativeLayout
+                android:id="@+id/rl_Referral"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="Referral"
+                    android:fontFamily="@font/raleway_medium"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/_16sdp" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:src="@drawable/view_line" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rl_Profile"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="Profile"
+                    android:fontFamily="@font/raleway_medium"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/_16sdp" />
+
+
+            </RelativeLayout>
+
 
         </LinearLayout>
 

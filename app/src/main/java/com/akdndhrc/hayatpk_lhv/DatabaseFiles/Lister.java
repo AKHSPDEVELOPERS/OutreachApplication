@@ -1,9 +1,11 @@
 package com.akdndhrc.hayatpk_lhv.DatabaseFiles;
 
 import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
 
-import net.sqlcipher.Cursor;
-import net.sqlcipher.database.SQLiteDatabase;
+
 
 
 public class Lister {
@@ -17,12 +19,20 @@ public class Lister {
     private Helper help;
     private SQLiteDatabase sq_db;
 
-    public SQLiteDatabase createAndOpenDB(String password) {
+        public SQLiteDatabase createAndOpenDB() {
+        help = new Helper(context);
+            sq_db = help.getWritableDatabase();
+            sq_db.disableWriteAheadLogging();
+
+        return sq_db;
+    }
+
+   /* public SQLiteDatabase createAndOpenDB(String password) {
         help = new Helper(context);
         sq_db = help.getWritableDatabase(password);
 
         return sq_db;
-    }
+    }*/
 
     public boolean executeNonQuery(String command) {
         try {

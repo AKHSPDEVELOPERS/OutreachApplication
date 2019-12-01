@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DashboardActivities.SearchActivities.Search_Activity">
+    android:id="@+id/search_activity"
+    tools:context=".LHV_App.DashboardActivities.SearchActivities.Search_Activity">
 
 
     <RelativeLayout
@@ -28,9 +29,10 @@
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
                     android:layout_centerInParent="true"
+                    android:layout_centerHorizontal="true"
                     android:text="Search"
+                    android:fontFamily="@font/raleway_medium"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_16sdp"
                     android:textStyle="bold" />
@@ -38,22 +40,22 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:clickable="true"
                 android:id="@+id/rl_navigation_drawer"
                 android:layout_width="@dimen/_45sdp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true">
+                android:layout_centerVertical="true"
+                android:clickable="true">
 
                 <ImageView
                     android:id="@+id/iv_navigation_drawer"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_alignParentLeft="true"
-                    android:padding="@dimen/_10sdp"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/_1sdp"
                     android:clickable="true"
+                    android:padding="@dimen/_10sdp"
                     android:src="@drawable/ic_menu" />
 
             </RelativeLayout>
@@ -69,8 +71,8 @@
                     android:id="@+id/iv_home"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_alignParentEnd="true"
                     android:layout_alignParentLeft="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:clickable="true"
                     android:padding="@dimen/_4sdp"
@@ -81,7 +83,6 @@
         </RelativeLayout>
 
         <RelativeLayout
-
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_below="@+id/rl_home_top">
@@ -91,8 +92,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
                 android:layout_marginTop="5dp"
+                android:layout_marginRight="15dp"
                 app:optRoundCardBackgroundColor="@color/color_white"
                 app:optRoundCardBottomEdges="false"
                 app:optRoundCardCornerRadius="20dp"
@@ -100,57 +101,64 @@
                 app:optRoundCardRightBottomCorner="false">
 
 
-                <ScrollView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scrollbarThumbVertical="@android:color/transparent">
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginRight="5dp"
+                    android:orientation="vertical"
+                    android:weightSum="3">
 
 
-                    <LinearLayout
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:text="Select Search Method"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:textColor="@color/text_color"
+                        android:textSize="@dimen/_16sdp" />
+
+
+                    <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:orientation="vertical"
-                        android:paddingBottom="@dimen/_20sdp">
-
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:text="Select Search Method"
-                            android:textColor="@color/text_color"
-                            android:textSize="@dimen/_16sdp"
-                            android:textStyle="bold" />
-
-
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <ImageView
                             android:id="@+id/iv_idcard"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="@dimen/_30sdp"
+                            android:layout_centerInParent="true"
                             android:src="@drawable/ic_idcard_image" />
 
                         <TextView
+                            android:layout_below="@+id/iv_idcard"
+                            android:layout_centerHorizontal="true"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
                             android:layout_marginTop="@dimen/_10sdp"
-                            android:gravity="center_horizontal"
                             android:text="Search by Identity Card"
                             android:textColor="@color/search_blue_text_color"
-                            android:textSize="@dimen/_16sdp" />
+                            android:fontFamily="@font/raleway_medium"
+                            android:textSize="@dimen/_15sdp" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <ImageView
                             android:id="@+id/iv_smartphone"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="@dimen/_30sdp"
+                            android:layout_centerInParent="true"
                             android:src="@drawable/ic_smartphone_image" />
 
                         <TextView
@@ -158,38 +166,45 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_horizontal"
                             android:layout_marginTop="@dimen/_10sdp"
-                            android:gravity="center_horizontal"
+                            android:layout_below="@+id/iv_smartphone"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/raleway_medium"
                             android:text="Search by Phone Number"
                             android:textColor="@color/search_blue_text_color"
-                            android:textSize="@dimen/_16sdp" />
+                            android:textSize="@dimen/_15sdp" />
+
+                    </RelativeLayout>
 
 
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <ImageView
                             android:id="@+id/iv_qrcode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="@dimen/_30sdp"
+                            android:layout_centerInParent="true"
                             android:src="@drawable/ic_qrcode_img" />
 
 
+                        <TextView
+                            android:id="@+id/txt_qrcode_kai_zarye_talash_kre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/iv_qrcode"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:fontFamily="@font/raleway_medium"
+                            android:text="Serach by QR Code"
+                            android:textColor="@color/search_blue_text_color"
+                            android:textSize="@dimen/_15sdp" />
 
-                            <TextView
-                                android:id="@+id/txt_qrcode_kai_zarye_talash_kre"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Serach by QR Code"
-                                android:layout_gravity="center_horizontal"
-                                android:layout_marginTop="@dimen/_10sdp"
-                                android:textColor="@color/search_blue_text_color"
-                                android:textSize="@dimen/_16sdp" />
+                    </RelativeLayout>
 
-
-                    </LinearLayout>
-
-
-                </ScrollView>
+                </LinearLayout>
 
 
             </com.github.captain_miao.optroundcardview.OptRoundCardView>

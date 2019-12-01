@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_white"
+    android:orientation="vertical"
+    android:padding="@dimen/_5sdp">
+
+    <ImageView
+        android:id="@+id/iv_close"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_alignParentRight="true"
+        android:layout_gravity="right"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="0dp"
+        android:paddingLeft="10dp"
+        android:paddingEnd="10dp"
+        android:paddingRight="5dp"
+        android:src="@drawable/ic_close_black_24dp"
+        android:tint="@color/pink_color"
+        android:visibility="gone" />
+
+    <SearchView
+        android:visibility="gone"
+        android:id="@+id/ivSerach"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/iv_close"
+        android:clickable="true"
+        android:inputType="textCapWords"
+        android:searchIcon="@drawable/search" />
+
+    <ListView
+        android:id="@+id/lv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/tvCancel"
+        android:layout_below="@+id/ivSerach"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+
+        android:dividerHeight="1dp"
+        android:scrollbarSize="@dimen/_1sdp"
+        android:scrollbarThumbVertical="@color/dark_blue_color"
+        android:scrollbars="vertical" />
+
+
+    <TextView
+        android:id="@+id/tvDone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="@dimen/_10sdp"
+        android:fontFamily="@font/raleway_medium"
+        android:padding="@dimen/_12sdp"
+        android:text="Done"
+        android:textColor="@color/dark_blue_color"
+        android:textSize="@dimen/_13sdp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvCancel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="@dimen/_15sdp"
+        android:layout_toLeftOf="@+id/tvDone"
+        android:fontFamily="@font/raleway_medium"
+        android:padding="@dimen/_12sdp"
+        android:text="Cancel"
+        android:textColor="@color/dark_blue_color"
+        android:textSize="@dimen/_13sdp"
+        android:textStyle="bold"
+        />
+
+    <TextView
+        android:id="@+id/tvRecord"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/raleway_medium"
+        android:text="Cancel"
+        android:textColor="@color/dark_blue_color"
+        android:textSize="@dimen/_12sdp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+</RelativeLayout>

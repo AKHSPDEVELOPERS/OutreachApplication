@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DashboardActivities.RegisterActivities.Register_QRCode_Activity">
+    tools:context=".LHV_App.DashboardActivities.RegisterActivities.Register_QRCode_Activity">
 
 
     <RelativeLayout
@@ -16,7 +16,7 @@
         <RelativeLayout
             android:id="@+id/rl_home_top"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="@dimen/_45sdp"
             android:layout_alignParentTop="true">
 
             <RelativeLayout
@@ -29,8 +29,7 @@
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
-                    android:layout_centerInParent="true"
+                    android:fontFamily="@font/raleway_medium"
                     android:text="Registration"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_15sdp"
@@ -95,6 +94,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:padding="@dimen/_20sdp"
+                android:fontFamily="@font/raleway_medium"
                 android:text="Place your card in front of the camera and align the QR Code with the box to scan"
                 android:textColor="@color/text_color"
                 android:textSize="@dimen/_14sdp" />

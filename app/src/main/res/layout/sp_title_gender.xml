@@ -7,6 +7,8 @@
     android:drawableRight="@drawable/ic_keyboard_arrow_down_black_24dp"
     android:drawableTint="@color/dark_blue_color"
     android:ellipsize="marquee"
+    android:fontFamily="@font/raleway_medium"
+    android:gravity="center_vertical"
     android:text="Select an option"
     android:textColor="@color/dark_blue_color"
     android:textSize="@dimen/_12sdp" />

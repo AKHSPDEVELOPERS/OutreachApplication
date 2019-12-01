@@ -1,14 +1,20 @@
 <resources>
+
+     <string name="as"><ul><li>Open console</li>
+<li>use cheat</li>
+<li>you got one</li>
+</ul></string>
+
     <string name="app_name">Hayat_LHV</string>
-    <string name="database_password">7yWG878bPX94W</string>
+    <string name="database_password">7yWG87.8bPX9*4W</string>
 
     <!--Register Screen-->
     <string name="reg_name_txt">Name</string>
     <string name="reg_dob_txt">Date of Birth</string>
     <string name="reg_age_txt">Age</string>
     <string name="reg_gender_txt">Gender</string>
-    <string name="reg_village_txt">Village</string>
-    <string name="reg_uc_txt">Union Council</string>
+    <string name="reg_village_txt">Area</string>
+    <string name="reg_uc_txt">Unit</string>
     <string name="reg_district_txt">District</string>
     <string name="reg_PhoneNumber_txt">Phone Number</string>
     <string name="reg_CNICNumber_txt">CNIC Number</string>
@@ -25,7 +31,7 @@
 
     <!--Adult Health Screning Activity-->
     <string name="ahs_BMI_txt">Body Mass Index</string>
-    <string name="ahs_BP_txt">BP</string>
+    <string name="ahs_BP_txt">Blood Pressure</string>
     <string name="ahs_BloodGlucoseLevel_txt">Blood Glucose Level</string>
     <string name="ahs_CholesterolLevel_txt">Cholesterol Level</string>
     <string name="ahs_HBLevel_txt">HB Level</string>
@@ -36,8 +42,8 @@
 
     <!--School Health Screning Activity-->
     <string name="shs_BMI_txt">Body Mass Index</string>
-    <string name="shs_ProblemIdentified_txt">Problem identified</string>
-    <string name="shs_WhatProblem_txt">What problem</string>
+    <string name="shs_ProblemIdentified_txt">Problem Identified</string>
+    <string name="shs_WhatProblem_txt">What Problem</string>
     <string name="shs_Referred_txt">Referred</string>
     <string name="shs_FacilityName_txt">Facility Name</string>
     <string name="shs_ReasonOfReferral_txt">Reason of referral</string>

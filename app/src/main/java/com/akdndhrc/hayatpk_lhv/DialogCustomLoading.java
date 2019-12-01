@@ -19,7 +19,7 @@ public class DialogCustomLoading extends Dialog {
         this.context = context;
         dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.loading_dialog_layout);
+        dialog.setContentView(R.layout.login_dialog_loading);
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         dialog.show();
    }

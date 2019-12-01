@@ -1,11 +1,11 @@
 package com.akdndhrc.hayatpk_lhv.DatabaseFiles;
 
 import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 import android.os.Environment;
 import android.util.Log;
 
-import net.sqlcipher.database.SQLiteDatabase;
-import net.sqlcipher.database.SQLiteOpenHelper;
 
 import java.io.File;
 
@@ -16,30 +16,72 @@ public class Helper extends SQLiteOpenHelper {
     private static final String DATABASE_NAMEFORDATA = ".HayatLHVDB";
 
 
-
-    public static String CREATE_TABLE_UNIONCOUNCIL = "CREATE TABLE IF NOT EXISTS UNIONCOUNCIL (" +
-            " id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            " uid varchar(10) NOT NULL," +
-            " name varchar(150) NOT NULL" +
-
-            ")";
-
-    public static String CREATE_TABLE_VILLAGES = "CREATE TABLE IF NOT EXISTS VILLAGES (" +
-            " id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            " uid varchar(10) NOT NULL," +
-            " uc_id varchar(10) NOT NULL," +
-            " name varchar(150) NOT NULL" +
+    public static String CREATE_TABLE_ASSESSMENT = "CREATE TABLE IF NOT EXISTS DIC_ASSESSMENT (" +
+            "id VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "assessment_id	VARCHAR(10) NOT NULL," +
+            "assessment_name	VARCHAR(20) NOT NULL," +
+            "detail_id	varchar(10) NOT NULL," +
+            "detail_name	varchar(20) NOT NULL" +
 
             ")";
 
 
-
-    public static String CREATE_TABLE_DICTIONARY = "CREATE TABLE IF NOT EXISTS DICTIONARY (" +
-            " id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            " type varchar(50) NOT NULL," +
-            " label varchar(150) NOT NULL" +
+    public static String CREATE_TABLE_CONSULTANT_TYPE = "CREATE TABLE IF NOT EXISTS DIC_CONSULTANT_TYPE (" +
+            "id VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "type	VARCHAR(50) NOT NULL" +
 
             ")";
+
+
+    public static String CREATE_TABLE_DISEASES = "CREATE TABLE IF NOT EXISTS DIC_DISEASES (" +
+            "id VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "name	VARCHAR(100) NOT NULL," +
+            "type	VARCHAR(2) NOT NULL" +
+
+            ")";
+
+    public static String CREATE_TABLE_REFERFACILITIES = "CREATE TABLE IF NOT EXISTS DIC_REFERFACILITIES (" +
+            "uid	varchar(10) NOT NULL PRIMARY KEY," +
+            "unit_id	varchar(10) NOT NULL," +
+            "name	VARCHAR(150) NOT NULL" +
+
+            ")";
+
+    public static String CREATE_TABLE_REFERRAL_TYPE = "CREATE TABLE IF NOT EXISTS DIC_REFERRAL_TYPE (" +
+            "id VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "type VARCHAR(100) NOT NULL" +
+
+            ")";
+
+    public static String CREATE_TABLE_REFERREASON = "CREATE TABLE IF NOT EXISTS DIC_REFERREASON (" +
+            "id VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "reason VARCHAR(150) NOT NULL" +
+
+            ")";
+
+
+
+    public static String CREATE_TABLE_SERVICERATES = "CREATE TABLE IF NOT EXISTS DIC_SERVICERATES (" +
+            "uid VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "name	VARCHAR(150) NOT NULL," +
+            "rate	decimal(6 , 2) NOT NULL" +
+
+            ")";
+
+    public static String CREATE_TABLE_UNIT = "CREATE TABLE IF NOT EXISTS LOC_UNIT (" +
+            "uid VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "name	VARCHAR(150) NOT NULL" +
+
+            ")";
+
+
+    public static String CREATE_TABLE_AREA = "CREATE TABLE IF NOT EXISTS LOC_AREA (" +
+            "uid VARCHAR(10) PRIMARY KEY NOT NULL," +
+            "unit_id	VARCHAR(10) NOT NULL," +
+            "name	VARCHAR(150) NOT NULL" +
+
+            ")";
+
 
 
     public static String CREATE_TABLE_USERS = "CREATE TABLE IF NOT EXISTS USERS( " +
@@ -49,8 +91,9 @@ public class Helper extends SQLiteOpenHelper {
             "username varchar(50) NOT NULL," +
             "password varchar(150) NOT NULL," +
             "salt varchar(50) NOT NULL," +
-            "uc_id varchar(50) NOT NULL," +
+            "unit_id varchar(50) NOT NULL," +
             "metadata text DEFAULT NULL" +
+
             ")";
 
 
@@ -68,76 +111,110 @@ public class Helper extends SQLiteOpenHelper {
             "metadata text NOT NULL," +
             "bio_code TEXT NOT NULL," +
             "qr_code varchar(128) NOT NULL," +
-            "district_id varchar(128) NOT NULL," +                                   //dictionary
-            "uc_id varchar(128) NOT NULL," +                                         //dictionary
-            "village_id varchar(128) NOT NULL," +                                //dictionary
+            "unit_id varchar(20) NOT NULL," +                                         //dictionary
+            "area_id varchar(20) NOT NULL," +                                //dictionary
             "record_date varchar(20) NOT NULL," +
             "added_by varchar(128) NOT NULL," +
             "is_synced INTEGER NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
 
 
     public static String CREATE_TABLE_OPD = "CREATE TABLE IF NOT EXISTS OPD( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "bill_id varchar(20) NOT NULL," +
             "member_uid varchar(128) NOT NULL," +
             "patient_condition varchar(128) NOT NULL," +            //brief description
             "treatment_given varchar(128) NOT NULL," +          //brief description
             "morbidity varchar(32) NOT NULL," +                    //dictionary
-            "referred INTEGER(2) NOT NULL," +                         //Yes/NO
-            "facility_name varchar(128) NOT NULL," +                    //Referred to --dictionary
-            "referral_reason varchar(32) NOT NULL," +                  //MRReferralType
+            "performed_by varchar(50) NOT NULL," +
             "metadata text NOT NULL," +
-            "record_date varchar(20) NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
             "added_by varchar(128) NOT NULL," +
             "is_synced INTEGER NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
 
 
     public static String CREATE_TABLE_AdultHealthScreening = "CREATE TABLE IF NOT EXISTS AHS( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "bill_id varchar(20) NOT NULL," +
             "member_uid varchar(128) NOT NULL," +
             "bmi varchar(20) NOT NULL," +            //Number with decimal
             "blood_pressure varchar(10) NOT NULL," +          //Intger
             "blood_glucose_level varchar(10) NOT NULL," +                    //Integer
             "cholesterol_level varchar(10) NOT NULL," +                         //number with decemial
             "hb_level varchar(10) NOT NULL," +                      //number with decemial
-            "referred INTEGER(2) NOT NULL," +                         //Yes/NO
-            "facility_name varchar(128) NOT NULL," +                    //Referred to --dictionary
-            "referral_reason varchar(32) NOT NULL," +                  //MRReferralType
+            "performed_by varchar(50) NOT NULL," +
             "metadata text NOT NULL," +
-            "record_date varchar(128) NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
             "added_by varchar(128) NOT NULL," +
             "is_synced INTEGER NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
+
 
 
     public static String CREATE_TABLE_SchoolHealthScreening = "CREATE TABLE IF NOT EXISTS SHS( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "bill_id varchar(20) NOT NULL," +
             "member_uid varchar(128) NOT NULL," +
             "bmi varchar(10) NOT NULL," +            //Number with decimal
             "problem_identified INTEGER(2) NOT NULL," +          //Yes/No
             "what_problem varchar(32) NOT NULL," +                    //dictionary
-            "referred INTEGER(2) NOT NULL," +                        //Yes/NO
-            "facility_name varchar(128) NOT NULL," +                    //Referred to --dictionary
-            "referral_reason varchar(128) NOT NULL," +                  //MRReferralType
+            "performed_by varchar(50) NOT NULL," +
             "metadata text NOT NULL," +
-            "record_date varchar(128) NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
             "added_by varchar(128) NOT NULL," +
             "is_synced INTEGER NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
+
+
+    public static String CREATE_TABLE_SERVICESPROVIDED = "CREATE TABLE IF NOT EXISTS SERVICESPROVIDED (" +
+            "bill_id	VARCHAR(20) PRIMARY KEY NOT NULL,"+
+            "member_uid varchar(128) PRIMARY KEY NOT NULL," +
+            "service_code varchar(10) PRIMARY KEY NOT NULL," +
+            "service_name varchar(100) NOT NULL," +
+            "service_rate decimal(6,2) NOT NULL," +
+            "type varchar(5) NOT NULL," +
+            "performed_by varchar(50) NOT NULL," +
+            "total_amount INTEGER(5) NOT NULL," +
+            "metadata text NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
+            "added_on varchar(30) NOT NULL" +
+
+            ")";
+
+    public static String CREATE_TABLE_REFERRAL= "CREATE TABLE IF NOT EXISTS REFERRAL( " +
+            "id varchar(20)  NOT NULL PRIMARY KEY," +
+            "member_uid varchar(128)  NOT NULL," +
+            "bill_id varchar(20)  NOT NULL,"+
+            "refer_to NUMERIC NOT NULL,"+
+            "refer_type varchar(10) NOT NULL," +
+            "refer_reason varchar(150) NOT NULL," +
+            "refer_by varchar(10) NOT NULL," +
+            "metadata text NOT NULL," +
+            "record_date varchar(10) NOT NULL," +
+            "added_on varchar(30) NOT NULL," +
+            "added_by varchar(128) NOT NULL" +
+
+            ")";
+
 
     public static String CREATE_TABLE_VIDEOS = "CREATE TABLE IF NOT EXISTS VIDEOS( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
             "video_name varchar(128) NOT NULL," +
-            "record_date varchar(128) NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
             "metadata text NOT NULL," +
             "added_by varchar(128) NOT NULL," +
             "is_synced varchar(1) NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
 
 
@@ -145,9 +222,10 @@ public class Helper extends SQLiteOpenHelper {
             "uid varchar(128) NOT NULL," +
             "latitude varchar(20) NOT NULL," +
             "longitude varchar(20) NOT NULL," +
-            "record_date varchar(128) NOT NULL," +
-            "data text NOT NULL," +
+            "record_date varchar(15) NOT NULL," +
+            "metadata text NOT NULL," +
             "added_on varchar(30) NOT NULL" +
+
             ")";
 
     public Helper(final Context context) {
@@ -157,27 +235,33 @@ public class Helper extends SQLiteOpenHelper {
     }
 
 
-
     @Override
     public void onCreate(SQLiteDatabase db) {
 
 
-        db.execSQL(CREATE_TABLE_UNIONCOUNCIL);
-        db.execSQL(CREATE_TABLE_VILLAGES);
-        db.execSQL(CREATE_TABLE_DICTIONARY);
+        db.execSQL(CREATE_TABLE_AREA);
+        db.execSQL(CREATE_TABLE_ASSESSMENT);
+        db.execSQL(CREATE_TABLE_AdultHealthScreening);
+
+        db.execSQL(CREATE_TABLE_CONSULTANT_TYPE);
+        db.execSQL(CREATE_TABLE_DISEASES);
+        db.execSQL(CREATE_TABLE_LOGINS);
+        db.execSQL(CREATE_TABLE_OPD);
+
+        db.execSQL(CREATE_TABLE_REFERFACILITIES);
+        db.execSQL(CREATE_TABLE_REFERREASON);
+        db.execSQL(CREATE_TABLE_REFERRAL_TYPE);
+        db.execSQL(CREATE_TABLE_REFERRAL);
+        db.execSQL(CREATE_TABLE_REGISTER);
+
+        db.execSQL(CREATE_TABLE_SERVICERATES);
+        db.execSQL(CREATE_TABLE_SERVICESPROVIDED);
+        db.execSQL(CREATE_TABLE_SchoolHealthScreening);
 
         db.execSQL(CREATE_TABLE_USERS);
+        db.execSQL(CREATE_TABLE_UNIT);
 
-
-        db.execSQL(CREATE_TABLE_REGISTER);
-        db.execSQL(CREATE_TABLE_OPD);
-        db.execSQL(CREATE_TABLE_AdultHealthScreening);
-        db.execSQL(CREATE_TABLE_SchoolHealthScreening);
         db.execSQL(CREATE_TABLE_VIDEOS);
-        db.execSQL(CREATE_TABLE_LOGINS);
-
-
-
 
 
 
@@ -186,7 +270,7 @@ public class Helper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 
-                    Log.d("000222", "onUpgrade:" + oldVersion);
+        Log.d("000222", "onUpgrade:" + oldVersion);
 
     }
 }

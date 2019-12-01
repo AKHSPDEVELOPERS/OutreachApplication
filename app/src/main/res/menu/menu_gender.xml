@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+  <item android:id="@+id/gender_male"
+      android:icon="@drawable/ic_gender_male_icon"
+      android:title="Male"
+      app:showAsAction="always"
+      />
+
+  <item android:id="@+id/gender_female"
+      android:icon="@drawable/ic_gender_women_icon"
+      android:title="Female"
+      app:showAsAction="always"/>
+
+  <item android:id="@+id/all_gender"
+      android:icon="@drawable/ic_people_black_24dp"
+      android:title="All"
+      app:showAsAction="always"/>
+
+</menu>

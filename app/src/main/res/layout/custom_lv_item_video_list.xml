@@ -17,6 +17,7 @@
         android:paddingTop="@dimen/_15sdp">
 
         <TextView
+            android:fontFamily="@font/raleway_medium"
             android:id="@+id/tvComments"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -17,11 +17,11 @@ import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
 
-import com.akdndhrc.hayatpk_lhv.DashboardActivities.HomePage_Activity;
-import com.akdndhrc.hayatpk_lhv.DashboardActivities.RegisterActivities.Register_QRCode_Activity;
+import com.akdndhrc.hayatpk_lhv.LHV_App.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.LHV_App.DashboardActivities.RegisterActivities.Register_QRCode_Activity;
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 
-import net.sqlcipher.database.SQLiteDatabase;
+
 
 import org.json.JSONObject;
 
@@ -196,22 +196,21 @@ public class MaleProfile_Activity extends AppCompatActivity {
         ///////////////////////Select Union Council //////////////////////////////////////
         try {
 
-            Utils.setSpinnerUC(getApplicationContext(), spUnionCouncil);
+            Utils.setSpinnerUnit(getApplicationContext(), spUnionCouncil);
             spUnionCouncil.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
                     try {
                         Lister ls = new Lister(getApplicationContext());
-                        SQLiteDatabase.loadLibs(ctx);
-                        ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
+                        ls.createAndOpenDB();
 
                         String selUC = String.valueOf(spUnionCouncil.getSelectedItem());
                         String[][] mData_village = ls.executeReader("SELECT name FROM VILLAGES WHERE uc_id = ( SELECT uid FROM UNIONCOUNCIL WHERE name = '" + selUC + "')");
                         if (mData_village == null) {
 
                         } else {
-                            Utils.setSpinnerVillage(MaleProfile_Activity.this, spVillage, mData_village);
+                            Utils.setSpinnerArea(MaleProfile_Activity.this, spVillage, mData_village);
                             spVillage.setEnabled(true);
                         }
 
@@ -234,7 +233,7 @@ public class MaleProfile_Activity extends AppCompatActivity {
         ///////////////////////Select Villagesssss ////////////////////////////////////
         try {
 
-            Utils.setSpinnerAllVillage(ctx, spVillage);
+            Utils.setSpinnerAllArea(ctx, spVillage);
             spVillage.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -256,8 +255,7 @@ public class MaleProfile_Activity extends AppCompatActivity {
     public void read_profile() {
         try {
             final Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
+            ls.createAndOpenDB();
 
 
             mDataMale = ls.executeReader("Select  name, cnic_number, phone_number,dob, age, gender, metadata,qr_code from REGISTRATION where member_uid = '" + male_uid + "'");

@@ -16,11 +16,11 @@
             android:height="76dip" />
 
         <!--<gradient-->
-            <!--android:type="sweep"-->
-            <!--android:useLevel="false"-->
-            <!--android:startColor="@color/light_blue_color"-->
-            <!--android:endColor="#00ffffff"-->
-            <!--android:angle="0"/>-->
+        <!--android:type="sweep"-->
+        <!--android:useLevel="false"-->
+        <!--android:startColor="@color/light_blue_color"-->
+        <!--android:endColor="#00ffffff"-->
+        <!--android:angle="0"/>-->
 
         <gradient
             android:type="sweep"
@@ -35,4 +35,3 @@
 
 
 </rotate>
-

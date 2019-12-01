@@ -5,7 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MotherDashboardActivities.MotherOPDActivities.Mother_OPDForm_Activity">
+    android:id="@+id/mother_opd"
+    tools:context=".LHV_App.MotherDashboardActivities.MotherOPDActivities.Mother_OPDForm_Activity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,6 +21,16 @@
             android:layout_height="@dimen/_45sdp"
             android:layout_alignParentTop="true">
 
+            <ImageView
+                android:id="@+id/iv_receipt"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_receipt_black_24dp" />
+
             <RelativeLayout
                 android:id="@+id/rlMenu"
                 android:layout_width="wrap_content"
@@ -27,39 +38,19 @@
                 android:layout_centerInParent="true">
 
                 <TextView
-                    android:id="@+id/tv"
+                    android:id="@+id/tvTopHeading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
                     android:layout_centerInParent="true"
-                    android:text="OutPatient Department"
+                    android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/raleway_medium"
+                    android:text="Patient Visit"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
 
             </RelativeLayout>
 
-            <RelativeLayout
-                android:id="@+id/rl_navigation_drawer"
-                android:layout_width="@dimen/_45sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true"
-                android:clickable="true"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/iv_navigation_drawer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentLeft="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginLeft="@dimen/_1sdp"
-                    android:clickable="true"
-                    android:padding="@dimen/_10sdp"
-                    android:src="@drawable/ic_menu" />
-
-            </RelativeLayout>
 
             <RelativeLayout
 
@@ -73,8 +64,8 @@
                     android:id="@+id/iv_home"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_alignParentEnd="true"
                     android:layout_alignParentLeft="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:clickable="true"
                     android:padding="@dimen/_4sdp"
@@ -89,8 +80,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginLeft="15dp"
-            android:layout_marginRight="15dp"
             android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginRight="15dp"
             app:optRoundCardBottomEdges="false"
             app:optRoundCardCornerRadius="20dp"
             app:optRoundCardLeftBottomCorner="false"
@@ -100,8 +91,8 @@
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scrollbarSize="@dimen/_1sdp"
                 android:layout_marginTop="@dimen/_5sdp"
+                android:scrollbarSize="@dimen/_1sdp"
                 android:scrollbarThumbVertical="@android:color/transparent"
                 android:scrollbars="vertical">
 
@@ -111,17 +102,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/_10sdp"
-                    android:layout_marginRight="@dimen/_10sdp"
                     android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginRight="@dimen/_10sdp"
                     android:orientation="vertical"
                     android:paddingBottom="@dimen/_30sdp">
 
 
                     <TextView
+                        android:id="@+id/tvPatientCond"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="@string/opd_PatientCondition_txt"
+                        android:fontFamily="@font/raleway_medium"
+                        android:text="Patient Complain"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -147,7 +140,8 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/opd_TreatmentGiven_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -174,31 +168,40 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/opd_Morbidity_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
-                    <Spinner
-                        android:id="@+id/spMorbidity"
+                    <EditText
+                        android:id="@+id/et_Morbidity"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:padding="@dimen/_10sdp" />
+                        android:cursorVisible="false"
+                        android:hint="Select Morbidity"
+                        android:focusableInTouchMode="false"
+                        android:padding="@dimen/_10sdp"
+                        android:theme="@style/StyleTIL_Light" />
 
 
                     <TextView
+                        android:visibility="gone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/opd_Referred_txt"
+
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <Spinner
+                        android:visibility="gone"
                         android:id="@+id/spReferred"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -208,6 +211,7 @@
 
 
                     <LinearLayout
+
                         android:id="@+id/ll_FacilityName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -218,6 +222,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/raleway_medium"
                             android:text="@string/opd_FacilityName_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
@@ -234,40 +239,99 @@
                     </LinearLayout>
 
                     <TextView
+                        android:visibility="gone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/opd_ReasonOfReferral_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
 
                     <Spinner
+                        android:visibility="gone"
                         android:id="@+id/spReferralReason"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:padding="@dimen/_10sdp"
                         android:background="@drawable/edittext_background_layout"
-                       />
+                        android:padding="@dimen/_10sdp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/raleway_medium"
+                        android:text="Performed by"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+
+                    <Spinner
+                        android:id="@+id/spPerformedBy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp" />
+
+                    <!--                    <ProgressBar-->
+                    <!--                        android:id="@+id/pbProgress"-->
+                    <!--                        android:layout_width="@dimen/_80sdp"-->
+                    <!--                        android:layout_height="@dimen/_45sdp"-->
+                    <!--                        android:layout_gravity="center"-->
+                    <!--                        android:layout_marginTop="@dimen/_40sdp"-->
+                    <!--                        android:background="@drawable/login_button_shape_layout"-->
+                    <!--                        android:backgroundTint="@color/pink_color"-->
+                    <!--                        android:indeterminateDrawable="@drawable/circular_progressbar_layout"-->
+                    <!--                        android:indeterminateTint="@color/color_white"-->
+                    <!--                        android:visibility="gone"-->
+                    <!--                        android:padding="@dimen/_5sdp" />-->
 
                     <Button
                         android:id="@+id/btn_submit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_50sdp"
+                        android:layout_marginTop="@dimen/_60sdp"
                         android:background="@drawable/login_button_shape_layout"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="Submit"
                         android:textAllCaps="false"
                         android:textColor="@color/color_white"
                         android:textSize="@dimen/_16sdp" />
 
-
                 </LinearLayout>
 
 
+
+
             </ScrollView>
+
+            <!--            <android.support.v7.widget.CardView-->
+            <!--                android:id="@+id/pbProgress_card"-->
+            <!--                android:layout_width="wrap_content"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:visibility="gone"-->
+            <!--                android:layout_gravity="center"-->
+            <!--                app:cardBackgroundColor="@color/color_white"-->
+            <!--                app:cardCornerRadius="35dp"-->
+            <!--                app:cardElevation="@dimen/_10sdp"-->
+            <!--                app:cardUseCompatPadding="true">-->
+
+            <!--                <ProgressBar-->
+            <!--                    android:id="@+id/pbProgress"-->
+            <!--                    android:layout_width="@dimen/_60sdp"-->
+            <!--                    android:layout_height="@dimen/_60sdp"-->
+            <!--                    android:layout_gravity="center"-->
+            <!--                    android:background="@drawable/circle_shape_red"-->
+            <!--                    android:backgroundTint="@color/color_white"-->
+            <!--                    android:indeterminateDrawable="@drawable/rotate_animation"-->
+            <!--                    android:padding="@dimen/_5sdp" />-->
+
+
+            <!--            </android.support.v7.widget.CardView>-->
 
 
         </com.github.captain_miao.optroundcardview.OptRoundCardView>

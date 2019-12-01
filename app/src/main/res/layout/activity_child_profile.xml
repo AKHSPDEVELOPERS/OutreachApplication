@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ChildDashboardActivities.Child_Profile_Activity">
+    tools:context=".LHV_App.ChildDashboardActivities.Child_Profile_Activity">
 
 
     <LinearLayout
@@ -20,6 +20,20 @@
             android:layout_height="@dimen/_45sdp"
             android:layout_alignParentTop="true">
 
+
+            <ImageView
+                android:id="@+id/iv_editprofile"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:layout_marginLeft="@dimen/_3sdp"
+                android:padding="@dimen/_5sdp"
+                android:src="@drawable/ic_editprofile_icon"
+                android:tint="@color/color_white" />
+
+
             <RelativeLayout
                 android:id="@+id/rlMenu"
                 android:layout_width="wrap_content"
@@ -30,34 +44,11 @@
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/raleway_medium"
                     android:text="Profile"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-
-                android:id="@+id/rl_navigation_drawer"
-                android:layout_width="@dimen/_45sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true"
-                android:clickable="true"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/iv_navigation_drawer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentLeft="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginLeft="@dimen/_1sdp"
-                    android:clickable="true"
-                    android:padding="@dimen/_6sdp"
-                    android:src="@drawable/ic_arrow_back_black_24dp"
-                    android:tint="@color/color_white" />
 
             </RelativeLayout>
 
@@ -121,6 +112,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_name_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -146,6 +138,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_dob_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -170,6 +163,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_age_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -195,6 +189,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_gender_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -216,6 +211,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_CNICNumber_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -240,6 +236,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_PhoneNumber_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -267,6 +264,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_uc_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -276,8 +274,8 @@
                         android:id="@+id/spUnionCouncil"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
                         android:layout_gravity="center_vertical"
+                        android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
                         android:padding="@dimen/_10sdp" />
 
@@ -285,6 +283,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="@string/reg_village_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -317,7 +316,21 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/edittext_background_layout"
-                        android:padding="@dimen/_10sdp" />
+                        android:padding="@dimen/_10sdp"
+                        android:visibility="gone" />
+
+                    <EditText
+                        android:id="@+id/etVillage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:lines="1"
+                        android:maxLines="1"
+                        android:padding="@dimen/_10sdp"
+                        android:singleLine="true"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -328,14 +341,14 @@
 
 
                         <TextView
-
                             android:id="@+id/tv_qrcode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_marginLeft="@dimen/_5sdp"
+                            android:fontFamily="@font/raleway_medium"
                             android:text="QR Code"
-                            android:textColor="@color/dark_blue_color"
+                            android:textColor="@color/grey_color"
                             android:textSize="@dimen/_12sdp" />
 
 
@@ -370,6 +383,17 @@
 
 
             </ScrollView>
+
+            <ProgressBar
+                android:id="@+id/pbProgress"
+                android:layout_width="@dimen/_60sdp"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_shape_red"
+                android:backgroundTint="@color/color_white"
+                android:indeterminateDrawable="@drawable/rotate_animation"
+                android:padding="@dimen/_5sdp"
+                android:visibility="gone" />
 
 
         </com.github.captain_miao.optroundcardview.OptRoundCardView>

@@ -5,6 +5,7 @@
     android:id="@+id/login_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/color_white"
     tools:context=".Login_Activity">
 
 
@@ -68,11 +69,13 @@
                         android:drawablePadding="@dimen/_10sdp"
                         android:gravity="left"
                         android:hint="Username"
-                        android:inputType="text"
+                        android:inputType="textNoSuggestions"
                         android:maxLines="1"
+                        android:singleLine="true"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/color_white"
                         android:textColorHint="@color/color_white"
-                        android:textSize="@dimen/_20sdp" />
+                        android:textSize="@dimen/_18sdp" />
 
 
                 </android.support.design.widget.TextInputLayout>
@@ -95,13 +98,16 @@
                         android:layout_height="wrap_content"
                         android:drawableLeft="@drawable/lock_icon"
                         android:drawablePadding="@dimen/_10sdp"
+                        android:fontFamily="@font/raleway_medium"
                         android:gravity="left"
                         android:hint="Password"
-                        android:inputType="textPassword"
+                        android:inputType="textPassword|none"
                         android:maxLines="1"
+                        android:singleLine="true"
                         android:textColor="@color/color_white"
                         android:textColorHint="@color/color_white"
-                        android:textSize="@dimen/_20sdp" />
+                        android:textSize="@dimen/_18sdp"
+                      />
 
                 </android.support.design.widget.TextInputLayout>
 
@@ -127,8 +133,10 @@
                 android:layout_marginBottom="@dimen/_20sdp"
                 android:background="@drawable/login_button_shape_layout"
                 android:text="Login"
+                android:textStyle="bold"
+                android:fontFamily="@font/raleway_medium"
                 android:textColor="@color/color_white"
-                android:textSize="@dimen/_18sdp" />
+                android:textSize="@dimen/_16sdp" />
 
             <LinearLayout
                 android:id="@+id/rl_sync"
@@ -141,19 +149,23 @@
 
 
                 <TextView
+
                     android:id="@+id/txt_sync"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Last Sync:"
+                    android:text="Release Date:"
+                    android:fontFamily="@font/raleway_medium"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 
                 <TextView
+
                     android:id="@+id/txt_last_sync_datettime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/raleway_medium"
                     android:layout_marginLeft="@dimen/_5sdp"
-                    android:text="18-10-2019 11:00:52"
+                    android:text="01-12-2019"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 
@@ -166,6 +178,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rl_sync"
                 android:layout_centerHorizontal="true"
+                android:fontFamily="@font/raleway_medium"
                 android:text="Version: 1.0.1"
                 android:textColor="@color/color_white"
                 android:textSize="@dimen/_12sdp" />

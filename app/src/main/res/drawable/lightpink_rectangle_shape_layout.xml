@@ -6,9 +6,7 @@
     <solid android:color="@color/cgc_rectangle_shape_color" />
 
     <!--<size-->
-        <!--android:width="@dimen/_170sdp"-->
-        <!--android:height="@dimen/_50sdp" />-->
+    <!--android:width="@dimen/_170sdp"-->
+    <!--android:height="@dimen/_50sdp" />-->
 
 </shape>
-
-

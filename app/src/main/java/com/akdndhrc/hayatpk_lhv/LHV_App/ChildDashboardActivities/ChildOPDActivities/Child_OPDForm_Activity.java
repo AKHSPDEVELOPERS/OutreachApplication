@@ -1,0 +1,782 @@
+package com.akdndhrc.hayatpk_lhv.LHV_App.ChildDashboardActivities.ChildOPDActivities;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.location.LocationManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.support.design.widget.Snackbar;
+import android.support.v7.app.AlertDialog;
+import android.text.Html;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.RelativeLayout;
+import android.widget.SearchView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.LHV_App.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.Login_Activity;
+import com.akdndhrc.hayatpk_lhv.NothingSelectedSpinnerAdapter;
+import com.akdndhrc.hayatpk_lhv.R;
+import com.akdndhrc.hayatpk_lhv.ServiceLocation;
+import com.akdndhrc.hayatpk_lhv.Utils;
+
+import org.json.JSONObject;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+
+
+public class Child_OPDForm_Activity extends Activity {
+
+    Context ctx = Child_OPDForm_Activity.this;
+
+    EditText et_PatientCondition, et_TreatmentGiven, et_Morbidity;
+    Spinner spPerformedBy;
+    Button btn_submit;
+    ImageView iv_home, iv_receipt;
+    TextView tvCancel, tvRecord;
+
+    String child_uid, TodayDate, login_useruid, bill_id;
+    double latitude;
+    double longitude;
+    ServiceLocation serviceLocation;
+
+    ListView lv;
+    SearchView searchView;
+    ArrayAdapter<String> adapter;
+    ArrayList<String> arrayList_PreviewMorbidity;
+    ArrayList<String> arrayList_SelectedMorbidity;
+    String[][] mData_search;
+    String morbidity,print_servicesName;
+    String[][] mData_billing;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_child_opd_activity);
+
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_OPDForm_Activity.class));
+
+
+        child_uid = getIntent().getExtras().getString("u_id");
+        bill_id = getIntent().getExtras().getString("bill_id");
+
+        SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd");
+        final Calendar c = Calendar.getInstance();
+        TodayDate = dates.format(c.getTime());
+
+
+        //Get shared USer name
+        try {
+            SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
+            String shared_useruid = prefelse.getString("login_userid", null); // getting String
+            login_useruid = shared_useruid;
+            Log.d("000444", "USER UID: " + login_useruid);
+
+        } catch (Exception e) {
+            Log.d("000444", "Shared Err:" + e.getMessage());
+        }
+
+        try {
+            serviceLocation = new ServiceLocation(ctx);
+            serviceLocation.locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+            serviceLocation.callAsynchronousTask();
+        } catch (Exception e) {
+            Log.d("000444", "GPS Service Err:  " + e.getMessage());
+        }
+
+        //ImageView
+        iv_receipt = findViewById(R.id.iv_receipt);
+        iv_home = findViewById(R.id.iv_home);
+        iv_home.setVisibility(View.GONE);
+
+
+        //EditText
+        et_PatientCondition = findViewById(R.id.et_PatientCondition);
+        et_TreatmentGiven = findViewById(R.id.et_TreatmentGiven);
+        et_Morbidity = findViewById(R.id.et_Morbidity);
+
+
+        //Spinner
+        spPerformedBy = findViewById(R.id.spPerformedBy);
+
+        //Button
+        btn_submit = findViewById(R.id.btn_submit);
+
+
+        iv_receipt.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                final Dialog alertDialog = new Dialog(ctx);
+                LayoutInflater layout = LayoutInflater.from(ctx);
+                final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
+                alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+                alertDialog.setContentView(dialogView);
+                alertDialog.setCanceledOnTouchOutside(false);
+                alertDialog.setCancelable(false);
+                alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+                alertDialog.show();
+
+                //Relative Layout
+                RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
+                RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
+
+                //TextView
+                TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
+                TextView tvType = dialogView.findViewById(R.id.tvType);
+                TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
+                TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
+                TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
+
+                try {
+                    Lister ls = new Lister(ctx);
+                    ls.createAndOpenDB();
+                    mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob from SERVICESPROVIDED t0 " +
+                            " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
+                            " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='"+bill_id+"'");
+                    Log.d("000256", "Length: " + mData_billing.length);
+
+                    JSONObject jsonObject = new JSONObject(mData_billing[0][5]);
+                    String selectedService = "";
+
+                    for (int i = 0; i < mData_billing.length; i++) {
+
+                        Log.d("000256", "bill_id: " + mData_billing[i][0]);
+                        Log.d("000256", "type: " + mData_billing[i][1]);
+                        Log.d("000256", "service_name: " + mData_billing[i][2]);
+                        Log.d("000256", "performed_by: " + mData_billing[i][3]);
+                        Log.d("000256", "total: " + mData_billing[i][4]);
+                        Log.d("000256", "NAME: " + mData_billing[0][6]);
+                        Log.d("000256", "MRNumber: " + mData_billing[0][7]);
+                        Log.d("000256", "DOB: " + mData_billing[0][8]);
+
+                        if (selectedService == "") {
+                            selectedService = mData_billing[i][2];
+                            print_servicesName=selectedService;
+                            Log.d("000256", "selectedService: " + print_servicesName);
+
+                        } else {
+                            selectedService += "\n" + mData_billing[i][2];
+                            print_servicesName += "\n" + mData_billing[i][2];
+
+                            Log.d("000256", "selectedService 2: " + print_servicesName);
+
+                        }
+                    }
+                    tvBillingId.setText(mData_billing[0][0]);
+                    tvType.setText(mData_billing[0][1]);
+                    tvServiceName.setText(selectedService);
+                    tvConductedBy.setText(jsonObject.getString("ConductedBy"));
+                    tvTotalRate.setText(mData_billing[0][4] +" Rs");
+
+
+
+                } catch (Exception e) {
+                    Log.d("000369", "Err: " + e.getMessage());
+                    Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+                }
+
+                rl_Cancel.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        alertDialog.dismiss();
+                    }
+                });
+
+                rl_Print.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        alertDialog.dismiss();
+
+                        try {
+
+                            String dataToPrint = "$bighw$Hayat LHV$intro$" +
+                                    "$big$Bill#"+bill_id+"$intro$" +
+                                    "$intro$MR Number: "+mData_billing[0][7]+"$intro$" +
+                                    "Patient Name: "+mData_billing[0][6]+"$intro$" +
+                                    "DOB: "+mData_billing[0][8]+"$intro$$intro$" +
+                                    "-------------------------------$intro$Item                                      Rate$intro$" +
+                                    "-------------------------------$intro$"+print_servicesName+"            100$intro$" +
+                                    "OPD/LHV                               100$intro$-------------------------------$intro$" +
+                                    "Total                                      "+mData_billing[0][4]+"$intro$-------------------------------$intro$$intro$" +
+                                    "$bigh$Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
+
+                            Log.d("000256", "TRY: " +dataToPrint );
+
+                            Intent intentPrint = new Intent();
+                            intentPrint.setAction(Intent.ACTION_SEND);
+                            intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                            intentPrint.setType("text/plain");
+
+                            startActivity(intentPrint);
+
+                        } catch (Exception e) {
+                            Log.d("000258", "Er: " + e.getMessage());
+                        }
+
+                    }
+                });
+
+            }
+        });
+
+
+        et_Morbidity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DialogMorbidity();
+            }
+        });
+
+        spinner_data();
+
+        iv_home.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent newIntent = new Intent(ctx, HomePage_Activity.class);
+                newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(newIntent);
+            }
+        });
+
+        btn_submit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(final View v) {
+
+                if (et_PatientCondition.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Patient Condition.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_TreatmentGiven.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Treatment Given.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_Morbidity.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Morbidity.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+               /* if (spReferred.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Referred.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (spReferred.getSelectedItemPosition() == 2) {
+
+                    if (spFacilityName.getSelectedItemPosition() == 0) {
+                        final Snackbar snackbar = Snackbar.make(v, "Please Select Facility Name.", Snackbar.LENGTH_SHORT);
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+                        return;
+                    } else {
+                        Log.d("000444", "ELSE SPFacility !!!!!!!!!!!!!");
+                    }
+                } else {
+                    Log.d("000444", "ELSE spReferred !!!!!!!!!!!!!!!");
+                }
+
+                if (spReferralReason.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Referral Reason.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }*/
+                if (spPerformedBy.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                //pbProgress_card.setVisibility(View.VISIBLE);
+
+                if (serviceLocation.showCurrentLocation() == true) {
+                    latitude = serviceLocation.getLatitude();
+                    longitude = serviceLocation.getLongitude();
+                    Log.d("000444", " latitude: " + latitude);
+                    Log.d("000444", " longitude: " + longitude);
+                } else {
+
+                    serviceLocation.doAsynchronousTask.cancel();
+                    try {
+                        Lister ls = new Lister(ctx);
+                        ls.createAndOpenDB();
+
+                        String[][] mData = ls.executeReader("SELECT max(added_on),metadata,count(*) from OPD");
+
+                        if (Integer.parseInt(mData[0][2]) > 0) {
+                            JSONObject jsonObject = new JSONObject(mData[0][1]);
+                            Log.d("000444", "  Last Latitude: " + jsonObject.getString("lat"));
+                            Log.d("000444", "  Last Longitude: " + jsonObject.getString("lng"));
+
+                            latitude = Double.parseDouble(jsonObject.getString("lat"));
+                            longitude = Double.parseDouble(jsonObject.getString("lng"));
+
+                            Toast.makeText(ctx, "Data GPS !!!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            latitude = Double.parseDouble("0.0");
+                            longitude = Double.parseDouble("0.0");
+                            Toast.makeText(ctx, "Not Data GPS !!!", Toast.LENGTH_SHORT).show();
+                        }
+
+                    } catch (Exception e) {
+
+                        Log.d("000444", "Read OPD Error Catch: " + e.getMessage());
+                    }
+                }
+
+
+                try {
+                    Lister ls = new Lister(Child_OPDForm_Activity.this);
+                    ls.createAndOpenDB();
+
+                    SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    Calendar c = Calendar.getInstance();
+                    final String datetime = dates.format(c.getTime());
+
+
+                    JSONObject jobj = new JSONObject();
+                    jobj.put("lat", "" + String.valueOf(latitude));
+                    jobj.put("lng", "" + String.valueOf(longitude));
+                    jobj.put("Morbidity", "" + morbidity.toString());
+                    jobj.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
+                    jobj.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
+                    jobj.put("Datetime", "" + datetime);
+
+
+                    String added_on = String.valueOf(System.currentTimeMillis());
+
+
+                    String ans1 = "insert into OPD (bill_id, member_uid, patient_condition, treatment_given, morbidity, performed_by, metadata, record_date, added_by, is_synced, added_on)" +
+                            "values" +
+                            "(" +
+                            "'" + bill_id + "'," +
+                            "'" + child_uid + "'," +
+                            "'" + et_PatientCondition.getText().toString() + "'," +
+                            "'" + et_TreatmentGiven.getText().toString() + "'," +
+                            "'" + morbidity.toString() + "'," +
+                            "'" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1) + "'," +
+                            "'" + jobj + "'," +
+                            "'" + TodayDate + "'," +
+                            "'" + login_useruid + "'," +
+                            "'0'," +
+                            "'" + added_on + "'" +
+                            ")";
+
+                    Boolean res = ls.executeNonQuery(ans1);
+                    Log.d("000444", "Query: " + ans1);
+                    Log.d("000444", "OPD Data: " + res.toString());
+
+
+                    if (res.toString().equalsIgnoreCase("true")) {
+                        final Snackbar snackbar = Snackbar.make(v, "Data saved successfully.", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+
+                        Handler handler = new Handler();
+                        handler.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                // pbProgress_card.setVisibility(View.GONE);
+                                Intent intent = new Intent(ctx, Child_OPDRecordList_Activity.class);
+                                intent.putExtra("u_id", child_uid);
+                                startActivity(intent);
+
+                            }
+                        }, 1200);
+                    } else {
+                        final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+                    }
+
+
+                } catch (Exception e) {
+                    //    pbProgress_card.setVisibility(View.GONE);
+                    Log.d("000444", "OPD Err: " + e.getMessage());
+                    Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+                } finally {
+
+                }
+
+            }
+        });
+    }
+
+    private void spinner_data() {
+
+
+        //////////////////////Select spPerformedBy  ////////////////////////////////////
+        try {
+
+            Utils.setSpinnerPerformedBy(ctx, spPerformedBy);
+            spPerformedBy.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+
+            });
+        } catch (Exception e) {
+            Log.d("000444", "Error spPerformedBy:  " + e.getMessage());
+        }
+
+    }
+
+    private void DialogMorbidity() {
+
+       /* dialog = new Dialog(this);
+        View view = getLayoutInflater().inflate(R.layout.dialog_morbidity, null);*/
+
+        LayoutInflater layoutInflater = LayoutInflater.from(this);
+        View view = layoutInflater.inflate(R.layout.dialog_morbidity, null);
+
+        final AlertDialog alertD = new AlertDialog.Builder(this).create();
+        alertD.setView(view);
+
+        alertD.setCanceledOnTouchOutside(false);
+        alertD.setCancelable(false);
+        alertD.show();
+
+        lv = (ListView) view.findViewById(R.id.lv);
+        lv.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
+
+        searchView = (SearchView) view.findViewById(R.id.ivSerach);
+
+        TextView tvDone = (TextView) view.findViewById(R.id.tvDone);
+        tvCancel = (TextView) view.findViewById(R.id.tvCancel);
+        tvRecord = (TextView) view.findViewById(R.id.tvRecord);
+
+        // searchView.onActionViewExpanded();
+        searchView.setQueryHint("Search Morbidity Name");
+
+
+        arrayList_PreviewMorbidity = new ArrayList<>();
+        arrayList_SelectedMorbidity = new ArrayList<>();
+
+        arrayList_PreviewMorbidity.clear();
+        arrayList_SelectedMorbidity.clear();
+
+        adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_multiple_choice, arrayList_SelectedMorbidity);
+        lv.setAdapter(adapter);
+
+
+        try {
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+
+            mData_search = ls.executeReader("Select name,type from DIC_DISEASES ORDER BY UPPER(name)");
+            Log.d("000444", "Morbidity Data LEN: " + mData_search.length);
+
+            for (int i = 0; i < mData_search.length; i++) {
+
+                arrayList_SelectedMorbidity.add(mData_search[i][0] + " - " + mData_search[i][1]);
+                Log.d("000444", "Morbidity Data: " + mData_search[i][0]);
+            }
+
+            adapter.notifyDataSetChanged();
+
+            /*String[] morbidty = (String[]) arrayList.toArray(new String[0]);
+            adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, morbidty);
+            lv.setAdapter(adapter);*/
+
+
+        } catch (Exception e) {
+            Log.d("000444", "Exception spMorbidity:  " + e.getMessage());
+        }
+
+        Log.d("000897", "ArrayList: " + arrayList_PreviewMorbidity.toString());
+        Log.d("000897", "Array Size: " + arrayList_PreviewMorbidity.size());
+
+
+        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                // selected item
+                String selectedItem = ((TextView) view).getText().toString().split("@")[0];
+                Log.d("000897", "Seletcd: " + selectedItem);
+
+                try {
+                    // if (arrayList_PreviewServices.contains(selectedItem)) {
+                    if (arrayList_PreviewMorbidity.toString().contains(selectedItem)) {
+                        arrayList_PreviewMorbidity.remove(selectedItem);     //remove deselected item from the list of selected items
+                        Log.d("000897", "ArrayList: " + arrayList_PreviewMorbidity.toString());
+                        Log.d("000897", "IF Array Size: " + arrayList_PreviewMorbidity.size());
+
+                    } else {
+
+                        arrayList_PreviewMorbidity.add(selectedItem); //add selected item to the list of selected items
+
+                        Log.d("000897", "ArrayList: " + arrayList_PreviewMorbidity.toString());
+                        Log.d("000897", "ELSE Array Size: " + arrayList_PreviewMorbidity.size());
+                    }
+
+                } catch (Exception e) {
+                    Log.d("000897", "Exception :  " + e.getMessage());
+                }
+            }
+        });
+
+        tvDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if (arrayList_PreviewMorbidity.isEmpty()) {
+                    Toast.makeText(ctx, "Please Select Morbidity.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String selItems = "";
+                for (String item : arrayList_PreviewMorbidity) {
+                    if (selItems == "") {
+                        selItems = "- " + item;
+                        morbidity = item;
+
+                    } else {
+                        selItems += "\n" + "- " + item;
+                        morbidity += "," + item;
+
+                    }
+                }
+                et_Morbidity.setText(selItems);
+                alertD.dismiss();
+
+            }
+        });
+
+        tvCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertD.dismiss();
+            }
+        });
+
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String query) {
+                globalSearchQuery(query);
+
+             /*   if (arrayList.contains(query)) {
+                    adapter.getFilter().filter(query);
+                    Log.d("000444", "IF :  " + query);
+                } else {
+                    Log.d("000444", "ELSE :  ");
+                    // Toast.makeText(Child_OPDForm_Activity.this, "No Match found", Toast.LENGTH_LONG).show();
+                }*/
+                return false;
+            }
+        });
+
+    }
+
+    private void globalSearchQuery(String query) {
+
+        arrayList_SelectedMorbidity.clear();
+
+        try {
+
+            Lister ls = new Lister(this);
+            ls.createAndOpenDB();
+            mData_search = ls.executeReader("Select name,type from DIC_DISEASES where  name LIKE  '%" + query.toString() + "%' ORDER BY UPPER(name)");
+
+            Log.d("000444", "Srch Query DATA LEN: " + String.valueOf(mData_search.length));
+
+            if (mData_search != null) {
+                tvRecord.setVisibility(View.GONE);
+
+                for (int i = 0; i < mData_search.length; i++) {
+
+                    arrayList_SelectedMorbidity.add(mData_search[i][0] + " - " + mData_search[i][1]);
+                    Log.d("000444", "Srch Mor Data: " + mData_search[i][0]);
+                }
+                adapter.notifyDataSetChanged();
+
+              /*  String[] morbidty = (String[]) arrayList.toArray(new String[0]);
+                adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, morbidty);
+                lv.setAdapter(adapter);*/
+
+            } else {
+                adapter.notifyDataSetChanged();
+                Log.d("000444", "ELSE :  ");
+                //Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            adapter.notifyDataSetChanged();
+            tvRecord.setVisibility(View.VISIBLE);
+            tvRecord.setText(Html.fromHtml("No record found for " + "&ldquo; " + query.toString() + " &rdquo;"));
+            Log.d("000444", "Search Exception" + e.getMessage());
+        }
+
+    }
+
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (Integer.parseInt(android.os.Build.VERSION.SDK) > 5
+                && keyCode == KeyEvent.KEYCODE_BACK
+                && event.getRepeatCount() == 0) {
+            Log.d("CDA", "onKeyDown Called");
+            onBackPressed();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public void onBackPressed() {
+
+        android.app.AlertDialog.Builder dialogBuilder = new android.app.AlertDialog.Builder(ctx);
+        dialogBuilder.setIcon(ctx.getResources().getDrawable(R.drawable.ic_exit_to_app_black_24dp));
+        dialogBuilder.setMessage("Are you sure you want to delete this service?");
+        dialogBuilder.setPositiveButton("Yes", null);
+        dialogBuilder.setNegativeButton("No", null);
+
+        final android.app.AlertDialog alertDialog = dialogBuilder.create();
+        alertDialog.show();
+
+        Button positiveButton = alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        // override the text color of positive button
+        positiveButton.setTextColor(getResources().getColor(R.color.dark_blue_color));
+
+        positiveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                try {
+                    Lister ls = new Lister(ctx);
+                    ls.createAndOpenDB();
+                    String delete = "DELETE from SERVICESPROVIDED where bill_id='" + bill_id + "'";
+                    Boolean query = ls.executeNonQuery(delete);
+                    Log.d("000444", "DELETED Query: " + query);
+
+                    if (query == true) {
+                        alertDialog.dismiss();
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_opd), "Services deleted successfully.", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+
+                        Handler handler = new Handler();
+                        handler.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                Intent intent = new Intent(ctx, Child_OPDRecordList_Activity.class);
+                                intent.putExtra("u_id", child_uid);
+                                startActivity(intent);
+
+                            }
+                        }, 1200);
+                    } else {
+                        alertDialog.dismiss();
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_opd), "Something wrong.", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.dark_blue_color));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+                    }
+                } catch (Exception e) {
+                    Log.d("000444", "DELETED Ser Err: " + e.getMessage());
+                }
+            }
+        });
+
+        Button negativeButton = alertDialog.getButton(DialogInterface.BUTTON_NEGATIVE);
+        // override the text color of negative button
+        negativeButton.setTextColor(getResources().getColor(R.color.dark_blue_color));
+        // provides login_dialog_shape implementation to negative button click
+        negativeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Toast.makeText(getApplicationContext(),"Work ok Cancel",Toast.LENGTH_SHORT).show();
+                alertDialog.dismiss();
+            }
+        });
+    }
+}

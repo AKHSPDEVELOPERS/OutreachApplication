@@ -9,26 +9,21 @@ import android.widget.Spinner;
 
 import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
 
-import net.sqlcipher.database.SQLiteDatabase;
+
 
 import java.util.ArrayList;
 import java.util.List;
 
-
-/**
- * Created by Usman on 10/02/2017.
- */
 public class Utils {
 
+ public static  String[] unit, area,allArea,morbidity,referTo,performedBy,referType,whatProblem,referBy,referReason;
 
     public static void setSpinnerGender(Context ctx, Spinner spUC) {
 
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
+            ls.createAndOpenDB();
             String[][] mData = ls.executeReader("select label from DICTIONARY where type = 'gender'");
 
             List a = new ArrayList();
@@ -55,26 +50,24 @@ public class Utils {
 
     }
 
-    public static void setSpinnerUC(Context ctx, Spinner spUC) {
+    public static void setSpinnerUnit(Context ctx, Spinner spUC) {
 
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
-            String[][] mData = ls.executeReader("select name from UNIONCOUNCIL order by name ");
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select name from LOC_UNIT order by name ");
 
             List a = new ArrayList();
             for(int i=0; i<mData.length; i++){
                 a.add(mData[i][0]);
             }
 
-            Log.d("000222", "SpUC name: "+a);
+            Log.d("000222", "SpUnit name: "+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            unit = (String[]) a.toArray(new String[0]);
 
-            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, unit); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spUC.setAdapter(
                     new NothingSelectedSpinnerAdapter(
@@ -83,13 +76,13 @@ public class Utils {
                             ctx));
 
         } catch (Exception ex) {
-            Log.d("000222", "Exception UC:  "+ex);
+            Log.d("000222", "Exception Unit:  "+ex);
             ex.printStackTrace();
         }
 
     }
 
-    public static void setSpinnerVillage(Context ctx, Spinner spVillage,String[][] dataArray ) {
+    public static void setSpinnerArea(Context ctx, Spinner spVillage,String[][] dataArray ) {
 
         try {
 
@@ -98,9 +91,9 @@ public class Utils {
                 a.add(dataArray[i][0]);
             }
 
-            Log.d("000222", "spVillage Name:"+a);
+            Log.d("000222", "spArea Name:"+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            area = (String[]) a.toArray(new String[0]);
 
             ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -113,33 +106,32 @@ public class Utils {
 
 
         } catch (Exception ex) {
-            Log.d("0000999", "Exception spVillage: "+ex);
+            Log.d("0000999", "Exception spArea: "+ex);
             ex.printStackTrace();
         }
 
     }
 
-    public static void setSpinnerAllVillage(Context ctx, Spinner spHealthFacility) {
+    public static void setSpinnerAllArea(Context ctx, Spinner spHealthFacility) {
 
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
-            String[][] mData = ls.executeReader("select name from VILLAGES  order by name ");
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select name from LOC_AREA  order by name ");
 
             List a = new ArrayList();
 
             for(int i=0; i<mData.length; i++){
+
                 a.add(mData[i][0]);
             }
 
-            Log.d("000222", "spVillge Name: "+a);
+            Log.d("000222", "spArea Name: "+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            allArea = (String[]) a.toArray(new String[0]);
 
-            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, allArea); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spHealthFacility.setAdapter(
                     new NothingSelectedSpinnerAdapter(
@@ -150,7 +142,7 @@ public class Utils {
 
 
         } catch (Exception ex) {
-            Log.d("000222", "Exception spVillage: "+ex);
+            Log.d("000222", "Exception spArea: "+ex);
             ex.printStackTrace();
         }
 
@@ -161,27 +153,27 @@ public class Utils {
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
-            String[][] mData = ls.executeReader("select label from DICTIONARY where type = 'Morbidity'");
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select label from DICTIONARY where type = 'DISEASE'");
 
             List a = new ArrayList();
+            a.add("Select an option");
             for(int i=0; i<mData.length; i++){
                 a.add(mData[i][0]);
             }
 
             Log.d("000222", "spMorbidity name: "+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            morbidity = (String[]) a.toArray(new String[0]);
 
-            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, R.layout.sp_title_morbidity, morbidity); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            spMorbidity.setAdapter(
+            spMorbidity.setAdapter(spinnerArrayAdapter);
+            /*spMorbidity.setAdapter(
                     new NothingSelectedSpinnerAdapter(
                             spinnerArrayAdapter,
                             R.layout.sp_title_morbidity,
-                            ctx));
+                            ctx));*/
 
         } catch (Exception ex) {
             Log.d("000222", "Exception spMorbidity:  "+ex);
@@ -190,15 +182,13 @@ public class Utils {
 
     }
 
-    public static void setSpinnerFacilityName(Context ctx, Spinner spFacility) {
+    public static void setSpinnerReferTo(Context ctx, Spinner spFacility) {
 
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
-            String[][] mData = ls.executeReader("select label from DICTIONARY where type = 'FacilityName'");
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select name from DIC_REFERFACILITIES order by name");
 
             List a = new ArrayList();
             for(int i=0; i<mData.length; i++){
@@ -207,9 +197,9 @@ public class Utils {
 
             Log.d("000222", "SpFacility name: "+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            referTo = (String[]) a.toArray(new String[0]);
 
-            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, referTo); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spFacility.setAdapter(
                     new NothingSelectedSpinnerAdapter(
@@ -224,15 +214,13 @@ public class Utils {
 
     }
 
-    public static void setSpinnerReferralReason(Context ctx, Spinner spReferralReason) {
+    public static void setSpinnerReferType(Context ctx, Spinner spReferType) {
 
         try {
 
             Lister ls = new Lister(ctx);
-            SQLiteDatabase.loadLibs(ctx);
-            ls.createAndOpenDB(ctx.getResources().getString(R.string.database_password));
-
-            String[][] mData = ls.executeReader("select label from DICTIONARY where type = 'ReferralReason'");
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select type from DIC_REFERRAL_TYPE order by upper(type)");
 
             List a = new ArrayList();
             for(int i=0; i<mData.length; i++){
@@ -241,11 +229,11 @@ public class Utils {
 
             Log.d("000222", "spReferralReason name: "+a);
 
-            String[] area = (String[]) a.toArray(new String[0]);
+            referType= (String[]) a.toArray(new String[0]);
 
-            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, area); //selected item will look like a spinner set from XML
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, referType); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            spReferralReason.setAdapter(
+            spReferType.setAdapter(
                     new NothingSelectedSpinnerAdapter(
                             spinnerArrayAdapter,
                             R.layout.sp_title_referralreason,
@@ -256,6 +244,139 @@ public class Utils {
             ex.printStackTrace();
         }
 
+    }
+
+
+    public static void setSpinnerReferralReason(Context ctx, Spinner spReferReason) {
+
+        try {
+
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select reason from DIC_REFERREASON order by upper(reason)");
+
+            List a = new ArrayList();
+            for(int i=0; i<mData.length; i++){
+                a.add(mData[i][0]);
+            }
+
+            Log.d("000222", "spReferReason name: "+a);
+
+            referReason= (String[]) a.toArray(new String[0]);
+
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, referReason); //selected item will look like a spinner set from XML
+            spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spReferReason.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            spinnerArrayAdapter,
+                            R.layout.sp_title_referralreason,
+                            ctx));
+
+        } catch (Exception ex) {
+            Log.d("000222", "Exception spReferReason:  "+ex);
+            ex.printStackTrace();
+        }
+
+    }
+
+
+    public static String[] setSpinnerPerformedBy(Context ctx, Spinner spPerformedBy) {
+
+        try {
+
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select type from DIC_CONSULTANT_TYPE order by type ");
+
+            List a = new ArrayList();
+            for(int i=0; i<mData.length; i++){
+                a.add(mData[i][0]);
+            }
+
+            Log.d("000222", "spPerformedBy name: "+a);
+
+             performedBy = (String[]) a.toArray(new String[0]);
+
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, performedBy); //selected item will look like a spinner set from XML
+            spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spPerformedBy.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            spinnerArrayAdapter,
+                            R.layout.sp_title_referralreason,
+                            ctx));
+
+        } catch (Exception ex) {
+            Log.d("000222", "Exception spPerformedBy:  "+ex);
+            ex.printStackTrace();
+        }
+
+        return new String[0];
+    }
+
+    public static String[] setSpinnerReferBy(Context ctx, Spinner spReferBy) {
+
+        try {
+
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            String[][] mData = ls.executeReader("select type from DIC_CONSULTANT_TYPE order by type ");
+
+            List a = new ArrayList();
+            for(int i=0; i<mData.length; i++){
+                a.add(mData[i][0]);
+            }
+
+            Log.d("000222", "spPerformedBy name: "+a);
+
+            referBy = (String[]) a.toArray(new String[0]);
+
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, referBy); //selected item will look like a spinner set from XML
+            spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spReferBy.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            spinnerArrayAdapter,
+                            R.layout.sp_title_referralreason,
+                            ctx));
+
+        } catch (Exception ex) {
+            Log.d("000222", "Exception spPerformedBy:  "+ex);
+            ex.printStackTrace();
+        }
+
+        return new String[0];
+    }
+
+    public static String[] setSpinnerWhatProblem(Context ctx, Spinner spWhatProblem) {
+
+        try {
+
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            String[][] mData_problems = ls.executeReader("Select assessment_name from DIC_ASSESSMENT GROUP  BY UPPER(assessment_name)");
+
+            List a = new ArrayList();
+            for(int i=0; i<mData_problems.length; i++){
+                a.add(mData_problems[i][0]);
+            }
+
+            Log.d("000222", "spWhatProblem name: "+a);
+
+             whatProblem = (String[]) a.toArray(new String[0]);
+
+            ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, whatProblem); //selected item will look like a spinner set from XML
+            spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spWhatProblem.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            spinnerArrayAdapter,
+                            R.layout.sp_title_referralreason,
+                            ctx));
+
+        } catch (Exception ex) {
+            Log.d("000222", "Exception spWhatProblem:  "+ex);
+            ex.printStackTrace();
+        }
+
+        return new String[0];
     }
 
 

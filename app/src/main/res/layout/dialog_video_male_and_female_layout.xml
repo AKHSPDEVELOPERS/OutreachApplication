@@ -5,7 +5,6 @@
     android:layout_height="wrap_content"
     android:background="@color/color_white">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,6 +23,12 @@
             android:src="@drawable/ic_close_black_24dp"
             android:tint="@color/pink_color" />
 
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbarSize="0dp"
+            android:scrollbarThumbVertical="@android:color/transparent">
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,6 +38,7 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/_20sdp">
 
+
 <!--            15 to 19 Ages-->
             <RelativeLayout
                 android:id="@+id/rl_1"
@@ -41,6 +47,7 @@
                 android:layout_gravity="center_vertical">
 
                 <com.rey.material.widget.CheckBox
+                    android:fontFamily="@font/raleway_medium"
                     android:id="@+id/checkbox_15to19_age"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -82,6 +89,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_30sdp"
                         android:text="Male"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -118,6 +126,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -155,6 +164,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_15sdp"
                         android:text="Female"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -162,7 +172,7 @@
                         android:id="@+id/rl_add_female_15to19_age"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"
-                        android:layout_marginLeft="@dimen/_1sdp"
+
                         android:layout_toRightOf="@+id/tv_female"
                         android:background="@drawable/edittext_background_layout">
 
@@ -192,6 +202,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -229,6 +240,7 @@
 
 
                 <com.rey.material.widget.CheckBox
+                    android:fontFamily="@font/raleway_medium"
                     android:id="@+id/checkbox_20to49_age"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -270,6 +282,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_30sdp"
                         android:text="Male"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -306,6 +319,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -343,6 +357,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_15sdp"
                         android:text="Female"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -350,7 +365,7 @@
                         android:id="@+id/rl_add_female_20to49_age"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"
-                        android:layout_marginLeft="@dimen/_1sdp"
+
                         android:layout_toRightOf="@+id/tv_female_20to49_age"
                         android:background="@drawable/edittext_background_layout">
 
@@ -380,6 +395,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -416,6 +432,7 @@
 
 
                 <com.rey.material.widget.CheckBox
+                    android:fontFamily="@font/raleway_medium"
                     android:id="@+id/checkbox_49plus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -457,6 +474,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_30sdp"
                         android:text="Male"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -493,6 +511,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -530,6 +549,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_15sdp"
                         android:text="Female"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -537,7 +557,7 @@
                         android:id="@+id/rl_add_female_49plus_age"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"
-                        android:layout_marginLeft="@dimen/_1sdp"
+
                         android:layout_toRightOf="@+id/tv_female_49plus_age"
                         android:background="@drawable/edittext_background_layout">
 
@@ -567,6 +587,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -603,6 +624,7 @@
 
 
                 <com.rey.material.widget.CheckBox
+                    android:fontFamily="@font/raleway_medium"
                     android:id="@+id/checkbox_community_leaders"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -646,6 +668,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_30sdp"
                         android:text="Male"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -682,6 +705,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -719,6 +743,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginRight="@dimen/_15sdp"
                         android:text="Female"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/text_color"
                         android:textSize="@dimen/_15sdp" />
 
@@ -726,7 +751,7 @@
                         android:id="@+id/rl_add_female_communityleaders"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"
-                        android:layout_marginLeft="@dimen/_1sdp"
+
                         android:layout_toRightOf="@+id/tv_female_communityleaders"
                         android:background="@drawable/edittext_background_layout">
 
@@ -756,6 +781,7 @@
                             android:layout_gravity="center_vertical"
                             android:gravity="center_vertical"
                             android:text="0"
+                            android:fontFamily="@font/raleway_medium"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_16sdp" />
 
@@ -781,26 +807,28 @@
 
             </LinearLayout>
 
-        </LinearLayout>
 
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:padding="5dp">
-
-            <Button
-                android:id="@+id/btn_jamaa_kre"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/login_button_shape_layout"
-                android:text="Continue"
-                android:textAllCaps="false"
-                android:textColor="@color/color_white"
-                android:textSize="@dimen/_16sdp" />
+                <Button
+                    android:id="@+id/btn_jamaa_kre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/login_button_shape_layout"
+                    android:text="Continue"
+                    android:layout_marginTop="@dimen/_30sdp"
+                    android:layout_gravity="center_horizontal"
+                    android:textAllCaps="false"
+                    android:fontFamily="@font/raleway_medium"
+                    android:layout_marginRight="@dimen/_10sdp"
+                    android:layout_marginLeft="@dimen/_10sdp"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/_16sdp" />
 
         </LinearLayout>
+
+        </ScrollView>
+
+
+
 
 
     </LinearLayout>

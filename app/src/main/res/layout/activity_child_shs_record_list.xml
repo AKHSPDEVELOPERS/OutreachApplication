@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ChildDashboardActivities.ChildSHSActivities.Child_SHSRecordList_Activity">
+    tools:context=".LHV_App.ChildDashboardActivities.ChildSHSActivities.Child_SHSRecordList_Activity">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -24,6 +24,7 @@
                 android:layout_centerInParent="true">
 
                 <TextView
+                    android:fontFamily="@font/raleway_medium"
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -139,8 +140,9 @@
                     android:layout_gravity="center_horizontal"
                     android:gravity="center_horizontal"
                     android:text="Name"
+                    android:fontFamily="@font/raleway_medium"
                     android:textColor="@color/register_khandan_text_color"
-                    android:textSize="@dimen/_16sdp" />
+                    android:textSize="@dimen/_14sdp" />
 
                 <View
                     android:layout_width="@dimen/_150sdp"
@@ -167,6 +169,7 @@
                         android:layout_weight="1"
                         android:gravity="left"
                         android:text="Age: "
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/light_grey_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -177,6 +180,7 @@
                         android:layout_weight="1"
                         android:gravity="right"
                         android:text="0.0 Years 0.0 Months"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/register_khandan_text_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -209,8 +213,8 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginTop="15dp"
-                    android:paddingBottom="@dimen/_15sdp">
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:paddingBottom="@dimen/_10sdp">
 
                     <ListView
                         android:id="@+id/lv"
@@ -218,7 +222,6 @@
                         android:layout_height="match_parent"
                         android:layout_above="@+id/btn_addform"
                         android:layout_marginBottom="@dimen/_10sdp"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:divider="#00ffffff"
                         android:dividerHeight="0dp"
                         android:listSelector="@android:color/transparent"
@@ -236,6 +239,7 @@
                         android:layout_centerHorizontal="true"
                         android:background="@drawable/login_button_shape_layout"
                         android:text="Add New Form"
+                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/color_white"
                         android:textSize="@dimen/_16sdp" />
 

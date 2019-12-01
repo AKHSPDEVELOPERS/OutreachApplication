@@ -3,6 +3,7 @@ package com.akdndhrc.hayatpk_lhv.Adapter;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Build;
+import android.support.annotation.RequiresApi;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -42,6 +43,7 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
         return childPosition;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public View getChildView(int groupPosition, final int childPosition,
                              boolean isLastChild, View convertView, ViewGroup parent) {
@@ -51,8 +53,8 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
         final String childText = (String) getChild(groupPosition, childPosition);
 
         Log.d("000999","Name: "+childText.split("@")[1]);
-        Log.d("000999","Gender: "+childText.split("@")[2]);
-        Log.d("000999","Age: "+childText.split("@")[3]);
+        Log.d("000999","Age: "+childText.split("@")[2]);
+        Log.d("000999","Gender: "+childText.split("@")[3]);
 
         if (convertView == null) {
             holder = new ViewHolder();
@@ -80,11 +82,12 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
       //  holder.hp_lv_tvGaon.setText(childText.split("@")[4]);
         holder.hp_lv_tvGaon.setVisibility(View.GONE);
 
-        if (Integer.parseInt(childText.split("@")[3]) < 3)
+
+        if (groupPosition == 0)
         {
             if (childPosition % 2 == 0)
             {
-                if (childText.split("@")[2].equalsIgnoreCase("1"))
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
                 {
                     holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
                 }
@@ -97,14 +100,12 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
                     holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
                 }
             }
+            else{
 
-            else {
-
-                if (childText.split("@")[2].equalsIgnoreCase("1"))
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
                 {
                     holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
                 }
-
                 else{
                     holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_femalepink_icon));
                 }
@@ -114,29 +115,79 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
                     holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
                 }
             }
-
         }
 
-        else {
-
-                holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
-                if (childPosition % 2 == 0) {
-
-                    holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                        holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
-                    }
-                } else {
-
-                    holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                        holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_bluecolor));
-                    }
+        else if (groupPosition == 1)
+        {
+            if (childPosition % 2 == 0)
+            {
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
+                }
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_femalepink_icon));
                 }
 
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+            }
+            else{
 
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
+                }
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_femalepink_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+            }
         }
 
+        else if (groupPosition == 2)
+        {
+            if (childPosition % 2 == 0)
+            {
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_man_icon));
+                    holder.iv_gender_icon.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+            }
+            else{
+
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_man_icon));
+                    holder.iv_gender_icon.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+
+            }
+        }
 
         return convertView;
     }
@@ -175,7 +226,7 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
         String headerTitle = (String) getGroup(groupPosition);
         if (convertView == null) {
             LayoutInflater infalInflater = (LayoutInflater) this._context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-            convertView = infalInflater.inflate(R.layout.custom_homepage_header_list, null);
+            convertView = infalInflater.inflate(R.layout.custom_lv_header_homepage, null);
         }
 
         TextView lblListHeader = (TextView) convertView.findViewById(R.id.tvName);
@@ -209,3 +260,99 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
 
     }
 }
+
+
+    /*    if (Integer.parseInt(childText.split("@")[2]) <= 12)
+        {
+            if (childPosition % 2 == 0)
+            {
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
+                }
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_femalepink_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+            }
+
+            else {
+
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_maleblue_icon));
+                }
+
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_femalepink_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+            }
+
+        }
+
+        else {
+
+            if (childPosition % 2 == 0)
+            {
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_man_icon));
+                    holder.iv_gender_icon.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+            }
+
+            else {
+
+                if (childText.split("@")[3].equalsIgnoreCase("1"))
+                {
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_man_icon));
+                    holder.iv_gender_icon.setBackgroundTintList(_context.getResources().getColorStateList(R.color.light_blue_color));
+                }
+
+                else{
+                    holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
+                }
+
+                holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_bluecolor));
+                }
+            }*/
+                /*holder.iv_gender_icon.setBackground(_context.getResources().getDrawable(R.drawable.ic_woman_icon));
+                if (childPosition % 2 == 0) {
+
+                    holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.light_pink_color));
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                    }
+                } else {
+
+                    holder.rl_background.setBackgroundColor(_context.getResources().getColor(R.color.color_white));
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        holder.rl_left_topbottomcorner.setBackgroundTintList(_context.getResources().getColorStateList(R.color.hp_listview_textview_bluecolor));
+                    }
+                }
+
+
+       }
+        */
+
+

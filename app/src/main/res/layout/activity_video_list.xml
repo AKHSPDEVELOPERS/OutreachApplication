@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DashboardActivities.VideoActivities.VideoList_Activity">
+    tools:context=".LHV_App.DashboardActivities.VideoActivities.VideoList_Activity">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -26,6 +26,7 @@
 
                 <TextView
                     android:id="@+id/tv"
+                    android:fontFamily="@font/raleway_medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"

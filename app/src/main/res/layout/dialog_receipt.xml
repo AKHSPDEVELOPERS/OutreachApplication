@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/cr_rectangle_layout"
+    android:backgroundTint="@color/color_white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/_5sdp"
+        android:paddingTop="@dimen/_5sdp"
+        android:paddingRight="@dimen/_5sdp"
+        android:paddingBottom="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tv1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:drawableRight="@drawable/ic_receipt_black_24dp"
+            android:drawablePadding="@dimen/_3sdp"
+            android:drawableTint="@color/dark_blue_color"
+            android:fontFamily="@font/raleway_medium"
+            android:padding="@dimen/_5sdp"
+            android:text="Receipt"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_16sdp"
+            android:textStyle="bold" />
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/tvBill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableLeft="@drawable/circle_shape_red"
+                android:drawablePadding="@dimen/_5sdp"
+                android:drawableTint="@color/light_blue_color"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:text="Billing Id:"
+                android:textColor="@color/light_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/tvBillingId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_toRightOf="@+id/tvBill"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center_horizontal"
+                android:padding="@dimen/_5sdp"
+                android:text="2019-05-11-0002"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvFormType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableLeft="@drawable/circle_shape_red"
+                android:drawablePadding="@dimen/_5sdp"
+                android:drawableTint="@color/light_blue_color"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:text="Type:"
+                android:textColor="@color/light_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/tvType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toRightOf="@+id/tvFormType"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center_horizontal"
+                android:padding="@dimen/_5sdp"
+                android:text="OPD"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvSName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableLeft="@drawable/circle_shape_red"
+                android:drawablePadding="@dimen/_5sdp"
+                android:drawableTint="@color/light_blue_color"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:text="Service Name:"
+                android:textColor="@color/light_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/tvServiceName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/tvSName"
+                android:gravity="left|center_vertical"
+                android:padding="@dimen/_5sdp"
+                android:text="Service Name"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvConducted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableLeft="@drawable/circle_shape_red"
+                android:drawablePadding="@dimen/_5sdp"
+                android:drawableTint="@color/light_blue_color"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:text="Conducted By:"
+                android:textColor="@color/light_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/tvConductedBy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/tvConducted"
+                android:gravity="left|center_vertical"
+                android:padding="@dimen/_5sdp"
+                android:text="LHV"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableLeft="@drawable/circle_shape_red"
+                android:drawablePadding="@dimen/_5sdp"
+                android:drawableTint="@color/light_blue_color"
+                android:fontFamily="@font/raleway_medium"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:text="Total Amount:"
+                android:textColor="@color/light_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+            <TextView
+                android:id="@+id/tvTotalRate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/tvTotal"
+                android:gravity="left|center_vertical"
+                android:padding="@dimen/_5sdp"
+                android:text="100"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_12sdp" />
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:orientation="horizontal"
+            android:padding="@dimen/_5sdp"
+            android:weightSum="2">
+
+
+            <RelativeLayout
+                android:id="@+id/rl_Cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginRight="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:background="@drawable/button_with_stroke_only_layout"
+                android:padding="@dimen/_10sdp">
+
+                <TextView
+                    android:id="@+id/as"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="Cancel"
+                    android:textAllCaps="true"
+                    android:textColor="@color/dark_blue_color"
+                    android:textSize="@dimen/_12sdp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/rl_Print"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:background="@color/dark_blue_color"
+                android:padding="@dimen/_10sdp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:drawableLeft="@drawable/ic_print_black_24dp"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:text="Print"
+                    android:textAllCaps="true"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/_12sdp" />
+
+            </RelativeLayout>
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

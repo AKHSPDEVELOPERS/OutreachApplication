@@ -1,0 +1,985 @@
+package com.akdndhrc.hayatpk_lhv.LHV_App.MotherDashboardActivities.MotherAHSActivities;
+
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.support.design.widget.Snackbar;
+import android.support.v7.app.AppCompatActivity;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.akdndhrc.hayatpk_lhv.LHV_App.HomePage_Activity;
+import com.akdndhrc.hayatpk_lhv.DatabaseFiles.Lister;
+import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
+import com.akdndhrc.hayatpk_lhv.NothingSelectedSpinnerAdapter;
+import com.akdndhrc.hayatpk_lhv.R;
+import com.akdndhrc.hayatpk_lhv.Utils;
+
+
+import org.json.JSONObject;
+
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+
+public class Mother_AHSFormView_Activity extends AppCompatActivity {
+
+    Context ctx = Mother_AHSFormView_Activity.this;
+
+    EditText et_BMI, et_BP, et_BloodGlucoseLevel, et_CholesterolLevel, et_HBLevel, et_Weight, et_Height, et_Diastolic, et_Systolic;
+    Spinner spPerformedBy, spBloodGlucose;
+    Button btn_submit;
+
+
+    ImageView iv_editform, iv_receipt;
+    String mother_uid, TodayDate, login_useruid, added_on;
+
+
+    String[][] mData_AHS;
+    TextView tv_HBLStatus, tv_CLStatus, tv_BGLStatus, tvBMI_Status;
+    String print_servicesName,bill_id;
+    String[][] mData_billing;
+
+    ProgressBar pbProgress;
+    JSONObject jsonObject;
+    Dialog alertDialog;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_mother_ahs_form_view);
+
+
+        Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Mother_AHSFormView_Activity.class));
+
+        mother_uid = getIntent().getExtras().getString("u_id");
+        added_on = getIntent().getExtras().getString("added_on");
+        bill_id = getIntent().getExtras().getString("bill_id");
+
+        SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd");
+        final Calendar c = Calendar.getInstance();
+        TodayDate = dates.format(c.getTime());
+
+        //Get shared USer name
+        try {
+            SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
+            String shared_useruid = prefelse.getString("login_userid", null); // getting String
+            login_useruid = shared_useruid;
+            Log.d("mahsfv", "USER UID: " + login_useruid);
+
+        } catch (Exception e) {
+            Log.d("mahsfv", "Shared Err:" + e.getMessage());
+        }
+
+        //ImageView
+        iv_editform = findViewById(R.id.iv_editform);
+        iv_receipt = findViewById(R.id.iv_receipt);
+
+
+        //EditText
+        et_Weight = findViewById(R.id.et_Weight);
+        et_Height = findViewById(R.id.et_Height);
+        et_BMI = findViewById(R.id.et_BMI);
+        et_BP = findViewById(R.id.et_BP);
+        et_Systolic = findViewById(R.id.et_Systolic);
+        et_Diastolic = findViewById(R.id.et_Diastolic);
+        et_BloodGlucoseLevel = findViewById(R.id.et_BloodGlucoseLevel);
+        et_CholesterolLevel = findViewById(R.id.et_CholesterolLevel);
+        et_HBLevel = findViewById(R.id.et_HBLevel);
+
+
+        //Spinner
+        spBloodGlucose = findViewById(R.id.spBloodGlucose);
+        spPerformedBy = findViewById(R.id.spPerformedBy);
+
+        //TextView
+        tv_HBLStatus = findViewById(R.id.tv_HBLStatus);
+        tv_CLStatus = findViewById(R.id.tv_CLStatus);
+        tv_BGLStatus = findViewById(R.id.tv_BGLStatus);
+        tvBMI_Status = findViewById(R.id.tvBMI_Status);
+
+        //Button
+        btn_submit = findViewById(R.id.btn_submit);
+
+
+        //Progress
+        pbProgress = findViewById(R.id.pbProgress);
+
+
+        spinner_data();
+
+        ////////////////////////BloodGlucoseLevel //////////////////
+
+        et_BloodGlucoseLevel.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                calculateBGL();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        //////////////////////// CholesterolLevel //////////////////
+
+        et_CholesterolLevel.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                calculateCholesLevel();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        //////////////////////// HB Level //////////////////
+
+        et_HBLevel.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                calculateHBLevel();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+
+        ///////////////////////////////  WEIGHT  / ////////////////////////////////
+
+        et_Weight.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                calculateBMI();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        ///////////////////////////////  HEIGHT  / ////////////////////////////////
+        et_Height.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                calculateBMI();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+
+        iv_receipt.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+               print_receipt();
+            }
+        });
+
+
+        iv_editform.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pbProgress.setVisibility(View.VISIBLE);
+
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+
+                        et_Weight.setEnabled(true);
+                        et_Height.setEnabled(true);
+                        et_BMI.setEnabled(true);
+                        et_Systolic.setEnabled(true);
+                        et_Diastolic.setEnabled(true);
+                        spBloodGlucose.setEnabled(true);
+                        et_BloodGlucoseLevel.setEnabled(true);
+                        et_CholesterolLevel.setEnabled(true);
+                        et_HBLevel.setEnabled(true);
+                        spPerformedBy.setEnabled(true);
+
+
+                        btn_submit.setVisibility(View.VISIBLE);
+                        pbProgress.setVisibility(View.GONE);
+                        iv_editform.setVisibility(View.GONE);
+
+
+                        et_Systolic.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
+                        et_Diastolic.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
+
+
+                    }
+                }, 2500);
+
+            }
+        });
+
+
+        btn_submit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if (et_BMI.getText().toString().isEmpty() && et_BMI.getText().toString().equalsIgnoreCase("--")) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_Systolic.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Systolic Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+                if (et_Diastolic.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Diastolic Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (spBloodGlucose.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select  Blood Glucose Type.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+                if (et_BloodGlucoseLevel.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Blood Glucose Level.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_CholesterolLevel.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Cholesterol Level.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_HBLevel.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter HB Level.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+
+                if (spPerformedBy.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+
+                update_data(v);
+            }
+        });
+
+    }
+
+    private void print_receipt() {
+        final Dialog alertDialog = new Dialog(ctx);
+        LayoutInflater layout = LayoutInflater.from(ctx);
+        final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
+        alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        alertDialog.setContentView(dialogView);
+        alertDialog.setCanceledOnTouchOutside(false);
+        alertDialog.setCancelable(false);
+        alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        alertDialog.show();
+
+        //Relative Layout
+        RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
+        RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
+
+        //TextView
+        TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
+        TextView tvType = dialogView.findViewById(R.id.tvType);
+        TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
+        TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
+        TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
+
+        try {
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob from SERVICESPROVIDED t0 " +
+                    " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
+                    " where t0.member_uid='" + mother_uid + "' AND t0.bill_id ='"+bill_id+"'");
+            Log.d("000256", "Length: " + mData_billing.length);
+
+            JSONObject jsonObject = new JSONObject(mData_billing[0][5]);
+            String selectedService = "";
+
+            for (int i = 0; i < mData_billing.length; i++) {
+
+                Log.d("000256", "bill_id: " + mData_billing[i][0]);
+                Log.d("000256", "type: " + mData_billing[i][1]);
+                Log.d("000256", "service_name: " + mData_billing[i][2]);
+                Log.d("000256", "performed_by: " + mData_billing[i][3]);
+                Log.d("000256", "total: " + mData_billing[i][4]);
+                Log.d("000256", "NAME: " + mData_billing[0][6]);
+                Log.d("000256", "MRNumber: " + mData_billing[0][7]);
+                Log.d("000256", "DOB: " + mData_billing[0][8]);
+
+                if (selectedService == "") {
+                    selectedService = mData_billing[i][2];
+                    print_servicesName=selectedService;
+                    Log.d("000256", "selectedService: " + print_servicesName);
+
+                } else {
+                    selectedService += "\n" + mData_billing[i][2];
+                    print_servicesName += "\n" + mData_billing[i][2];
+
+                    Log.d("000256", "selectedService 2: " + print_servicesName);
+
+                }
+            }
+            tvBillingId.setText(mData_billing[0][0]);
+            tvType.setText(mData_billing[0][1]);
+            tvServiceName.setText(selectedService);
+            tvConductedBy.setText(jsonObject.getString("ConductedBy"));
+            tvTotalRate.setText(mData_billing[0][4] +" Rs");
+
+
+
+        } catch (Exception e) {
+            Log.d("000369", "Err: " + e.getMessage());
+            Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+        }
+
+        rl_Cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+            }
+        });
+
+        rl_Print.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+
+                try {
+
+                    String dataToPrint = "$bighw$Hayat LHV$intro$" +
+                            "$big$Bill#"+bill_id+"$intro$" +
+                            "$intro$MR Number: "+mData_billing[0][7]+"$intro$" +
+                            "Patient Name: "+mData_billing[0][6]+"$intro$" +
+                            "DOB: "+mData_billing[0][8]+"$intro$$intro$" +
+                            "-------------------------------$intro$Item                                      Rate$intro$" +
+                            "-------------------------------$intro$"+print_servicesName+"            100$intro$" +
+                            "OPD/LHV                               100$intro$-------------------------------$intro$" +
+                            "Total                                      "+mData_billing[0][4]+"$intro$-------------------------------$intro$$intro$" +
+                            "$bigh$Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
+
+                    Log.d("000256", "TRY: " +dataToPrint );
+
+                    Intent intentPrint = new Intent();
+                    intentPrint.setAction(Intent.ACTION_SEND);
+                    intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                    intentPrint.setType("text/plain");
+
+                    startActivity(intentPrint);
+
+                } catch (Exception e) {
+                    Log.d("000258", "Er: " + e.getMessage());
+                }
+
+            }
+        });
+
+    }
+
+    public void update_data(final View v) {
+
+
+        alertDialog = new Dialog(ctx);
+        LayoutInflater layout = LayoutInflater.from(ctx);
+        final View dialogView = layout.inflate(R.layout.loading_dialog_layout, null);
+
+        alertDialog.setContentView(dialogView);
+        alertDialog.setCanceledOnTouchOutside(false);
+        alertDialog.setCancelable(false);
+        alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        alertDialog.show();
+
+
+        try {
+
+            final String updated_added_on = String.valueOf(System.currentTimeMillis());
+
+            SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            Calendar c = Calendar.getInstance();
+            final String updated_datetime = dates.format(c.getTime());
+
+            if (jsonObject.has("lat")) {
+                jsonObject.put("Weight", "" + et_Weight.getText().toString());
+                jsonObject.put("Height", "" + et_Height.getText().toString());
+                jsonObject.put("Systolic", "" + et_Systolic.getText().toString());
+                jsonObject.put("Diastolic", "" + et_Diastolic.getText().toString());
+                jsonObject.put("BMIStatus", "" + tvBMI_Status.getText().toString());
+                jsonObject.put("BloodGlucose", "" + String.valueOf(spBloodGlucose.getSelectedItem()));
+                jsonObject.put("BloodGlucose_pos", "" + String.valueOf(spBloodGlucose.getSelectedItemPosition() - 1));
+                jsonObject.put("BloodGlucoseStatus", "" + tv_BGLStatus.getText().toString());
+                jsonObject.put("CholesterolStatus", "" + tv_CLStatus.getText().toString());
+                jsonObject.put("HBStatus", "" + tv_HBLStatus.getText().toString());
+                jsonObject.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
+                jsonObject.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
+                jsonObject.put("Updated_datetime", "" + updated_datetime);
+                jsonObject.put("Updated_added_on", "" + updated_added_on);
+            }
+
+            Handler handler = new Handler();
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        String mBp_reading = et_Systolic.getText().toString() + "/" + et_Diastolic.getText().toString();
+
+
+                        Lister ls = new Lister(ctx);
+                        ls.createAndOpenDB();
+
+                        String update_record = "UPDATE AHS SET " +
+                                "bmi='" + et_BMI.getText().toString() + "'," +
+                                "blood_pressure='" +mBp_reading+ "'," +
+                                "blood_glucose_level='" + et_BloodGlucoseLevel.getText().toString() + "'," +
+                                "cholesterol_level='" + et_CholesterolLevel.getText().toString() + "'," +
+                                "hb_level='" + et_HBLevel.getText().toString() + "'," +
+                                "performed_by='" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1) + "'," +
+                                "metadata='" + jsonObject.toString() + "'" +
+                                "WHERE member_uid = '" + mother_uid + "' AND added_on = '"+added_on+"' AND bill_id = '"+bill_id+"'";
+                        ls.executeNonQuery(update_record);
+
+                        Boolean res = ls.executeNonQuery(update_record);
+                        Log.d("000100", "Updated AHS DAta: " + update_record);
+                        Log.d("000100", "Query: " + res.toString());
+
+                        if (res == true) {
+                            final Snackbar snackbar = Snackbar.make(v, "Data updated successfully.", Snackbar.LENGTH_SHORT);
+                            View mySbView = snackbar.getView();
+                            mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                            mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            textView.setTextColor(Color.WHITE);
+                            textView.setTextSize(15);
+                            textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                            textView.setCompoundDrawablePadding(10);
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                            }
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+
+                            Handler handler = new Handler();
+                            handler.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    alertDialog.dismiss();
+                                    finish();
+
+
+                                }
+                            }, 1200);
+
+                        } else {
+                            alertDialog.dismiss();
+                            final Snackbar snackbar = Snackbar.make(v, "Somrthing wrong..", Snackbar.LENGTH_SHORT);
+                            View mySbView = snackbar.getView();
+                            mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                            mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            textView.setTextColor(Color.WHITE);
+                            textView.setTextSize(15);
+                            textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                            textView.setCompoundDrawablePadding(10);
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.graph_red_color));
+                            }
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+                        }
+
+                    } catch (Exception e) {
+                        alertDialog.dismiss();
+                        Log.d("000654", " Error" + e.getMessage());
+                    }
+                }
+            }, 3000);
+
+        } catch (Exception e) {
+            alertDialog.dismiss();
+            //  Toast.makeText(ctx, "Error", Toast.LENGTH_SHORT).show();
+            Log.d("000654", " Error" + e.getMessage());
+        }
+
+
+    }
+
+    public void spinner_data() {
+
+        ///////////////////////Select spBloodGlucose  ////////////////////////////////////
+        try {
+
+            final ArrayAdapter<CharSequence> adptr_referred = ArrayAdapter.createFromResource(this, R.array.array_blood_glucose, android.R.layout.simple_spinner_item);
+            adptr_referred.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            spBloodGlucose.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            adptr_referred,
+                            R.layout.sp_title_glucose_type,
+                            // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+                            this));
+
+
+            spBloodGlucose.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                /*    if (spBloodGlucose.getSelectedItemPosition() > 0)
+                    {
+                        et_BloodGlucoseLevel.setEnabled(true);
+                    }
+                    else{
+                        et_BloodGlucoseLevel.setEnabled(false);
+                    }*/
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+
+                }
+            });
+        } catch (Exception e) {
+            Log.d("000333", "Error spBloodGlucose:  " + e.getMessage());
+        }
+
+        //////////////////////Select spPerformedBy  ////////////////////////////////////
+        try {
+
+            Utils.setSpinnerPerformedBy(ctx, spPerformedBy);
+            spPerformedBy.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+
+            });
+        } catch (Exception e) {
+            Log.d("000200", "Error spPerformedBy:  " + e.getMessage());
+        }
+
+      /*  ///////////////////////Select spReferred  ////////////////////////////////////
+        try {
+
+            final ArrayAdapter<CharSequence> adptr_referred = ArrayAdapter.createFromResource(this, R.array.array_referred, android.R.layout.simple_spinner_item);
+            adptr_referred.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            spReferred.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            adptr_referred,
+                            R.layout.sp_title_referred,
+                            // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+                            this));
+
+
+            spReferred.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    if (spReferred.getSelectedItemPosition() == 2) {
+                        ll_FacilityName.setVisibility(View.VISIBLE);
+                    } else {
+                        ll_FacilityName.setVisibility(View.GONE);
+                    }
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+
+                }
+            });
+        } catch (Exception e) {
+            Log.d("mahsfv", "Error spReferred:  " + e.getMessage());
+        }
+
+
+    //////////////////////Select Facility Name  ////////////////////////////////////
+        try {
+
+            Utils.setSpinnerFacilityName(ctx, spFacilityName);
+            spFacilityName.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+
+            });
+        } catch (Exception e) {
+            Log.d("mahsfv", "Error spFacilityName:  " + e.getMessage());
+        }
+
+
+        //////////////////////Select Facility Name  ////////////////////////////////////
+        try {
+
+            Utils.setSpinnerReferralReason(ctx, spReferralReason);
+            spReferralReason.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+
+            });
+        } catch (Exception e) {
+            Log.d("mahsfv", "Error spReferralReason:  " + e.getMessage());
+        }*/
+    }
+
+
+    private void calculateHBLevel() {
+        try {
+            float hbLevel = Float.parseFloat(et_HBLevel.getText().toString());
+            if (hbLevel >= 11.1 && hbLevel <= 14.5) {
+                tv_HBLStatus.setText("Normal");
+            } else if (hbLevel < 11.1) {
+                tv_HBLStatus.setText("Abnormal");
+            } else {
+
+            }
+        } catch (Exception e) {
+            tv_HBLStatus.setText("");
+            Log.d("000333", "HB Lev Error: " + e.getMessage());
+        }
+    }
+
+    private void calculateCholesLevel() {
+        try {
+            if (Integer.parseInt(et_CholesterolLevel.getText().toString()) < 200) {
+                tv_CLStatus.setText("Normal");
+            } else if (Integer.parseInt(et_CholesterolLevel.getText().toString()) >= 200 && Integer.parseInt(et_CholesterolLevel.getText().toString()) <= 239) {
+                tv_CLStatus.setText("Borderline");
+            } else if (Integer.parseInt(et_CholesterolLevel.getText().toString()) >= 240) {
+                tv_CLStatus.setText("High");
+            } else {
+
+            }
+        } catch (Exception e) {
+            tv_CLStatus.setText("");
+            Log.d("000333", "Choles Lev Error: " + e.getMessage());
+        }
+    }
+
+    private void calculateBGL() {
+
+        try {
+            float bgl = Float.valueOf(et_BloodGlucoseLevel.getText().toString());
+            if (spBloodGlucose.getSelectedItemPosition() == 1) {
+                if (bgl >= 80 && bgl <= 99) {
+                    tv_BGLStatus.setText("Non-Diabetic");
+                } else if (bgl >= 80 && bgl <= 130) {
+                    tv_BGLStatus.setText("Type 1 & Type 2 Adult");
+                }
+            } else if (spBloodGlucose.getSelectedItemPosition() == 2) {
+                if (bgl >= 80 && bgl <= 99) {
+                    tv_BGLStatus.setText("Non-Diabetic");
+                } else if (bgl >= 80 && bgl <= 130) {
+                    tv_BGLStatus.setText("Type 1 & Type 2 Adult");
+                }
+            } else if (spBloodGlucose.getSelectedItemPosition() == 3) {
+                if (bgl >= 80 && bgl <= 140) {
+                    tv_BGLStatus.setText("Non-Diabetic");
+                } else if (bgl >= 80 && bgl <= 180) {
+                    tv_BGLStatus.setText("Type 1 & Type 2 Adult");
+                }
+            } else {
+
+            }
+        } catch (Exception e) {
+            tv_BGLStatus.setText("");
+            Log.d("000333", "BG Error: " + e.getMessage());
+        }
+    }
+
+    private void calculateBMI() {
+        Log.d("000333", "calculateBMI");
+
+        if (et_Weight.getText().toString().length() > 0 && et_Height.getText().toString().length() > 0) {
+
+            try {
+                float heightValue = Float.parseFloat(et_Height.getText().toString()) / 100;
+                Log.d("000333", " Height Value: " + heightValue);
+
+                float weightValue = Float.parseFloat((et_Weight.getText().toString()));
+                Log.d("000333", " Weight Value: " + weightValue);
+
+                float bmi = weightValue / (heightValue * heightValue);
+                et_BMI.setText(new DecimalFormat("##.##").format(bmi));
+                String bmi_value = String.valueOf(bmi);
+                Log.d("000333", "BMI VALUE: " + bmi_value);
+
+                if (bmi < 18.5) {
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
+                    tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
+                    tvBMI_Status.setText("Under Weight");
+                    Log.d("000333", "IFFFFFFFFFFFF: ");
+                } else if (bmi > 18.5 && bmi < 24.9) {
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.green_color));
+                    tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.green_color));
+                    tvBMI_Status.setText("Normal Weight");
+                    Log.d("000333", "ELSE IFFFFFFF 1 : ");
+                } else if (bmi > 25 && bmi < 29.9) {
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.orange_color));
+                    tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.orange_color));
+                    tvBMI_Status.setText("Over Weight");
+                    Log.d("000333", "ELSE IFFFFFFF 2 : ");
+                } else if (bmi > 30) {
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.graph_red_color));
+                    tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.graph_red_color));
+                    tvBMI_Status.setText("Obesity");
+                    Log.d("000333", "ELSE IFFFFFFF 3 : ");
+                } else {
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
+                    Log.d("000333", "ELSE  : ");
+                }
+
+
+            } catch (Exception e) {
+                tvBMI_Status.setText("");
+                Log.d("000333", "Err: " + e.getMessage());
+            }
+
+        } else {
+            tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_BMI.setText("--");
+            tvBMI_Status.setText("");
+        }
+
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        try {
+
+            Lister ls = new Lister(Mother_AHSFormView_Activity.this);
+            ls.createAndOpenDB();
+
+            mData_AHS = ls.executeReader("Select bmi,blood_pressure,blood_glucose_level,cholesterol_level, hb_level,performed_by,metadata,record_date from AHS where member_uid = '" + mother_uid + "' and added_on = '" + added_on + "'");
+            Log.d("000200", "Mother AHS Data LEN: " + String.valueOf(mData_AHS.length));
+            Log.d("000200", "Mother AHS BMI: " + mData_AHS[0][0]);
+            Log.d("000200", "Mother AHS BloodPressure: " + mData_AHS[0][1]);
+            Log.d("000200", "Mother AHS BloodGlucoseLevel: " + mData_AHS[0][2]);
+            Log.d("000200", "Mother AHS CholesterolLevel: " + mData_AHS[0][3]);
+            Log.d("000200", "Mother AHS HBLevel: " + mData_AHS[0][4]);
+            Log.d("000200", "Mother AHS performed_by: " + mData_AHS[0][5]);
+
+
+            if (mData_AHS[0][7].equalsIgnoreCase(TodayDate))
+            {
+            }
+            else{
+                Toast.makeText(ctx, "Form edit date has been expired.", Toast.LENGTH_SHORT).show();
+                iv_editform.setVisibility(View.GONE);
+            }
+
+
+            jsonObject = new JSONObject(mData_AHS[0][6]);
+
+
+            et_Height.setEnabled(false);
+            et_Weight.setEnabled(false);
+            et_BMI.setEnabled(false);
+            et_BP.setEnabled(false);
+            et_Systolic.setEnabled(false);
+            et_Diastolic.setEnabled(false);
+            et_BloodGlucoseLevel.setEnabled(false);
+            et_CholesterolLevel.setEnabled(false);
+            et_HBLevel.setEnabled(false);
+
+            spBloodGlucose.setEnabled(false);
+            spPerformedBy.setEnabled(false);
+
+            et_Weight.setHintTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_Height.setHintTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_Systolic.setTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_Diastolic.setTextColor(ctx.getResources().getColor(R.color.grey_color));
+
+            if (mData_AHS[0][0].isEmpty()) {
+                et_BMI.setText("-");
+            } else {
+                et_Weight.setText(jsonObject.getString("Weight"));
+                et_Height.setText(jsonObject.getString("Height"));
+                et_BMI.setText(mData_AHS[0][0]);
+            }
+
+            try {
+                if (jsonObject.has("BMIStatus"))
+                    if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Under Weight")) {
+                        tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
+                        tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
+                        Log.d("000333", "IFFFFFFFFFFFF: ");
+                    } else  if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Normal Weight")) {
+                        tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.green_color));
+                        tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
+                        Log.d("000333", "ELSE IFFFFFFF 1 : ");
+                    } else  if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Over Weight")) {
+
+                        tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.orange_color));
+                        tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
+                        Log.d("000333", "ELSE IFFFFFFF 2 : ");
+                    } else  if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Obesity")) {
+
+                        tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.graph_red_color));
+                        tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
+                        Log.d("000333", "ELSE IFFFFFFF 3 : ");
+                    } else {
+                        Log.d("000333", "ELSE  : ");
+                    }
+            }catch (Exception e)
+            {
+            }
+
+            et_Systolic.setText(jsonObject.getString("Systolic"));
+            et_Diastolic.setText(jsonObject.getString("Diastolic"));
+
+
+            try {
+                if (jsonObject.has("BloodGlucoseStatus")) {
+                    tv_BGLStatus.setText(jsonObject.getString("BloodGlucoseStatus"));
+                    tv_CLStatus.setText(jsonObject.getString("CholesterolStatus"));
+                    tv_HBLStatus.setText(jsonObject.getString("HBStatus"));
+                }
+                else{
+                }
+
+            }catch (Exception e)
+            { }
+
+
+            if (jsonObject.has("BloodGlucose"))
+            {
+                spBloodGlucose.setSelection(Integer.parseInt(jsonObject.getString("BloodGlucose_pos")) + 1);
+            }
+            if (mData_AHS[0][2].isEmpty()) {
+                et_BloodGlucoseLevel.setText("-");
+            } else {
+                et_BloodGlucoseLevel.setText(mData_AHS[0][2]);
+            }
+
+            if (mData_AHS[0][3].isEmpty()) {
+                et_CholesterolLevel.setText("-");
+            } else {
+                et_CholesterolLevel.setText(mData_AHS[0][3]);
+            }
+
+            if (mData_AHS[0][4].isEmpty()) {
+                et_HBLevel.setText("-");
+            } else {
+                et_HBLevel.setText(mData_AHS[0][4]);
+            }
+
+
+            spPerformedBy.setSelection(Integer.parseInt(mData_AHS[0][5]) +1);
+
+        /*    ////////////////////////////////////// spPerformedBy ////////////////
+            try {
+                int mPos = 0;
+                for (int i = 0; i < Utils.performedBy.length; i++) {
+                    Log.d("000100", "LLOOOOOOOOOOOP: " + i);
+                    Log.d("000100", "ArrayPerformBy: " + Utils.performedBy[i]);
+                    if (Utils.performedBy[i].trim().equals(mData_AHS[0][5].trim())) {
+                        Log.d("000100", Utils.performedBy[i] + "   ====   " + mData_AHS[0][5]);
+                        Log.d("000100", "loop value: " + i);
+
+                        mPos = i;
+                        spPerformedBy.setSelection(mPos + 1);
+                    } else {
+                        Log.d("000100", "PerformedBy NOT Match !!!: ");
+                    }
+                }
+
+            } catch (Exception e) {
+                Log.d("000100", "PerformedBy Err: " + e.getMessage());
+            }*/
+
+        } catch (Exception e) {
+            Log.d("000222", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+    @Override
+    public void onBackPressed() {
+
+        finish();
+        super.onBackPressed();
+    }
+
+}
