@@ -78,6 +78,7 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
     JSONObject jsonObject;
     Dialog alertDialog;
     Adt_WhatProblem adt_whatProblem;
+    String selectedService,selectedRates,print_servicesNameAndRates;
 
 
     @Override
@@ -153,114 +154,7 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                final Dialog alertDialog = new Dialog(ctx);
-                LayoutInflater layout = LayoutInflater.from(ctx);
-                final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
-                alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-                alertDialog.setContentView(dialogView);
-                alertDialog.setCanceledOnTouchOutside(false);
-                alertDialog.setCancelable(false);
-                alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-                alertDialog.show();
-
-                //Relative Layout
-                RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
-                RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
-
-                //TextView
-                TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
-                TextView tvType = dialogView.findViewById(R.id.tvType);
-                TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
-                TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
-                TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
-
-                try {
-                    Lister ls = new Lister(ctx);
-                    ls.createAndOpenDB();
-                    mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob from SERVICESPROVIDED t0 " +
-                            " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
-                            " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='" + bill_id + "'");
-                    Log.d("000256", "Length: " + mData_billing.length);
-
-                    JSONObject jsonObject = new JSONObject(mData_billing[0][5]);
-                    String selectedService = "";
-
-                    for (int i = 0; i < mData_billing.length; i++) {
-
-                        Log.d("000256", "bill_id: " + mData_billing[i][0]);
-                        Log.d("000256", "type: " + mData_billing[i][1]);
-                        Log.d("000256", "service_name: " + mData_billing[i][2]);
-                        Log.d("000256", "performed_by: " + mData_billing[i][3]);
-                        Log.d("000256", "total: " + mData_billing[i][4]);
-                        Log.d("000256", "NAME: " + mData_billing[0][6]);
-                        Log.d("000256", "MRNumber: " + mData_billing[0][7]);
-                        Log.d("000256", "DOB: " + mData_billing[0][8]);
-
-                        if (selectedService == "") {
-                            selectedService = mData_billing[i][2];
-                            print_servicesName = selectedService;
-                            Log.d("000256", "selectedService: " + print_servicesName);
-
-                        } else {
-                            selectedService += "\n" + mData_billing[i][2];
-                            print_servicesName += "\n" + mData_billing[i][2];
-
-                            Log.d("000256", "selectedService 2: " + print_servicesName);
-
-                        }
-                    }
-                    tvBillingId.setText(mData_billing[0][0]);
-                    tvType.setText(mData_billing[0][1]);
-                    tvServiceName.setText(selectedService);
-                    tvConductedBy.setText(jsonObject.getString("ConductedBy"));
-                    tvTotalRate.setText(mData_billing[0][4] + " Rs");
-
-
-                } catch (Exception e) {
-                    Log.d("000369", "Err: " + e.getMessage());
-                    Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
-                }
-
-                rl_Cancel.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        alertDialog.dismiss();
-                    }
-                });
-
-                rl_Print.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        alertDialog.dismiss();
-
-                        try {
-
-                            String dataToPrint = "$bighw$Hayat LHV$intro$" +
-                                    "$big$Bill#" + bill_id + "$intro$" +
-                                    "$intro$MR Number: " + mData_billing[0][7] + "$intro$" +
-                                    "Patient Name: " + mData_billing[0][6] + "$intro$" +
-                                    "DOB: " + mData_billing[0][8] + "$intro$$intro$" +
-                                    "-------------------------------$intro$Item                                      Rate$intro$" +
-                                    "-------------------------------$intro$" + print_servicesName + "            100$intro$" +
-                                    "OPD/LHV                               100$intro$-------------------------------$intro$" +
-                                    "Total                                      " + mData_billing[0][4] + "$intro$-------------------------------$intro$$intro$" +
-                                    "$bigh$Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
-
-                            Log.d("000256", "TRY: " + dataToPrint);
-
-                            Intent intentPrint = new Intent();
-                            intentPrint.setAction(Intent.ACTION_SEND);
-                            intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
-                            intentPrint.setType("text/plain");
-
-                            startActivity(intentPrint);
-
-                        } catch (Exception e) {
-                            Log.d("000258", "Er: " + e.getMessage());
-                        }
-
-                    }
-                });
+                print_receipt();
             }
         });
 
@@ -322,6 +216,10 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
                         sp_ProblemIdentified.setEnabled(true);
                         spPerformedBy.setEnabled(true);
                         lv_whatproblem.setEnabled(true);
+
+                        et_Weight.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
+                        et_Height.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
+
 
                         btn_submit.setVisibility(View.VISIBLE);
                         pbProgress.setVisibility(View.GONE);
@@ -488,6 +386,188 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
 
     }
 
+    private void print_receipt() {
+        final Dialog alertDialog = new Dialog(ctx);
+        LayoutInflater layout = LayoutInflater.from(ctx);
+        final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
+        alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        alertDialog.setContentView(dialogView);
+        alertDialog.setCanceledOnTouchOutside(false);
+        alertDialog.setCancelable(false);
+        alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        alertDialog.show();
+
+        //Relative Layout
+        RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
+        RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
+
+        //TextView
+        TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
+        TextView tvType = dialogView.findViewById(R.id.tvType);
+        TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
+        TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
+        TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
+
+
+        try {
+            Lister ls = new Lister(ctx);
+            ls.createAndOpenDB();
+            mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob,t0.service_rate from SERVICESPROVIDED t0 " +
+                    " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
+                    " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='"+bill_id+"'");
+            Log.d("000256", "Length: " + mData_billing.length);
+
+            jsonObject = new JSONObject(mData_billing[0][5]);
+            selectedService = "";
+            selectedRates = "";
+            print_servicesNameAndRates = "";
+
+
+            for (int i = 0; i < mData_billing.length; i++) {
+
+                Log.d("000256", "bill_id: " + mData_billing[i][0]);
+                Log.d("000256", "type: " + mData_billing[i][1]);
+                Log.d("000256", "service_name: " + mData_billing[i][2]);
+                Log.d("000256", "performed_by: " + mData_billing[i][3]);
+                Log.d("000256", "total: " + mData_billing[i][4]);
+                Log.d("000256", "NAME: " + mData_billing[0][6]);
+                Log.d("000256", "MRNumber: " + mData_billing[0][7]);
+                Log.d("000256", "DOB: " + mData_billing[0][8]);
+                Log.d("000256", "Ser_Rates: " + mData_billing[i][9]);
+
+                if (selectedService == "") {
+                    selectedService = mData_billing[i][2];
+                    selectedRates = mData_billing[i][9];
+//                    print_servicesNameAndRates=  mData_billing[i][2]+"      "+" Rs " +mData_billing[i][9];
+
+//                    if (mData_billing[i][])
+                    print_servicesNameAndRates +=  padString(mData_billing[i][2], mData_billing[i][9])+"$intro$";
+
+                    Log.d("000256", "selectedService IF: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
+
+
+                } else {
+                    selectedService += "\n" + mData_billing[i][2];
+                    selectedRates += "\n" + mData_billing[i][9];
+//                    print_servicesNameAndRates += "\n" + mData_billing[i][2]+"                 "+" Rs. " +mData_billing[i][9];
+                    print_servicesNameAndRates +=  padString(mData_billing[i][2], mData_billing[i][9])+"$intro$";
+
+
+                    Log.d("000256", "selectedService  ELSE: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
+
+                }
+
+
+            }
+            tvBillingId.setText(mData_billing[0][0]);
+            tvType.setText(mData_billing[0][1]);
+            tvServiceName.setText(selectedService);
+            tvConductedBy.setText(jsonObject.getString("ConductedBy"));
+            tvTotalRate.setText(mData_billing[0][4] +" Rs");
+
+
+        } catch (Exception e) {
+            Log.d("000369", "Err: " + e.getMessage());
+            Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+        }
+
+        rl_Cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+
+            }
+        });
+
+        rl_Print.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+
+                SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
+                final Calendar c = Calendar.getInstance();
+                String bill_date= dates.format(c.getTime());
+
+                SimpleDateFormat time = new SimpleDateFormat("hh:mm aa");
+                final Calendar cal = Calendar.getInstance();
+                String bill_time = time.format(cal.getTime());
+
+                try {
+
+                    String dataToPrint=
+                            //"$big$                                "+bill_datetime+"$intro$" +
+                            "$big$"+bill_date+"                                "+bill_time+"$intro$" +
+                                    "$bighw$        Hayat LHV$intro$" +
+                                    "$intro$" +
+                                    "$intro$" +
+                                    "$big$Bill#"+bill_id+"$intro$" +
+                                    "MR Number: "+mData_billing[0][7]+"$intro$" +
+                                    "Patient Name: "+mData_billing[0][6]+"$intro$" +
+                                    "DOB: "+mData_billing[0][8]+"$intro$$intro$" +
+                                    "Type: School Health Screening$intro$$intro$" +
+                                    "------------------------------------------------$intro$" +
+                                    "Item                                       Price$intro$" +
+                                    "------------------------------------------------$intro$" +
+                                    //""+selectedService+"              Rs.   "+print_servicesRates+"" +
+                                    ""+print_servicesNameAndRates+"               $intro$" +
+                                    "------------------------------------------------$intro$" +
+                                    padString("Subtotal", jsonObject.getString("Rate"))+"$intro$" +
+//                            "Subtotal                               Rs.   "+jsonObject.getString("Rate")+"$intro$" +
+//                            "Discount                               Rs.   "+jsonObject.getString("Discount")+"$intro$" +
+                                    padString("Discount", jsonObject.getString("Discount"))+"$intro$" +
+                                    "------------------------------------------------$intro$" +
+                                    padString("Total", mData_billing[0][4])+"$intro$" +
+//                            "Total                                  Rs.   "+mData_billing[0][4]+"$intro$" +
+                                    "------------------------------------------------$intro$" +
+                                    "$intro$" +
+                                    "$intro$" +
+                                    "$intro$" +
+                                    //  "              Thank You$intro$$intro$$cut$";
+                                    "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
+
+                    Log.d("000256", "Print Data: " +dataToPrint );
+
+                    Intent intentPrint = new Intent();
+                    intentPrint.setAction(Intent.ACTION_SEND);
+                    intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                    intentPrint.setType("text/plain");
+
+                    startActivity(intentPrint);
+
+                } catch (Exception e) {
+                    Log.d("000258", "Er: " + e.getMessage());
+                }
+
+            }
+        });
+    }
+
+    public static String padString(String item,  String price) {
+
+//        String[] x = item.split("[-]");
+        int length = 48;
+        String content = "";
+        int sub = 0;
+        if(item.length() > 39) {
+            String[] t = item.split("-");
+            sub = t[1].length();
+            item = item.replace("-", "-$intro$");
+        }
+        content += item;
+        String priceF = "Rs."+String.format("%5s", price);
+        int spaces = length - (sub == 0 ? content.length() : sub);
+        Log.d("0002560", "Spaces: " + spaces);
+        Log.d("0002560", "content: " + content.length());
+        Log.d("0002560", "price: " + priceF.length());
+
+        content += String.format("%"+String.valueOf(spaces)+"s", priceF);
+        return content;
+
+
+    }
+
     private void calculateBMI() {
         Log.d("000333", "calculateBMI");
 
@@ -506,7 +586,7 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
                 Log.d("000333", "BMI VALUE: " + bmi_value);
 
                 if (bmi < 18.5) {
-                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.yellow_color));
+                    et_BMI.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
                     Log.d("000333", "IFFFFFFFFFFFF: ");
                 } else if (bmi > 18.5 && bmi < 24.9) {
                     et_BMI.setTextColor(ctx.getResources().getColor(R.color.green_color));
@@ -870,9 +950,9 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
 
             et_Weight.setEnabled(false);
             et_Height.setEnabled(false);
-            et_Weight.setHintTextColor(ctx.getResources().getColor(R.color.grey_color));
-            et_Height.setHintTextColor(ctx.getResources().getColor(R.color.grey_color));
-            et_BMI.setHintTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_Weight.setTextColor(ctx.getResources().getColor(R.color.grey_color));
+            et_Height.setTextColor(ctx.getResources().getColor(R.color.grey_color));
+
             et_BMI.setEnabled(false);
             lv_whatproblem.setEnabled(false);
 
@@ -899,31 +979,34 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
                 if (jsonObject.has("BMIStatus"))
                     if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Under Weight")) {
                         tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
+                        et_BMI.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
                         tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.light_blue_color));
                         Log.d("000333", "IFFFFFFFFFFFF: ");
                     } else if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Normal Weight")) {
+                        et_BMI.setTextColor(ctx.getResources().getColor(R.color.green_color));
                         tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.green_color));
                         tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
                         Log.d("000333", "ELSE IFFFFFFF 1 : ");
                     } else if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Over Weight")) {
-
+                        et_BMI.setTextColor(ctx.getResources().getColor(R.color.orange_color));
                         tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.orange_color));
                         tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
                         Log.d("000333", "ELSE IFFFFFFF 2 : ");
                     } else if (jsonObject.getString("BMIStatus").equalsIgnoreCase("Obesity")) {
-
+                        et_BMI.setTextColor(ctx.getResources().getColor(R.color.graph_red_color));
                         tvBMI_Status.setTextColor(ctx.getResources().getColor(R.color.graph_red_color));
                         tvBMI_Status.setText(jsonObject.getString("BMIStatus"));
                         Log.d("000333", "ELSE IFFFFFFF 3 : ");
                     } else {
                         Log.d("000333", "ELSE  : ");
+                          et_BMI.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
                     }
             } catch (Exception e) {
             }
 
             spStunted.setSelection(Integer.parseInt(jsonObject.getString("Stunted_pos")) + 1);
             sp_ProblemIdentified.setSelection(Integer.parseInt(mData_SHS[0][1]) + 1);
-            spPerformedBy.setSelection(Integer.parseInt(mData_SHS[0][3]) + 1);
+                       spPerformedBy.setSelection(Integer.parseInt(mData_SHS[0][3]) + 1);
 
             try {
                 if (mData_SHS[0][1].equalsIgnoreCase("1")) {

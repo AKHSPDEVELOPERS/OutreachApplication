@@ -269,7 +269,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
         final String Billing_ID = TodayDate + "-" + mData_billID[0][0];
 
         if (etDiscount.getText().toString().isEmpty()) {
-            etDiscount.setText("none");
+            etDiscount.setText("0");
         } else {
 
         }

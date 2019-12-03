@@ -25,6 +25,8 @@ import com.akdndhrc.hayatpk_lhv.DefaultExceptionHandler;
 import com.akdndhrc.hayatpk_lhv.LHV_App.HomePage_Activity;
 import com.akdndhrc.hayatpk_lhv.R;
 
+import org.json.JSONObject;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -239,7 +241,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
             Lister ls = new Lister(OverallBilling_Activity.this);
             ls.createAndOpenDB();
 
-            String billing_query = "Select bill_id, record_date, type, performed_by, rate, count(*) provided, sum(rate) as total, service_name  " +
+            String billing_query = "Select bill_id, record_date, type, performed_by, rate, count(*) provided, sum(rate) as total, service_name,metadata  " +
                     "FROM SERVICESPROVIDED  " +
                     "INNER JOIN DIC_SERVICERATES ON uid = service_code " +
                     "WHERE record_date = '" + etRecordDate.getText().toString() + "' " +
@@ -269,9 +271,10 @@ public class OverallBilling_Activity extends AppCompatActivity {
                 Log.d("000147", "service_name: " + mData[i][7]);
 
 
+                JSONObject jsonObject = new JSONObject(mData[i][8]);
                 map.put("record_date", "" + mData[i][1]);
                 map.put("type", "" + mData[i][2]);
-                map.put("provided_by", "" + mData[i][3]);
+                map.put("provided_by", "" + jsonObject.getString("ConductedBy"));
                 map.put("rate", "" + mData[i][4]);
                 map.put("quantity", "" + mData[i][5]);
                 map.put("total", "" + mData[i][6]);

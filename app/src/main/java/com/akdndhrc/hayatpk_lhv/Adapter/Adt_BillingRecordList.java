@@ -66,7 +66,7 @@ public class Adt_BillingRecordList extends BaseAdapter {
             holder.tvProvidedBy.setText(Html.fromHtml("Conducted by: " + hashMapArrayList.get(pos).get("provided_by")));
             holder.tvServiceName.setText(Html.fromHtml("Servcie Name: " + hashMapArrayList.get(pos).get("service_name")));
             holder.tvRate.setText(Html.fromHtml("Rate Per Visit: " + hashMapArrayList.get(pos).get("rate")));
-            holder.tvQuantity.setText(Html.fromHtml("Quantity: " + hashMapArrayList.get(pos).get("quantity")));
+            holder.tvQuantity.setText(Html.fromHtml("Number of Services: " + hashMapArrayList.get(pos).get("quantity")));
             holder.tvTotal.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("total")));
          //   holder.tvDateTime.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("record_date")));
 

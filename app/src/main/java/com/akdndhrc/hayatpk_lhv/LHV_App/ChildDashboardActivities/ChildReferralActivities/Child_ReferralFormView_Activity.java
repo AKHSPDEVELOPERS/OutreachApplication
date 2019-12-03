@@ -416,7 +416,7 @@ public class Child_ReferralFormView_Activity extends AppCompatActivity {
             final Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
 
-            mData_referral = ls.executeReader("Select  bill_id, refer_to, refer_type,refer_reason,refer_by,metadata from REFERRAL where member_uid = '" + child_uid + "' AND added_on ='"+added_on+"'");
+            mData_referral = ls.executeReader("Select  bill_id, refer_to, refer_type,refer_reason,refer_by,metadata,record_date from REFERRAL where member_uid = '" + child_uid + "' AND added_on ='"+added_on+"'");
 
             String json = mData_referral[0][5];
 
@@ -435,6 +435,15 @@ public class Child_ReferralFormView_Activity extends AppCompatActivity {
             spReferType.setEnabled(false);
             spReferReason.setEnabled(false);
             spReferBy.setEnabled(false);
+
+            if (mData_referral[0][6].equalsIgnoreCase(TodayDate))
+            {
+            }
+            else{
+                Toast.makeText(ctx, "Form edit date has been expired.", Toast.LENGTH_SHORT).show();
+                iv_editform.setVisibility(View.GONE);
+            }
+
 
 
             etBillId.setText(jsonObject.getString("BillingId"));

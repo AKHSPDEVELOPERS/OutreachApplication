@@ -252,7 +252,7 @@ public class Mother_OPDService_Activity extends AppCompatActivity {
 
         if (etDiscount.getText().toString().isEmpty())
         {
-            etDiscount.setText("none");
+            etDiscount.setText("0");
         }
         else{
         }

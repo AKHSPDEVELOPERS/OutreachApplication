@@ -25,7 +25,7 @@ public class GPSTracker extends Service implements LocationListener {
     private final Context mContext;
 
     // flag for GPS status
-  public   boolean isGPSEnabled = false;
+    public   boolean isGPSEnabled = false;
 
     // flag for network status
     public boolean isNetworkEnabled = false;
@@ -97,7 +97,7 @@ public class GPSTracker extends Service implements LocationListener {
                             //                                          int[] grantResults)
                             // to handle the case where the user grants the permission. See the documentation
                             // for ActivityCompat#requestPermissions for more details.
-                           // return TODO;
+                            // return TODO;
                         }
                         locationManager.requestLocationUpdates(
                                 LocationManager.GPS_PROVIDER,
@@ -194,10 +194,10 @@ public class GPSTracker extends Service implements LocationListener {
 
         // Setting Dialog Message
         alertDialog.setMessage("GPS is not enabled. Do you want to go to settings menu?");*/
-     //   alertDialog.setTitle("جی پی ایس");
+        //   alertDialog.setTitle("جی پی ایس");
 
         // Setting Dialog Message
-       // alertDialog.setMessage("برائے مہربانی اپنے موبائل کے جی پی ایس کو فعال کریں۔");
+        // alertDialog.setMessage("برائے مہربانی اپنے موبائل کے جی پی ایس کو فعال کریں۔");
         alertDialog.setMessage("برائے مہربانی اپنے موبائل کے جی پی ایس کو فعال کریں؟");
 
         // On pressing Settings button

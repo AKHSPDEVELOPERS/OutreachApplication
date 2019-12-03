@@ -248,7 +248,7 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
 
 
         if (etDiscount.getText().toString().isEmpty()) {
-            etDiscount.setText("none");
+            etDiscount.setText("0");
         } else {
 
         }
