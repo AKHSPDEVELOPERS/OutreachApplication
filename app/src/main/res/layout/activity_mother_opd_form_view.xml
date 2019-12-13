@@ -188,6 +188,84 @@
                         android:theme="@style/StyleTIL_Light" />
 
 
+                    <RelativeLayout
+                        android:id="@+id/rl_CBE"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvCBE"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/raleway_medium"
+                            android:text="Clinical Breast Examination Finding (CBE)"
+                            android:textColor="@color/dark_blue_color"
+                            android:textSize="@dimen/_12sdp" />
+
+
+                        <com.rey.material.widget.CheckBox
+                            android:id="@+id/cb_Yes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tvCBE"
+                            android:gravity="center_vertical"
+                            android:text="Yes"
+                            app:cbd_boxSize="@dimen/_20sdp"
+                            app:cbd_cornerRadius="0dp"
+                            app:cbd_height="@dimen/_40sdp"
+                            app:cbd_strokeColor="@color/pink_color"
+                            app:cbd_strokeSize="1dp"
+                            app:cbd_tickColor="#FFFFFF"
+                            android:textSize="@dimen/_12sdp"
+                            android:fontFamily="@font/raleway_medium"
+                            app:cbd_width="@dimen/_40sdp" />
+
+
+                        <com.rey.material.widget.CheckBox
+                            android:id="@+id/cb_No"
+                            android:textSize="@dimen/_12sdp"
+                            android:fontFamily="@font/raleway_medium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tvCBE"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_toRightOf="@id/cb_Yes"
+                            android:gravity="center_vertical"
+                            android:text="No"
+                            app:cbd_boxSize="@dimen/_20sdp"
+                            app:cbd_cornerRadius="0dp"
+                            app:cbd_height="@dimen/_40sdp"
+                            app:cbd_strokeColor="@color/pink_color"
+                            app:cbd_strokeSize="1dp"
+                            app:cbd_tickColor="#FFFFFF"
+                            app:cbd_width="@dimen/_40sdp" />
+
+                    </RelativeLayout>
+
+                    <EditText
+                        android:visibility="gone"
+                        android:id="@+id/et_CBEReason"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:isScrollContainer="true"
+                        android:padding="@dimen/_10sdp"
+                        android:scrollIndicators="right"
+                        android:scrollbarSize="@dimen/_1sdp"
+                        android:scrollbarThumbVertical="@color/dark_blue_color"
+                        android:scrollbars="vertical"
+                        android:hint="Enter CBE Reason"
+                        android:singleLine="false"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
+
+
                     <TextView
                         android:visibility="gone"
                         android:layout_width="match_parent"

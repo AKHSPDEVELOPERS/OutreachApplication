@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -45,7 +46,7 @@
                 android:layout_centerVertical="true"
                 android:clickable="true"
                 android:padding="@dimen/_6sdp"
-                android:src="@drawable/ic_receipt_black_24dp" />
+                android:src="@drawable/ic_print_black_24dp" />
 
             <RelativeLayout
                 android:id="@+id/rl_home"
@@ -101,9 +102,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_8sdp"
+                        android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginTop="5dp"
-                        android:layout_marginRight= "@dimen/_10sdp"
+                        android:layout_marginRight="@dimen/_10sdp"
                         android:fontFamily="@font/raleway_medium"
                         android:text="Select Date"
                         android:textColor="@color/dark_blue_color"
@@ -113,11 +114,13 @@
                         android:id="@+id/etRecordDate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/_5sdp"
+                        android:layout_marginLeft="@dimen/_10sdp"
                         android:layout_marginTop="3dp"
-                        android:layout_marginRight="@dimen/_5sdp"
+                        android:layout_marginRight="@dimen/_10sdp"
                         android:background="@drawable/edittext_background_layout"
                         android:cursorVisible="false"
+                        android:drawableLeft="@drawable/ic_calender"
+                        android:drawablePadding="@dimen/_5sdp"
                         android:focusableInTouchMode="false"
                         android:lines="1"
                         android:maxLines="1"

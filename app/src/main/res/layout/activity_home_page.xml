@@ -236,10 +236,9 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/raleway_medium"
                             android:gravity="center"
-
                             android:text="Videos"
                             android:textColor="@color/dark_blue_color"
-                            android:textSize="@dimen/_12sdp" />
+                            android:textSize="@dimen/_10sdp" />
 
                         <!--                        <ImageView-->
                         <!--                            android:layout_width="wrap_content"-->
@@ -283,8 +282,8 @@
                             android:gravity="center"
                             android:text="Billing"
                             android:textColor="@color/dark_blue_color"
-                            android:textSize="@dimen/_12sdp" />
 
+                            android:textSize="@dimen/_10sdp" />
 
                     </RelativeLayout>
 
@@ -317,7 +316,7 @@
                             android:gravity="center"
                             android:text="Search"
                             android:textColor="@color/dark_blue_color"
-                            android:textSize="@dimen/_12sdp" />
+                            android:textSize="@dimen/_10sdp" />
 
                     </RelativeLayout>
 
@@ -347,9 +346,9 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/raleway_medium"
                             android:gravity="center"
-                            android:text="Register"
+                            android:text="Create Profile"
                             android:textColor="@color/dark_blue_color"
-                            android:textSize="@dimen/_12sdp" />
+                            android:textSize="@dimen/_10sdp" />
 
 
                     </RelativeLayout>

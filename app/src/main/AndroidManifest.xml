@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.akdndhrc.hayatpk_lhv">
+    package="com.akdndhrc.outreach_app">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -58,6 +58,7 @@
         <service android:name=".ServiceLocation" />
         <service android:name=".ServiceLocation_Login" />
 
+        <activity android:name=".Demo" />
         <activity
             android:name=".LHV_App.HomePage_Activity"
             android:launchMode="singleTask"
@@ -247,11 +248,6 @@
             android:windowSoftInputMode="stateHidden|adjustPan" />
         <activity
             android:name=".Frag_Activity"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".SHSService_Activity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />

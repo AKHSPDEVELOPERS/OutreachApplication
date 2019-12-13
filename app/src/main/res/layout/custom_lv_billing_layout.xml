@@ -68,6 +68,34 @@
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
 
+
+        <TextView
+            android:id="@+id/tvSubTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvServiceName"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="@dimen/_5sdp"
+            android:layout_toLeftOf="@+id/ll_TotalAmount"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Sub Total: 0"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+
+        <TextView
+            android:id="@+id/tvDiscount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvSubTotal"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="@dimen/_5sdp"
+            android:layout_toLeftOf="@+id/ll_TotalAmount"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Discount: 0"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
         <LinearLayout
             android:visibility="gone"
             android:layout_width="match_parent"

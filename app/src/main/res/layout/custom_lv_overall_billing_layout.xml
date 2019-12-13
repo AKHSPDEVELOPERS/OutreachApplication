@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_sync"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="5dp"
+    app:cardElevation="@dimen/_5sdp"
+    app:cardUseCompatPadding="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:padding="5dp">
+
+        <RelativeLayout
+            android:id="@+id/rl_quantity_total"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_10sdp">
+
+            <TextView
+                android:id="@+id/tvQuan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_20sdp"
+                android:layout_toLeftOf="@+id/tvTotal"
+                android:fontFamily="@font/raleway_semibolditalic"
+                android:text="Quantity"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_10sdp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tvTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:fontFamily="@font/raleway_semibolditalic"
+                android:text="Total"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_10sdp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tv1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_quantity_total"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Total OPD consultation: "
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv1"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Total School Health Screening: "
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv2"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Total Adult Health Screening: "
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv3"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="Total Referred Patients: "
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+
+        <RelativeLayout
+            android:id="@+id/rl_overall_total"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv4"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_10sdp">
+
+            <TextView
+                android:id="@+id/tv5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_toLeftOf="@+id/tvOverallTotalAmount"
+                android:fontFamily="@font/raleway_medium"
+                android:text="Total Amount= "
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_10sdp" />
+
+            <TextView
+                android:id="@+id/tvOverallTotalAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:fontFamily="@font/raleway_medium"
+                android:text="50"
+                android:textColor="@color/dark_blue_color"
+                android:textSize="@dimen/_16sdp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+
+        <TextView
+            android:id="@+id/tv_OPDTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_quantity_total"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tv_OPDQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_quantity_total"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_40sdp"
+            android:layout_toLeftOf="@+id/tv_OPDTotal"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+
+        <TextView
+            android:id="@+id/tv_SHSTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_OPDTotal"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tv_SHSQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_OPDQuantity"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_40sdp"
+            android:layout_toLeftOf="@+id/tv_SHSTotal"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+
+        <TextView
+            android:id="@+id/tv_AHSTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_SHSTotal"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tv_AHSQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_SHSQuantity"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_40sdp"
+            android:layout_toLeftOf="@+id/tv_SHSTotal"
+            android:fontFamily="@font/raleway_medium"
+            android:text="50"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+
+        <TextView
+            android:id="@+id/tv_RefTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_AHSTotal"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/raleway_medium"
+            android:text="0"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tv_RefQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_AHSQuantity"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_40sdp"
+            android:layout_toLeftOf="@+id/tv_SHSTotal"
+            android:fontFamily="@font/raleway_medium"
+            android:text="10"
+            android:textColor="@color/dark_blue_color"
+            android:textSize="@dimen/_10sdp" />
+
+    </RelativeLayout>
+</android.support.v7.widget.CardView>
