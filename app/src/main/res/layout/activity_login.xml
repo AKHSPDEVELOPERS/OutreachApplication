@@ -24,10 +24,11 @@
             android:background="@drawable/login_oval_background">
 
             <ImageView
-                android:layout_width="@dimen/_120sdp"
-                android:layout_height="@dimen/_150sdp"
+                android:layout_centerHorizontal="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:src="@mipmap/ic_hayat_logo_new" />
+                android:src="@drawable/ic_akhsp_logo" />
 
         </RelativeLayout>
 
@@ -165,7 +166,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/raleway_medium"
                     android:layout_marginLeft="@dimen/_5sdp"
-                    android:text="11-12-2019"
+                    android:text="23-12-2019"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 

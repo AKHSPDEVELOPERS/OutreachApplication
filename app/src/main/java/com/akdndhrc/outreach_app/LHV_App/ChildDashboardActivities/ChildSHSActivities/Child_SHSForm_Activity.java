@@ -75,9 +75,9 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
     ListView lv, lv_whatproblem;
     TextView tvCancel, tvRecord, tvDone;
     ArrayAdapter<String> adapter;
-    ArrayList<String> arrayList_PreviewItems;
-    ArrayList<String> arrayList_ListItems;
-    ArrayList<String> arrayList_SpWhatProblem;
+    ArrayList<String> arrayList_PreviewItems = new ArrayList<>();
+    ArrayList<String> arrayList_ListItems = new ArrayList<>();
+    ArrayList<String> arrayList_SpWhatProblem = new ArrayList<>();
     String problem, whatProblem;
     TextView tvBMI_Status;
     String[][] mData_billing;
@@ -776,13 +776,13 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         alertD.show();
 
 
-        arrayList_PreviewItems = new ArrayList<>();
+      /*  arrayList_PreviewItems = new ArrayList<>();
         arrayList_ListItems = new ArrayList<>();
-        arrayList_SpWhatProblem = new ArrayList<>();
+        arrayList_SpWhatProblem = new ArrayList<>();*/
 
-        arrayList_PreviewItems.clear();
+       // arrayList_PreviewItems.clear();
         arrayList_ListItems.clear();
-        arrayList_SpWhatProblem.clear();
+      //  arrayList_SpWhatProblem.clear();
 
         //Spinner
         spWhatProblem = (Spinner) view.findViewById(R.id.spWhatProblem);
@@ -791,6 +791,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         lv = (ListView) view.findViewById(R.id.lv);
         lv.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
         lv.setItemsCanFocus(false);
+
         //TextVIew
         tvDone = (TextView) view.findViewById(R.id.tvDone);
         tvCancel = (TextView) view.findViewById(R.id.tvCancel);

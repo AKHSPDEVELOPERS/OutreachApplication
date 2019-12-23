@@ -143,7 +143,7 @@ public class HomePage_Activity extends Activity {
         rl_videos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ctx, Demo.class);
+                Intent intent = new Intent(ctx, VideoList_Activity.class);
                 startActivity(intent);
             }
         });

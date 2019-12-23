@@ -79,7 +79,9 @@ public class Mother_OPDForm_Activity extends Activity {
     RelativeLayout rl_CBE;
     EditText et_CBEReason;
     String[][] mData_CBE;
-    boolean cbe_status=false;
+    String cbe_status="-1";
+
+    LinearLayout ll_PatientComplain,ll_TreatmentGiven,ll_Morbidity;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -139,6 +141,9 @@ public class Mother_OPDForm_Activity extends Activity {
 
         //LinearLayout
         ll_FacilityName = findViewById(R.id.ll_FacilityName);
+        ll_PatientComplain = findViewById(R.id.ll_PatientComplain);
+        ll_TreatmentGiven = findViewById(R.id.ll_TreatmentGiven);
+        ll_Morbidity = findViewById(R.id.ll_Morbidity);
 
 
         //Relative Layout
@@ -194,15 +199,11 @@ public class Mother_OPDForm_Activity extends Activity {
             public void onClick(View v) {
 
                 if (cb_Yes.isChecked()) {
-                    cbe_status=true;
-                    et_CBEReason.setVisibility(View.VISIBLE);
+                    cbe_status="1";
+                  //  et_CBEReason.setVisibility(View.VISIBLE);
                     Log.d("000987","IF ELSE: " );
                 }
-                else{
-                    cbe_status=false;
-                    et_CBEReason.setVisibility(View.GONE);
-                    Log.d("000987","CBE ELSE: " );
-                }
+
                 cb_No.setChecked(false);
 
                 Log.d("000987","CBE Status: " +cbe_status);
@@ -213,8 +214,8 @@ public class Mother_OPDForm_Activity extends Activity {
             @Override
             public void onClick(View v) {
                 if (cb_No.isChecked()) {
-                    cbe_status=false;
-                    et_CBEReason.setVisibility(View.GONE);
+                    cbe_status="0";
+                  //  et_CBEReason.setVisibility(View.GONE);
                 }
                 cb_Yes.setChecked(false);
 
@@ -321,7 +322,7 @@ public class Mother_OPDForm_Activity extends Activity {
                     jobj.put("lng", "" + "0.0");
                     jobj.put("Morbidity", "" + morbidity.toString());
                     jobj.put("CBEStatus", "" + cbe_status);
-                    jobj.put("CBEReason", "" + et_CBEReason.getText().toString());
+                   // jobj.put("CBEReason", "" + et_CBEReason.getText().toString());
                     jobj.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
                     jobj.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
                     jobj.put("Datetime", "" + datetime);
@@ -420,6 +421,9 @@ public class Mother_OPDForm_Activity extends Activity {
                 if (mData_CBE[0][1].equalsIgnoreCase("0"))
                 {
                     Log.d("000444", "IF: ") ;
+                    ll_PatientComplain.setVisibility(View.GONE);
+                    ll_TreatmentGiven.setVisibility(View.GONE);
+                    ll_Morbidity.setVisibility(View.GONE);
                     rl_CBE.setVisibility(View.VISIBLE);
                 }
                 else{

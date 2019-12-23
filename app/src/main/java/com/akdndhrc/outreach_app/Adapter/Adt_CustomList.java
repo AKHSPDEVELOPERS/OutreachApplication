@@ -8,7 +8,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.akdndhrc.outreach_app.CustomClass.Custom;
 import com.akdndhrc.outreach_app.R;
 import com.rey.material.widget.CheckBox;
 
@@ -18,25 +20,25 @@ import java.util.HashMap;
 
 public class Adt_CustomList extends BaseAdapter {
     private Context ctx;
-    ArrayList<HashMap<String, String>> hashMapArrayList = new ArrayList<HashMap<String, String>>();
+   /* ArrayList<HashMap<String, String>> hashMapArrayList = new ArrayList<HashMap<String, String>>();
     public static HashMap<String, String> hashMap_1 = new HashMap<>();
     public static ArrayList<HashMap<String, String>> mapArrayHash_1 = new ArrayList<>();
-    ArrayList<String> arrayList  = new ArrayList<>();
+    ArrayList<String> arrayList  = new ArrayList<>();*/
 
 
-
+    ArrayList<Custom> actorList;
     private LayoutInflater inflater = null;
 
     // Constructor
-    public Adt_CustomList(Context ctx, ArrayList<HashMap<String, String>> hashMapArrayList) {
+    public Adt_CustomList(Context ctx, ArrayList<Custom> objects) {
         this.ctx = ctx;
-        this.hashMapArrayList = hashMapArrayList;
+        this.actorList = objects;
         inflater = (LayoutInflater) ctx.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
 
 
     public int getCount() {
-        return hashMapArrayList.size();
+        return actorList.size();
     }
 
     public Object getItem(int position) {
@@ -67,52 +69,47 @@ public class Adt_CustomList extends BaseAdapter {
 
 
 
-        holder.tvName.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("name")));
+      /*  holder.tvName.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("name")));
 
        /*Log.d("000999", "HASH_MAP SIXE: " + mapArrayHash_1.size());
         Log.d("000999", "HASH_MAP SSSSSSSSSS: " + hashMap_1.size());    */
 
-        Log.d("000999", "HASH_MAP SIXE: " + holder.checkBox.getTag());
-        Log.d("000999", "HASH_MAP SSSSSSSSSS: " + arrayList.toString());
+     /*   Log.d("000999", "HASH_MAP SIXE: " + holder.checkBox.getTag());
+        Log.d("000999", "HASH_MAP SSSSSSSSSS: " + arrayList.toString());*/
 
 
 
 
+
+        Log.d("000999", "NAME: " + actorList.get(pos).getName());
+
+
+        holder.checkBox.setText("Checkbox "+pos);
+        holder.tvName.setText(actorList.get(pos).getName());
+
+        holder.checkBox.setChecked(actorList.get(pos).getSelected());
+
+
+        holder.checkBox.setTag(pos);
         holder.checkBox.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                /*hashMap_1.put(String.valueOf(pos), "1");
-                mapArrayHash_1.add(hashMap_1);
-                mapArrayHash_1.clear();
-                mapArrayHash_1.add(hashMap_1);*/
 
-                arrayList.add(String.valueOf(pos));
 
-                Log.d("000999", "HASH_MAP 1: " + arrayList.toString());
+                Integer pos = (Integer)  holder.checkBox.getTag();
+                Toast.makeText(ctx, "Checkbox "+pos+" clicked!", Toast.LENGTH_SHORT).show();
 
+                if(actorList.get(pos).getSelected()){
+                    actorList.get(pos).setSelected(false);
+                }else {
+                    actorList.get(pos).setSelected(true);
+                }
 
             }
         });
 
 
-        try{
-
-
-
-           if   (arrayList.toString().contains(String.valueOf(pos)))
-        {
-            Log.d("000999", "IFFF 1: " );
-        }
-        else{
-             Log.d("000999", "ELSE 1: " );
-            }
-
-
-        }catch (Exception e)
-        {
-            Log.d("000999", "HASH ERR: " + e.getMessage());
-        }
         return row;
     }
 
@@ -123,5 +120,13 @@ public class Adt_CustomList extends BaseAdapter {
 
     }
 
+   /* public ArrayList<Custom> getSelectActorList(){
+        ArrayList<Custom> list = new ArrayList<>();
+        for(int i=0;i<actorList.size();i++){
+            if(actorList.get(i).isSelected())
+                list.add(actorList.get(i));
+        }
+        return list;
+    }*/
 
 }

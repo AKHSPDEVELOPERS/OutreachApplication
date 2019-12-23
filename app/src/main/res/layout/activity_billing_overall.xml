@@ -220,7 +220,7 @@
                                 android:layout_margin="1dp"
                                 android:fontFamily="@font/raleway_medium"
                                 android:paddingStart="@dimen/_6sdp"
-                                android:text="AHS Consultation :"
+                                android:text="AHS Screening :"
                                 android:textColor="@color/dark_blue_color"
                                 android:textSize="@dimen/_11sdp"
                                 android:textStyle="bold" />
@@ -342,7 +342,7 @@
                                 android:layout_margin="1dp"
                                 android:fontFamily="@font/raleway_medium"
                                 android:paddingStart="@dimen/_6sdp"
-                                android:text="SHS Consultation :"
+                                android:text="SHS Screening :"
                                 android:textColor="@color/dark_blue_color"
                                 android:textSize="@dimen/_11sdp"
                                 android:textStyle="bold" />
@@ -397,6 +397,78 @@
                             android:layout_marginTop="@dimen/_10sdp"
                             android:layout_marginRight="@dimen/_5sdp"
                             android:background="@color/dark_blue_color" />
+
+
+                        <TableRow
+                            android:layout_width="fill_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:paddingTop="@dimen/_5sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="0"
+                                android:layout_margin="1dp"
+                                android:fontFamily="@font/raleway_medium"
+                                android:paddingStart="@dimen/_6sdp"
+                                android:text="Total :"
+                                android:gravity="center_vertical"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_12sdp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_TotalRefQuantity"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="1"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_TotalAmount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="2"
+                                android:layout_gravity="center_vertical"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_TotalDiscount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="3"
+                                android:layout_gravity="center_vertical"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_12sdp" />
+
+                        </TableRow>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+
+                            android:layout_marginLeft="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginRight="@dimen/_5sdp"
+                            android:background="@color/dark_blue_color" />
+
+
+
 
                         <TableRow
                             android:layout_width="fill_parent"
@@ -595,14 +667,14 @@
                                 android:layout_margin="1dp"
                                 android:fontFamily="@font/raleway_medium"
                                 android:paddingStart="@dimen/_6sdp"
-                                android:text="Total :"
+                                android:text="Total Referred :"
                                 android:gravity="center_vertical"
                                 android:textColor="@color/dark_blue_color"
                                 android:textSize="@dimen/_12sdp"
                                 android:textStyle="bold" />
 
                             <TextView
-                                android:id="@+id/tv_TotalRefQuantity"
+                                android:id="@+id/tv_TotalRefQuantity2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_column="1"
@@ -614,7 +686,7 @@
                                 android:textSize="@dimen/_12sdp" />
 
                             <TextView
-                                android:id="@+id/tv_TotalAmount"
+
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_column="2"
@@ -622,12 +694,11 @@
                                 android:layout_margin="1dp"
                                 android:gravity="center"
                                 android:paddingEnd="@dimen/_5sdp"
-                                android:text="0"
+                                android:text="-"
                                 android:textColor="@color/dark_blue_color"
                                 android:textSize="@dimen/_12sdp" />
 
                             <TextView
-                                android:id="@+id/tv_TotalDiscount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_column="3"
@@ -635,7 +706,7 @@
                                 android:layout_margin="1dp"
                                 android:gravity="center"
                                 android:paddingEnd="@dimen/_5sdp"
-                                android:text="0"
+                                android:text="-"
                                 android:textColor="@color/dark_blue_color"
                                 android:textSize="@dimen/_12sdp" />
 

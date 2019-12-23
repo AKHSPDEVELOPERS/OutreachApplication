@@ -29,10 +29,10 @@
         android:name=".AppController"
         android:allowBackup="true"
         android:hardwareAccelerated="false"
-        android:icon="@mipmap/ic_hayat_progress_logo"
+        android:icon="@drawable/ic_akhsp_logo"
         android:label="@string/app_name"
         android:largeHeap="true"
-        android:roundIcon="@mipmap/ic_hayat_progress_logo"
+        android:roundIcon="@drawable/ic_akhsp_logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
@@ -44,7 +44,7 @@
             android:required="false" />
 
         <activity
-            android:name=".Login_Activity"
+                android:name=".Login_Activity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden">
@@ -59,6 +59,7 @@
         <service android:name=".ServiceLocation_Login" />
 
         <activity android:name=".Demo" />
+
         <activity
             android:name=".LHV_App.HomePage_Activity"
             android:launchMode="singleTask"

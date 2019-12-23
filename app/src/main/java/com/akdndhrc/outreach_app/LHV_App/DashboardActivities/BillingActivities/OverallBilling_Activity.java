@@ -61,9 +61,9 @@ public class OverallBilling_Activity extends AppCompatActivity {
     String temp_var = "null";
     JSONObject jsonObject;
     TextView tv_OPDQuantity, tv_OPDTotal, tv_SHSQuantity, tv_SHSTotal, tv_AHSQuantity, tv_AHSTotal, tv_RefOPDQuantity, tv_RefAHSQuantity, tv_RefSHSQuantity, tv_RefQuantity,
-            tvOverallTotalAmount, tv_AHSDiscount, tv_OPDDiscount, tv_SHSDiscount, tv_TotalRefQuantity, tv_TotalAmount, tv_TotalDiscount;
+            tvOverallTotalAmount, tv_AHSDiscount, tv_OPDDiscount, tv_SHSDiscount, tv_TotalRefQuantity, tv_TotalAmount, tv_TotalDiscount,tv_TotalRefQuantity2;
 
-    int total_quantity, total_amount_without_discount, total_amount_with_discount, total_final_received_amount;
+    int total_quantity,total_quantity2, total_amount_without_discount, total_amount_with_discount, total_final_received_amount;
 
 
     @Override
@@ -121,6 +121,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
 
         tv_TotalRefQuantity = findViewById(R.id.tv_TotalRefQuantity);
+        tv_TotalRefQuantity2 = findViewById(R.id.tv_TotalRefQuantity2);
         tv_TotalAmount = findViewById(R.id.tv_TotalAmount);
         tv_TotalDiscount = findViewById(R.id.tv_TotalDiscount);
 
@@ -353,18 +354,22 @@ public class OverallBilling_Activity extends AppCompatActivity {
             content += "OPD Consultation       "+ tv_OPDQuantity.getText().toString() +"        "+tv_OPDTotal.getText().toString() + "         " + tv_OPDDiscount.getText().toString() +"$intro$";
             content += "SHS Consultation       "+ tv_SHSQuantity.getText().toString() +"        "+tv_SHSTotal.getText().toString() + "         " + tv_SHSDiscount.getText().toString() +"$intro$";
 */
-            content += padString("AHS Consultation       " + tv_AHSQuantity.getText().toString() + "        " + tv_AHSTotal.getText().toString() + "  ", tv_AHSDiscount.getText().toString(), false) + "$intro$";
+            content += padString("AHS Screening          " + tv_AHSQuantity.getText().toString() + "        " + tv_AHSTotal.getText().toString() + "  ", tv_AHSDiscount.getText().toString(), false) + "$intro$";
             content += padString("OPD Consultation       " + tv_OPDQuantity.getText().toString() + "        " + tv_OPDTotal.getText().toString() + "  ", tv_OPDDiscount.getText().toString(), false) + "$intro$";
-            content += padString("SHS Consultation       " + tv_SHSQuantity.getText().toString() + "        " + tv_SHSTotal.getText().toString() + "  ", tv_SHSDiscount.getText().toString(), false) + "$intro$";
+            content += padString("SHS Screening          " + tv_SHSQuantity.getText().toString() + "        " + tv_SHSTotal.getText().toString() + "  ", tv_SHSDiscount.getText().toString(), false) + "$intro$";
 
-            content += "------------------------------------------------$intro$";
 
+                    content += "------------------------------------------------$intro$" +
+                    padString("Total                  " + tv_TotalRefQuantity.getText().toString() + "        " + tv_TotalAmount.getText().toString() + "  ", tv_TotalDiscount.getText().toString(), false) + "$intro$";
+
+            content += "------------------------------------------------$intro$" ;
             content += padString("Referred (AHS)         " + tv_RefAHSQuantity.getText().toString(), " ", false) + "$intro$";
             content += padString("Referred (OPD)         " + tv_RefOPDQuantity.getText().toString(), " ", false) + "$intro$";
             content += padString("Referred (SHS)         " + tv_RefSHSQuantity.getText().toString(), " ", false) + "$intro$";
 
-            content += "------------------------------------------------$intro$" +
-                    padString("Total                  " + tv_TotalRefQuantity.getText().toString() + "        " + tv_TotalAmount.getText().toString() + "  ", tv_TotalDiscount.getText().toString(), false) + "$intro$";
+            content += "------------------------------------------------$intro$" ;
+                    content += padString("Total Referred         " + tv_TotalRefQuantity2.getText().toString(), " ", false) + "$intro$";
+                   // padString("Total Referred         " + tv_TotalRefQuantity2.getText().toString() + "        " + tv_TotalAmount.getText().toString() + "  ", tv_TotalDiscount.getText().toString(), false) + "$intro$";
 
             content += "------------------------------------------------$intro$" +
                     padString("Total Amount Received", String.valueOf(total_final_received_amount), true) + "$intro$" +
@@ -424,6 +429,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
         rl_listview.setVisibility(View.GONE);
         tvTotalAmount.setVisibility(View.GONE);
+        tv_record.setVisibility(View.GONE);
         ll_pbProgress.setVisibility(View.VISIBLE);
         Handler handler = new Handler();
         handler.postDelayed(new Runnable() {
@@ -462,6 +468,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
             total_amount_without_discount = 0;
             total_amount_with_discount = 0;
             total_quantity = 0;
+            total_quantity2 = 0;
             total_final_received_amount = 0;
 
             if (mData_ != null) {
@@ -557,13 +564,13 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
 
                     tv_RefAHSQuantity.setText(mData_referral[0][0]);
-                    total_quantity += Integer.parseInt(mData_referral[0][0]);
+                    total_quantity2 += Integer.parseInt(mData_referral[0][0]);
 
                     tv_RefOPDQuantity.setText(mData_referral[0][1]);
-                    total_quantity += Integer.parseInt(mData_referral[0][1]);
+                    total_quantity2 += Integer.parseInt(mData_referral[0][1]);
 
                     tv_RefSHSQuantity.setText(mData_referral[0][2]);
-                    total_quantity += Integer.parseInt(mData_referral[0][2]);
+                    total_quantity2 += Integer.parseInt(mData_referral[0][2]);
 
                 } else {
                     Log.d("000147", "Overall Referral Null");
@@ -576,6 +583,8 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                 Log.d("000147", " Total Quantity !!!!!!!!!: " + total_quantity);
                 tv_TotalRefQuantity.setText(Integer.toString(total_quantity));
+                tv_TotalRefQuantity2.setText(Integer.toString(total_quantity2));
+
 
                 Log.d("000147", " Total AMOUNT !!!: " + total_amount_without_discount);
                 tv_TotalAmount.setText(Integer.toString(total_amount_without_discount));

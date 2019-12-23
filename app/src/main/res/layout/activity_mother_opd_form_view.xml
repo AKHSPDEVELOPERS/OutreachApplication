@@ -108,6 +108,12 @@
                     android:paddingBottom="@dimen/_30sdp">
 
 
+                <LinearLayout
+                    android:id="@+id/ll_PatientComplain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                     <TextView
                         android:id="@+id/tvPatientCond"
                         android:layout_width="match_parent"
@@ -136,8 +142,16 @@
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
 
+                </LinearLayout>
 
-                    <TextView
+
+                <LinearLayout
+                    android:id="@+id/ll_TreatmentGiven"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
@@ -163,8 +177,14 @@
                         android:singleLine="false"
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
+                </LinearLayout>
 
 
+                <LinearLayout
+                    android:id="@+id/ll_Morbidity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -186,7 +206,7 @@
                         android:focusableInTouchMode="false"
                         android:padding="@dimen/_10sdp"
                         android:theme="@style/StyleTIL_Light" />
-
+                </LinearLayout>
 
                     <RelativeLayout
                         android:id="@+id/rl_CBE"
@@ -212,7 +232,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/tvCBE"
                             android:gravity="center_vertical"
-                            android:text="Yes"
+                            android:text="Normal"
                             app:cbd_boxSize="@dimen/_20sdp"
                             app:cbd_cornerRadius="0dp"
                             app:cbd_height="@dimen/_40sdp"
@@ -235,7 +255,7 @@
                             android:layout_marginStart="@dimen/_20sdp"
                             android:layout_toRightOf="@id/cb_Yes"
                             android:gravity="center_vertical"
-                            android:text="No"
+                            android:text="Abnormal"
                             app:cbd_boxSize="@dimen/_20sdp"
                             app:cbd_cornerRadius="0dp"
                             app:cbd_height="@dimen/_40sdp"

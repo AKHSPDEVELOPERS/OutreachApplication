@@ -39,6 +39,7 @@ import com.akdndhrc.outreach_app.Utils;
 import com.rey.material.widget.CheckBox;
 
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
@@ -78,7 +79,11 @@ public class Mother_OPDFormView_Activity extends Activity {
     CheckBox cb_No, cb_Yes;
     RelativeLayout rl_CBE;
     EditText et_CBEReason;
-    boolean cbe_status = false;
+    String cbe_status = "-1";
+
+    LinearLayout ll_PatientComplain,ll_TreatmentGiven,ll_Morbidity;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -133,6 +138,13 @@ public class Mother_OPDFormView_Activity extends Activity {
         rl_CBE = findViewById(R.id.rl_CBE);
 
 
+
+        //LinearLayout
+        ll_PatientComplain = findViewById(R.id.ll_PatientComplain);
+        ll_TreatmentGiven = findViewById(R.id.ll_TreatmentGiven);
+        ll_Morbidity = findViewById(R.id.ll_Morbidity);
+
+
         //Edittext
         et_CBEReason = findViewById(R.id.et_CBEReason);
 
@@ -151,13 +163,9 @@ public class Mother_OPDFormView_Activity extends Activity {
             public void onClick(View v) {
 
                 if (cb_Yes.isChecked()) {
-                    cbe_status = true;
-                    et_CBEReason.setVisibility(View.VISIBLE);
+                    cbe_status = "1";
+                  //  et_CBEReason.setVisibility(View.VISIBLE);
                     Log.d("000987", "IF ELSE: ");
-                } else {
-                    cbe_status = false;
-                    et_CBEReason.setVisibility(View.GONE);
-                    Log.d("000987", "CBE ELSE: ");
                 }
                 cb_No.setChecked(false);
 
@@ -169,8 +177,8 @@ public class Mother_OPDFormView_Activity extends Activity {
             @Override
             public void onClick(View v) {
                 if (cb_No.isChecked()) {
-                    cbe_status = false;
-                    et_CBEReason.setVisibility(View.GONE);
+                    cbe_status = "0";
+                 //   et_CBEReason.setVisibility(View.GONE);
                 }
                 cb_Yes.setChecked(false);
 
@@ -214,12 +222,19 @@ public class Mother_OPDFormView_Activity extends Activity {
 
                             if (mData_OPD[0][6].equalsIgnoreCase("0")) {
                                 Log.d("000444", "IF: ");
-                                if (jsonObject.has("CBEStatus") && jsonObject.getString("CBEStatus").equalsIgnoreCase("true")) {
-                                    et_CBEReason.setEnabled(true);
+
+                                if ( jsonObject.getString("CBEStatus").equalsIgnoreCase("1"))
+                                {
                                     cb_Yes.setEnabled(true);
                                     cb_No.setEnabled(true);
-                                } else {
-                                    et_CBEReason.setEnabled(false);
+                                }
+                                else    if ( jsonObject.getString("CBEStatus").equalsIgnoreCase("0"))
+                                {
+                                    cb_Yes.setEnabled(true);
+                                    cb_No.setEnabled(true);
+                                }
+                              else {
+                                    //et_CBEReason.setEnabled(false);
                                     cb_Yes.setEnabled(false);
                                     cb_No.setEnabled(false);
                                 }
@@ -253,37 +268,41 @@ public class Mother_OPDFormView_Activity extends Activity {
 //                inputMethodManager.hideSoftInputFromWindow(Mother_OPDFormView_Activity.this.getCurrentFocus().getWindowToken(), 0);
 
 
-                if (mData_OPD != null && mData_OPD[0][6].equalsIgnoreCase("0"))
-                {
-                    if (!cb_Yes.isChecked() && !cb_No.isChecked()) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please select the CBE checkbox.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
+                try {
+                    if (mData_OPD[0][6].equalsIgnoreCase("0") && (jsonObject.getString("CBEStatus").equalsIgnoreCase("1") || jsonObject.getString("CBEStatus").equalsIgnoreCase("0")))
+                    {
+                        if (!cb_Yes.isChecked() && !cb_No.isChecked()) {
+                            final Snackbar snackbar = Snackbar.make(v, "Please select the CBE checkbox.", Snackbar.LENGTH_SHORT);
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+                            return;
+                        }
                     }
-                }
-                else{
-                    if (et_PatientCondition.getText().toString().isEmpty()) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter Patient Complain.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
-                    }
+                    else{
+                        if (et_PatientCondition.getText().toString().isEmpty()) {
+                            final Snackbar snackbar = Snackbar.make(v, "Please Enter Patient Complain.", Snackbar.LENGTH_SHORT);
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+                            return;
+                        }
 
-                    if (et_TreatmentGiven.getText().toString().isEmpty()) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter Treatment Given.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
-                    }
+                        if (et_TreatmentGiven.getText().toString().isEmpty()) {
+                            final Snackbar snackbar = Snackbar.make(v, "Please Enter Treatment Given.", Snackbar.LENGTH_SHORT);
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+                            return;
+                        }
 
-                    if (et_Morbidity.getText().toString().isEmpty()) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Select Morbidity.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
-                    }
+                        if (et_Morbidity.getText().toString().isEmpty()) {
+                            final Snackbar snackbar = Snackbar.make(v, "Please Select Morbidity.", Snackbar.LENGTH_SHORT);
+                            snackbar.setDuration(2000);
+                            snackbar.show();
+                            return;
+                        }
 
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
                 }
                 if (spPerformedBy.getSelectedItemPosition() == 0) {
                     final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By.", Snackbar.LENGTH_SHORT);
@@ -505,7 +524,7 @@ public class Mother_OPDFormView_Activity extends Activity {
             if (jsonObject.has("lat")) {
                 jsonObject.put("Morbidity", "" + morbidity.toString());
                 jsonObject.put("CBEStatus", "" + cbe_status);
-                jsonObject.put("CBEReason", "" + et_CBEReason.getText().toString());
+               // jsonObject.put("CBEReason", "" + et_CBEReason.getText().toString());
                 jsonObject.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
                 jsonObject.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
                 jsonObject.put("Updated_datetime", "" + updated_datetime);
@@ -850,11 +869,11 @@ public class Mother_OPDFormView_Activity extends Activity {
             }
 
 
-            if (mData_OPD[0][5].equalsIgnoreCase(TodayDate)) {
-            } else {
-                Toast.makeText(ctx, "Form edit date has been expired.", Toast.LENGTH_SHORT).show();
-                iv_editform.setVisibility(View.GONE);
-            }
+//            if (mData_OPD[0][5].equalsIgnoreCase(TodayDate)) {
+//            } else {
+//                Toast.makeText(ctx, "Form edit date has been expired.", Toast.LENGTH_SHORT).show();
+//                iv_editform.setVisibility(View.GONE);
+//            }
 
             Log.d("000255", "LEN: " + mData_OPD[0][2].split(",").length);
 
@@ -899,25 +918,57 @@ public class Mother_OPDFormView_Activity extends Activity {
 
                     if (jsonObject.has("CBEStatus")) {
 
-                        et_CBEReason.setEnabled(false);
-                        cb_Yes.setEnabled(false);
-                        cb_No.setEnabled(false);
+                        if (jsonObject.getString("CBEStatus").equalsIgnoreCase("1")) {
 
-                        rl_CBE.setVisibility(View.VISIBLE);
-                        if (jsonObject.getString("CBEStatus").equalsIgnoreCase("true")) {
+                            rl_CBE.setVisibility(View.VISIBLE);
+
+                            ll_PatientComplain.setVisibility(View.GONE);
+                            ll_TreatmentGiven.setVisibility(View.GONE);
+                            ll_Morbidity.setVisibility(View.GONE);
+
+                            //et_CBEReason.setEnabled(false);
+                            cb_Yes.setEnabled(false);
+                            cb_No.setEnabled(false);
+
+
                             cb_Yes.setChecked(true);
                             cb_No.setChecked(false);
-                            et_CBEReason.setVisibility(View.VISIBLE);
-                            et_CBEReason.setText(jsonObject.getString("CBEReason"));
-                            cbe_status=true;
-                        } else {
+                           // et_CBEReason.setVisibility(View.VISIBLE);
+                        //    et_CBEReason.setText(jsonObject.getString("CBEReason"));
+                            cbe_status="1";
+                        }
+
+
+                        else if (jsonObject.getString("CBEStatus").equalsIgnoreCase("0")) {
+
+                            rl_CBE.setVisibility(View.VISIBLE);
+
+                            ll_PatientComplain.setVisibility(View.GONE);
+                            ll_TreatmentGiven.setVisibility(View.GONE);
+                            ll_Morbidity.setVisibility(View.GONE);
+
+                            //et_CBEReason.setEnabled(false);
+                            cb_Yes.setEnabled(false);
+                            cb_No.setEnabled(false);
+
+
                             cb_Yes.setChecked(false);
                             cb_No.setChecked(true);
-                            et_CBEReason.setVisibility(View.GONE);
-                            cbe_status=false;
+
+                            cbe_status="0";
+                        }
+
+                        else {
+                            rl_CBE.setVisibility(View.GONE);
+                            ll_PatientComplain.setVisibility(View.VISIBLE);
+                            ll_TreatmentGiven.setVisibility(View.VISIBLE);
+                            ll_Morbidity.setVisibility(View.VISIBLE);
                         }
                     } else {
-                        rl_CBE.setVisibility(View.VISIBLE);
+                        rl_CBE.setVisibility(View.GONE);
+                        ll_PatientComplain.setVisibility(View.VISIBLE);
+                        ll_TreatmentGiven.setVisibility(View.VISIBLE);
+                        ll_Morbidity.setVisibility(View.VISIBLE);
                     }
 
                 } else {

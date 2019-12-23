@@ -35,10 +35,11 @@
             android:layout_height="wrap_content"
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_marginTop="2dp"
+
             android:layout_below="@+id/tvProblemName"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/raleway_semibolditalic"
             android:text="Provided"
-            android:textColor="@color/dark_blue_color"
+            android:textColor="@color/light_blue_color"
             android:textSize="@dimen/_10sdp" />
 
 

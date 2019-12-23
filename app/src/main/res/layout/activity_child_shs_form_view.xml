@@ -106,7 +106,7 @@
                 <LinearLayout
                     android:id="@+id/llcenter"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/_10sdp"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:layout_marginRight="@dimen/_10sdp"
@@ -260,7 +260,7 @@
                     <LinearLayout
                         android:id="@+id/ll_WhatProblem"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
                         android:orientation="vertical"
                         android:visibility="gone">
@@ -289,7 +289,7 @@
                             android:layout_marginTop="@dimen/_5sdp"
                             android:id="@+id/lv_whatproblem"
                             android:layout_width="fill_parent"
-                            android:layout_height="fill_parent" />
+                            android:layout_height="wrap_content" />
 
 
                     </LinearLayout>

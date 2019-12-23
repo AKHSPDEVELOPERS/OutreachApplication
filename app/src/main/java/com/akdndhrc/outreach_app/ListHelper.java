@@ -27,6 +27,6 @@ public class ListHelper {
         params.height = totalHeight + (myListView.getDividerHeight() * (myListAdapter.getCount() - 1));
         myListView.setLayoutParams(params);
         // print height of adapter on log
-        Log.i("height of listItem:", String.valueOf(totalHeight));
+        Log.d("000111","height of listItem: " +String.valueOf(totalHeight));
     }
 }

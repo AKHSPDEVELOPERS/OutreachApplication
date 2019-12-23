@@ -127,7 +127,7 @@ public class Login_Activity extends AppCompatActivity {
         et_username = findViewById(R.id.et_username);
         et_password = findViewById(R.id.et_password);
         /* et_username.setText("lhw1");*/
-                et_password.setText("co.view");
+               // et_password.setText("co.view");
 
         //Button
         btn_Login = findViewById(R.id.btn_Login);

@@ -38,23 +38,23 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:visibility="gone"
-                android:clickable="true"
                 android:id="@+id/rl_navigation_drawer"
                 android:layout_width="@dimen/_45sdp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_alignParentLeft="true"
-                android:layout_centerVertical="true">
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/iv_navigation_drawer"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_alignParentLeft="true"
-                    android:padding="@dimen/_10sdp"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/_1sdp"
                     android:clickable="true"
+                    android:padding="@dimen/_10sdp"
                     android:src="@drawable/ic_menu" />
 
             </RelativeLayout>
@@ -70,8 +70,8 @@
                     android:id="@+id/iv_home"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_alignParentEnd="true"
                     android:layout_alignParentLeft="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:clickable="true"
                     android:padding="@dimen/_4sdp"
@@ -103,8 +103,8 @@
                     android:layout_width="70dp"
                     android:layout_height="70dp"
                     android:layout_centerInParent="true"
-                    android:layout_marginBottom="10dp"
                     android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
                     app:cardBackgroundColor="@color/color_white"
                     app:cardCornerRadius="35dp"
                     app:cardElevation="10dp">
@@ -129,8 +129,8 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rl_circle_home"
                 android:layout_marginLeft="@dimen/_10sdp"
-                android:layout_marginRight="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginRight="@dimen/_10sdp"
                 android:orientation="vertical"
                 android:paddingBottom="@dimen/_10sdp">
 
@@ -168,18 +168,18 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/raleway_medium"
                         android:gravity="left"
                         android:text="Age: "
-                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/light_grey_color"
                         android:textSize="@dimen/_12sdp" />
 
                     <TextView
                         android:id="@+id/txt_age"
-                        android:fontFamily="@font/raleway_medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/raleway_medium"
                         android:gravity="right"
                         android:text="0.0 Years 0.0 Months"
                         android:textColor="@color/register_khandan_text_color"
@@ -202,8 +202,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
                 android:layout_marginTop="15dp"
+                android:layout_marginRight="15dp"
                 app:optRoundCardBackgroundColor="@color/color_white"
                 app:optRoundCardBottomEdges="false"
                 app:optRoundCardCornerRadius="20dp"
@@ -239,8 +239,8 @@
                         android:layout_alignParentBottom="true"
                         android:layout_centerHorizontal="true"
                         android:background="@drawable/login_button_shape_layout"
+                        android:fontFamily="@font/raleway_medium"
                         android:text="Add New Form"
-                    android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/color_white"
                         android:textSize="@dimen/_16sdp" />
 
