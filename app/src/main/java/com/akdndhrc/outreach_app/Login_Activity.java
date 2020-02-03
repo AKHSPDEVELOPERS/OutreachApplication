@@ -6,12 +6,14 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.media.MediaScannerConnection;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -127,7 +129,7 @@ public class Login_Activity extends AppCompatActivity {
         et_username = findViewById(R.id.et_username);
         et_password = findViewById(R.id.et_password);
         /* et_username.setText("lhw1");*/
-               // et_password.setText("co.view");
+        //et_password.setText("allah");
 
         //Button
         btn_Login = findViewById(R.id.btn_Login);
@@ -365,7 +367,18 @@ public class Login_Activity extends AppCompatActivity {
                 }*/
 
                 final Snackbar snackbar = Snackbar.make(findViewById(R.id.login_layout), "User Logged In Successfully.", Snackbar.LENGTH_SHORT);
-                snackbar.setDuration(1000);
+                View mySbView = snackbar.getView();
+                mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                textView.setTextColor(Color.WHITE);
+                textView.setTextSize(15);
+                textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                textView.setCompoundDrawablePadding(10);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                }
+                snackbar.setDuration(2000);
                 snackbar.show();
 
                 temp_gps_var = "0";

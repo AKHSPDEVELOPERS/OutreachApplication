@@ -189,6 +189,7 @@
                         android:maxLines="1"
                         android:padding="@dimen/_10sdp"
                         android:singleLine="true"
+                        android:maxLength="3"
                         android:textSize="@dimen/_12sdp"
                         android:theme="@style/StyleTIL_Light" />
 

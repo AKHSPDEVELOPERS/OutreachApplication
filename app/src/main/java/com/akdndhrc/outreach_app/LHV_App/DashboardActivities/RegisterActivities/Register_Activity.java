@@ -60,6 +60,7 @@ public class Register_Activity extends Activity {
 
     public static String var_registerform = "0";
 
+    boolean isDateSelectedFromCal = false;
 
 
     @Override
@@ -189,16 +190,18 @@ public class Register_Activity extends Activity {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
                 previous = et_registerPhoneNumber.getText().toString().length();
+                Log.d("000987", "LENGTH" + previous);
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
             public void afterTextChanged(Editable s) {
                 int length = s.length();
+                Log.d("000987", "lenght" + length);
+
                 if ((previous < length) && (length == 4)) {
                     String data = et_registerPhoneNumber.getText().toString();
                     et_registerPhoneNumber.setText(data + "-");
@@ -208,24 +211,58 @@ public class Register_Activity extends Activity {
         });
 
         ////Register Age
-        et_registerAge.addTextChangedListener(new TextWatcher() {
 
+        et_registerAge.addTextChangedListener(new TextWatcher() {
+            int pre = 0;
 
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
+                pre = et_registerAge.getText().toString().length();
+                Log.d("000987", "PREVIOUS LENGTH:" + pre);
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
 
+
+              /*  if ( isDateSelectedFromCal== true)
+                {
+                    Log.d("000987", "NO ACTION PER");
+                    Log.d("000987", "NO ACTION PER" +count);
+                    Log.d("000987", "NO ACTION PER" +start);
+                    Log.d("000987", "NO ACTION PER" +before);
+                    Log.d("000987", "NO ACTION PER" +s);
+                }
+                else {
+                    find_dob();
+                    Log.d("000987", " ACTION PER");
+
+                }*/
             }
 
             @Override
             public void afterTextChanged(Editable s) {
 
-                find_dob();
-            }
+                int length = s.length();
+                Log.d("000987", "AFTER TEXT LENGTH:" + length);
+
+                if (isDateSelectedFromCal == true) {
+                    Log.d("000987", "NO ACTION PER");
+                    if (pre < length) {
+                        Log.d("000987", "IFF");
+                        isDateSelectedFromCal= false;
+                    } else {
+                        find_dob();
+                        Log.d("000987", "ELSE");
+                    }
+
+                } else {
+                    find_dob();
+                    Log.d("000987", " ACTION PER");
+
+                }
+
+                            }
         });
 
 
@@ -258,7 +295,7 @@ public class Register_Activity extends Activity {
                         return;
                     }
                 } else {
-                    Log.d("reg", "ELSE NIC NUMBER");
+                    Log.d("000987", "ELSE NIC NUMBER");
                 }
 
 
@@ -270,7 +307,7 @@ public class Register_Activity extends Activity {
                         return;
                     }
                 } else {
-                    Log.d("reg", "ELSE Mobile NUMBER");
+                    Log.d("000987", "ELSE Mobile NUMBER");
                 }
 
                 if (spGender.getSelectedItemPosition() == 0) {
@@ -345,11 +382,11 @@ public class Register_Activity extends Activity {
                         // Reading from SharedPreferences
                         qr_code_text = settings.getString("qr_code", "");
                         editor.apply();
-                        Log.d("reg", "IF: " + qr_code_text);
+                        Log.d("000987", "IF: " + qr_code_text);
 
                     } else {
                         qr_code_text = "none";
-                        Log.d("reg", "ELSE: " + qr_code_text);
+                        Log.d("000987", "ELSE: " + qr_code_text);
                     }
 
 
@@ -367,7 +404,7 @@ public class Register_Activity extends Activity {
                     String added_on = String.valueOf(System.currentTimeMillis());
 
                     String[][] mData_manualId = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM REGISTRATION), -3, 3)");
-                    Log.d("reg", "Manual ID:  " + mData_manualId[0][0]);
+                    Log.d("000987", "Manual ID:  " + mData_manualId[0][0]);
 
                     String manual_Id = TodayDate + "-" + mData_manualId[0][0];
 
@@ -395,11 +432,13 @@ public class Register_Activity extends Activity {
                             ")";
 
                     Boolean res = ls.executeNonQuery(ans1);
-                    Log.d("reg", "Query: " + ans1);
-                    Log.d("reg", "Register Data: " + res.toString());
+                    Log.d("000987", "Query: " + ans1);
+                    Log.d("000987", "Register Data: " + res.toString());
 
 
                     if (res.toString().equalsIgnoreCase("true")) {
+
+                        btn_submit.setVisibility(View.GONE);
                         final Snackbar snackbar = Snackbar.make(v, "Profile created successfully.", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -426,6 +465,7 @@ public class Register_Activity extends Activity {
                             }
                         }, 1200);
                     } else {
+                        btn_submit.setVisibility(View.VISIBLE);
                         final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -445,7 +485,7 @@ public class Register_Activity extends Activity {
                     ls.closeDB();
 
                 } catch (Exception e) {
-                    Log.d("reg", "Register Err: " + e.getMessage());
+                    Log.d("000987", "Register Err: " + e.getMessage());
                 } finally {
 
 
@@ -526,7 +566,7 @@ public class Register_Activity extends Activity {
 
             });
         } catch (Exception e) {
-            Log.d("reg", "Error Gender:  " + e.getMessage());
+            Log.d("000987", "Error Gender:  " + e.getMessage());
         }
 
 
@@ -552,7 +592,7 @@ public class Register_Activity extends Activity {
                         }
 
                     } catch (Exception e) {
-                        Log.d("reg", "Catch Unit:  " + e.getMessage());
+                        Log.d("000987", "Catch Unit:  " + e.getMessage());
                     }
                 }
 
@@ -563,7 +603,7 @@ public class Register_Activity extends Activity {
 
             });
         } catch (Exception e) {
-            Log.d("reg", "Error Unit:  " + e.getMessage());
+            Log.d("000987", "Error Unit:  " + e.getMessage());
         }
 
 
@@ -583,7 +623,7 @@ public class Register_Activity extends Activity {
 
             });
         } catch (Exception e) {
-            Log.d("reg", "Error Area:  " + e.getMessage());
+            Log.d("000987", "Error Area:  " + e.getMessage());
         }
 
     }
@@ -610,39 +650,40 @@ public class Register_Activity extends Activity {
 
                             selected_month = "0" + String.valueOf(monthOfYear + 1);
 
-                            Log.d("reg", "IF Selected Month: " + selected_month);
+                            Log.d("000987", "IF Selected Month: " + selected_month);
 
                         } else {
                             selected_month = String.valueOf(monthOfYear + 1);
-                            Log.d("reg", "ELSE Selected Month: " + selected_month);
+                            Log.d("000987", "ELSE Selected Month: " + selected_month);
                         }
                         if (dayOfMonth <= 9) {
 
                             selected_day = "0" + String.valueOf(dayOfMonth);
-                            Log.d("reg", "IF Selected Day: " + selected_day);
+                            Log.d("000987", "IF Selected Day: " + selected_day);
 
                         } else {
                             selected_day = String.valueOf(dayOfMonth);
-                            Log.d("reg", "ELSE Selected Day: " + selected_day);
+                            Log.d("000987", "ELSE Selected Day: " + selected_day);
                         }
                         selected_year = String.valueOf(year);
-                        Log.d("reg", "Selected Year: " + selected_year);
+                        Log.d("000987", "Selected Year: " + selected_year);
 
+                        isDateSelectedFromCal = true;
                         et_registerDOB.setText(selected_year + "-" + selected_month + "-" + selected_day);
-                        Log.d("reg", "register DOB: " + et_registerDOB.getText().toString());
+                        Log.d("000987", "register DOB: " + et_registerDOB.getText().toString());
 
                         //////////// Calculate Age
                         Calendar dob = Calendar.getInstance();
                         Calendar today = Calendar.getInstance();
                         dob.set(year, monthOfYear, dayOfMonth);
                         age = today.get(Calendar.YEAR) - year;
-                        Log.d("reg", " Age: " + age);
+                        Log.d("000987", " Age: " + age);
 
                         Integer ageInt = new Integer(age);
                         String ageS = ageInt.toString();
                         et_registerAge.setText(ageS);
 
-                        Log.d("reg", "register Age: " + et_registerAge.getText().toString());
+                        Log.d("000987", "register Age: " + et_registerAge.getText().toString());
 
 
                     }
@@ -657,13 +698,13 @@ public class Register_Activity extends Activity {
     protected void onResume() {
         super.onResume();
 
-        Log.d("reg", "ONRESUME ");
+        Log.d("000987", "ONRESUME ");
         if (Register_QRCode_Activity.switch_qr_code_values.equalsIgnoreCase("1")) {
             switch_qrcode.setChecked(true);
             switch_qrcode.setEnabled(false);
-            Log.d("reg", "QR IF !!!!!!!!!");
+            Log.d("000987", "QR IF !!!!!!!!!");
         } else {
-            Log.d("reg", " QR ELSE !!!!!!!!!!!!!");
+            Log.d("000987", " QR ELSE !!!!!!!!!!!!!");
             switch_qrcode.setChecked(false);
         }
     }

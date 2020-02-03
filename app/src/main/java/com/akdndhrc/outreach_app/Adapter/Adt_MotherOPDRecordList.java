@@ -51,8 +51,8 @@ public class Adt_MotherOPDRecordList extends BaseAdapter {
       row = inflater.inflate(R.layout.custom_lv_child_opd_record_list_layout, null);
       holder.cnn_lv_tvNaam = row.findViewById(R.id.cnn_lv_tvNaam);
       holder.cnn_lv_tvDateTime = row.findViewById(R.id.cnn_lv_tvDateTime);
+      holder.cnn_lv_tvFormCode = row.findViewById(R.id.cnn_lv_tvFormCode);
       holder.cnn_lv_rl_background = row.findViewById(R.id.cnn_lv_rl_background);
-
 
 
       row.setTag(holder);
@@ -66,12 +66,14 @@ public class Adt_MotherOPDRecordList extends BaseAdapter {
 
       holder.cnn_lv_tvNaam.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("i")));
       holder.cnn_lv_tvDateTime.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("record_date")));
+      holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
 
     } else {
 
 
       holder.cnn_lv_tvNaam.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("i")));
       holder.cnn_lv_tvDateTime.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("record_date")));
+      holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
       holder.cnn_lv_rl_background.setBackgroundColor(ctx.getResources().getColor(R.color.color_white));
 
     }
@@ -82,7 +84,7 @@ public class Adt_MotherOPDRecordList extends BaseAdapter {
 
 
   static class ViewHolder {
-    TextView cnn_lv_tvNaam, cnn_lv_tvDateTime;
+    TextView cnn_lv_tvNaam, cnn_lv_tvDateTime,cnn_lv_tvFormCode;
     RelativeLayout cnn_lv_rl_background;
 
   }

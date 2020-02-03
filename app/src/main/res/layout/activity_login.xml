@@ -166,7 +166,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/raleway_medium"
                     android:layout_marginLeft="@dimen/_5sdp"
-                    android:text="23-12-2019"
+                    android:text="29-01-2020"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 

@@ -776,7 +776,6 @@ public class Child_OPDForm_Activity extends Activity {
               /*  String[] morbidty = (String[]) arrayList.toArray(new String[0]);
                 adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, morbidty);
                 lv.setAdapter(adapter);*/
-
             } else {
                 adapter.notifyDataSetChanged();
                 Log.d("000444", "ELSE :  ");

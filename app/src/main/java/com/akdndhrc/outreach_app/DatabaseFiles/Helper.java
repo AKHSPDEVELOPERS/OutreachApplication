@@ -1,13 +1,16 @@
 package com.akdndhrc.outreach_app.DatabaseFiles;
 
 import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
+
 import android.os.Environment;
 import android.util.Log;
 
 
 import java.io.File;
+
+import io.requery.android.database.sqlite.SQLiteDatabase;
+import io.requery.android.database.sqlite.SQLiteOpenHelper;
+
 
 public class Helper extends SQLiteOpenHelper {
 
@@ -64,8 +67,9 @@ public class Helper extends SQLiteOpenHelper {
     public static String CREATE_TABLE_SERVICERATES = "CREATE TABLE IF NOT EXISTS DIC_SERVICERATES (" +
             "uid VARCHAR(10) PRIMARY KEY NOT NULL," +
             "name	VARCHAR(150) NOT NULL," +
-            "rate	decimal(6 , 2) NOT NULL" +
-
+            "rate decimal(6 , 2) NOT NULL," +
+            "form_code	INTEGER NOT NULL," +
+            "active	INTEGER NOT NULL" +
             ")";
 
     public static String CREATE_TABLE_UNIT = "CREATE TABLE IF NOT EXISTS LOC_UNIT (" +

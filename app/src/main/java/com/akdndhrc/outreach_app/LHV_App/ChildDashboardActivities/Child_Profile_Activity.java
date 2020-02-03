@@ -65,6 +65,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
     String selected_month, selected_day, selected_year = "null";
     int age;;
 
+  boolean  isDateSelectedFromCal= false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -208,28 +209,59 @@ public class Child_Profile_Activity extends AppCompatActivity {
             }
         });
 
-
-        ////Register Age
+            //etRegister Age
         et_registerAge.addTextChangedListener(new TextWatcher() {
-
+            int pre = 0;
 
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
+                pre = et_registerAge.getText().toString().length();
+                Log.d("000987", "PREVIOUS LENGTH:" + pre);
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
 
+
+              /*  if ( isDateSelectedFromCal== true)
+                {
+                    Log.d("000987", "NO ACTION PER");
+                    Log.d("000987", "NO ACTION PER" +count);
+                    Log.d("000987", "NO ACTION PER" +start);
+                    Log.d("000987", "NO ACTION PER" +before);
+                    Log.d("000987", "NO ACTION PER" +s);
+                }
+                else {
+                    find_dob();
+                    Log.d("000987", " ACTION PER");
+
+                }*/
             }
 
             @Override
             public void afterTextChanged(Editable s) {
 
-                find_dob();
+                int length = s.length();
+                Log.d("000987", "AFTER TEXT LENGTH:" + length);
+
+                if (isDateSelectedFromCal == true) {
+                    Log.d("000987", "NO ACTION PER");
+                    if (pre < length) {
+                        Log.d("000987", "IFF");
+                        isDateSelectedFromCal= false;
+                    } else {
+                        find_dob();
+                        Log.d("000987", "ELSE");
+                    }
+
+                } else {
+                    find_dob();
+                    Log.d("000987", " ACTION PER");
+
+                }
+
             }
         });
-
 
 
         iv_editprofile.setOnClickListener(new View.OnClickListener() {
@@ -690,6 +722,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
                         selected_year = String.valueOf(year);
                         Log.d("reg", "Selected Year: " + selected_year);
 
+                        isDateSelectedFromCal= true;
                         et_registerDOB.setText(selected_year + "-" + selected_month + "-" + selected_day);
                         Log.d("reg", "register DOB: " + et_registerDOB.getText().toString());
 

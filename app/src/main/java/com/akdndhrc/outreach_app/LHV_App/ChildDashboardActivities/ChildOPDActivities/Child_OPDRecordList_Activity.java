@@ -19,6 +19,8 @@ import com.akdndhrc.outreach_app.Adapter.Adt_ChildOPDRecordList;
 import com.akdndhrc.outreach_app.DatabaseFiles.Lister;
 import com.akdndhrc.outreach_app.DefaultExceptionHandler;
 import com.akdndhrc.outreach_app.LHV_App.HomePage_Activity;
+import com.akdndhrc.outreach_app.LHV_App.MotherDashboardActivities.MotherOPDActivities.Mother_OPDFormView_Activity;
+import com.akdndhrc.outreach_app.LHV_App.MotherDashboardActivities.MotherOPDActivities.Mother_OPDServiceFormView_Activity;
 import com.akdndhrc.outreach_app.R;
 
 import java.util.ArrayList;
@@ -112,12 +114,49 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Intent newIntent = new Intent(ctx, Child_OPDFormView_Activity.class);
-                newIntent.putExtra("u_id", child_uid);
-                newIntent.putExtra("record_date", mData[position][0]);
-                newIntent.putExtra("added_on", mData[position][1]);
-                newIntent.putExtra("bill_id", mData[position][2]);
-                startActivity(newIntent);
+
+
+                if (mData[position][2] == null)
+                {
+                    Intent newIntent = new Intent(ctx, Child_OPDFormView_Activity.class);
+                    newIntent.putExtra("u_id", child_uid);
+                    newIntent.putExtra("record_date", mData[position][5]);
+                    newIntent.putExtra("added_on", mData[position][6]);
+                    newIntent.putExtra("bill_id", mData[position][1]);
+                    startActivity(newIntent);
+                }
+                else
+                {
+                    if (mData[position][2].equalsIgnoreCase("1"))
+                    {
+                        Intent newIntent = new Intent(ctx, Child_OPDFormView_Activity.class);
+                        newIntent.putExtra("u_id", child_uid);
+                        newIntent.putExtra("record_date", mData[position][5]);
+                        newIntent.putExtra("added_on", mData[position][6]);
+                        newIntent.putExtra("bill_id", mData[position][1]);
+                        startActivity(newIntent);
+                    }
+                    else if (mData[position][2].equalsIgnoreCase("4"))
+                    {
+                        Intent newIntent = new Intent(ctx, Child_OPDFormView_Activity.class);
+                        newIntent.putExtra("u_id", child_uid);
+                        newIntent.putExtra("record_date", mData[position][5]);
+                        newIntent.putExtra("added_on", mData[position][6]);
+                        newIntent.putExtra("bill_id", mData[position][1]);
+                        startActivity(newIntent);
+                    }
+                    else if (mData[position][2].equalsIgnoreCase("5"))
+                    {
+                        Intent newIntent = new Intent(ctx, Child_OPDServiceFormView_Activity.class);
+                        newIntent.putExtra("u_id", child_uid);
+                        newIntent.putExtra("added_on", mData[position][4]);
+                        newIntent.putExtra("bill_id", mData[position][0]);
+                        startActivity(newIntent);
+                    }
+                    else{
+                        Toast.makeText(ctx, "Something wrong!!", Toast.LENGTH_SHORT).show();
+                    }
+                }
 
                 Log.d("000777", "record_date" + mData[position][0]);
                 Log.d("000777", "added_on" + mData[position][1]);
@@ -137,8 +176,14 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
             Lister ls = new Lister(Child_OPDRecordList_Activity.this);
             ls.createAndOpenDB();
 
-            mData = ls.executeReader("Select record_date,added_on,bill_id from OPD where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
-            Log.d("000777","Child OPD Data LEN: "+ String.valueOf(mData.length));
+//            mData = ls.executeReader("Select record_date,added_on,bill_id from OPD where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
+            mData = ls.executeReader("SELECT t0.bill_id,t1.bill_id, JSON_EXTRACT(t0.metadata, '$.FormCode'),t0.record_date,t0.added_on,t1.record_date,t1.added_on from SERVICESPROVIDED t0" +
+                    " LEFT JOIN OPD t1 ON t0.bill_id=t1.bill_id" +
+                    " where t0.member_uid = '" + child_uid + "'" +
+                    " GROUP BY t0.bill_id" +
+                    " ORDER BY t0.added_on DESC");
+
+            Log.d("000888","Child OPD Data LEN: "+ String.valueOf(mData.length));
 
             HashMap<String, String> map;
             for (int i = 0; i < mData.length; i++) {
@@ -146,15 +191,37 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
                 map.put("i", ""+ String.valueOf(i + 1)+ ":");
                 map.put("record_date", "" + mData[i][0]);
 
+                if (mData[i][2] == null)
+                {
+                    map.put("form_code", "" + "");
+                }
+                else
+                {
+                    if (mData[i][2].equalsIgnoreCase("1"))
+                {
+                    map.put("form_code", "" + "(LHV OPD)");
+                }
+                else if (mData[i][2].equalsIgnoreCase("4"))
+                {
+                    map.put("form_code", "" + "(CBE OPD)");
+                }
+                else if (mData[i][2].equalsIgnoreCase("5"))
+                {
+                    map.put("form_code", "" + "(Investigate)");
+                }
+                else{
+                    map.put("form_code", "" + "");
+                }
+                }
+
                 hashMapArrayList.add(map);
             }
-
             adt = new Adt_ChildOPDRecordList(ctx, hashMapArrayList);
             adt.notifyDataSetChanged();
             lv.setAdapter(adt);
 
         } catch (Exception e) {
-            Log.d("000777", "Error: " + e.getMessage());
+            Log.d("000888", "Error: " + e.getMessage());
             Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
 
         }

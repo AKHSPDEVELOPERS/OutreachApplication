@@ -2,7 +2,8 @@ package com.akdndhrc.outreach_app.DatabaseFiles;
 
 import android.content.Context;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+
+import io.requery.android.database.sqlite.SQLiteDatabase;
 
 
 public class Lister {

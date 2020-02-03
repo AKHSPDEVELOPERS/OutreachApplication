@@ -199,6 +199,18 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                     return;
                 }
 
+                if (etDiscount.getText().toString().isEmpty())
+                {
+
+                }
+                else {
+                    if (Integer.parseInt(etDiscount.getText().toString()) > Integer.parseInt(etRate.getText().toString())) {
+                        final Snackbar snackbar = Snackbar.make(v, "Your Discount Amount should be less than Total Amount.", Snackbar.LENGTH_SHORT);
+                        snackbar.setDuration(5000);
+                        snackbar.show();
+                        return;
+                    }
+                }
 
             /*    if (serviceLocation.showCurrentLocation() == true) {
                     latitude = serviceLocation.getLatitude();
@@ -418,7 +430,10 @@ public class Child_SHSService_Activity extends AppCompatActivity {
         final Lister ls = new Lister(ctx);
         ls.createAndOpenDB();
         try {
-            String[][] mData_service = ls.executeReader("SELECT name FROM DIC_SERVICERATES");
+
+            final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM DIC_SERVICERATES DIC_SERVICERATES where form_code = '2'  AND active = '1' ORDER by (form_code) ASC");
+
+            //String[][] mData_service = ls.executeReader("SELECT name FROM DIC_SERVICERATES where form_code = '001' AND active = '1'");
             Log.d("000696", "SerRate LEN:: " + mData_service.length);
             for (int i = 0; i < mData_service.length; i++) {
                 arrayList_SelectedServices.add(mData_service[i][0]);
