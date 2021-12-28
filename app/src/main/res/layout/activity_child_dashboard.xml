@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_secarch_family_background"
-    tools:context=".ChildDashboardActivities.Child_Dashboard_Activity">
+    tools:context=".LHV_App.ChildDashboardActivities.Child_Dashboard_Activity">
 
     <RelativeLayout
         android:layout_width="match_parent"

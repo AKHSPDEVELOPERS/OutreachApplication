@@ -706,7 +706,7 @@ public class Child_OPDForm_Activity extends Activity {
                 for (String item : arrayList_PreviewMorbidity) {
                     if (selItems == "") {
                         selItems = "- " + item;
-                        morbidity = item;
+                            morbidity = item;
 
                     } else {
                         selItems += "\n" + "- " + item;

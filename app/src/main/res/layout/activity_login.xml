@@ -166,7 +166,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/raleway_medium"
                     android:layout_marginLeft="@dimen/_5sdp"
-                    android:text="29-01-2020"
+                    android:text="27-12-2021"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 
@@ -180,7 +180,7 @@
                 android:layout_below="@+id/rl_sync"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/raleway_medium"
-                android:text="Version: 1.0.1"
+                android:text="Version: 1.0.2"
                 android:textColor="@color/color_white"
                 android:textSize="@dimen/_12sdp" />
 

@@ -13,7 +13,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/login_dialog_shape"
-    android:backgroundTint="@color/color_white"
     android:paddingLeft="@dimen/_10sdp"
     android:paddingTop="@dimen/_20sdp"
     android:paddingRight="@dimen/_80sdp"

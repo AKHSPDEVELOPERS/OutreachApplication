@@ -300,7 +300,21 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                if (et_BMI.getText().toString().isEmpty() && et_BMI.getText().toString().equalsIgnoreCase("--")) {
+                if (et_Weight.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_Height.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_BMI.getText().toString().isEmpty()) {
                     final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index.", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();

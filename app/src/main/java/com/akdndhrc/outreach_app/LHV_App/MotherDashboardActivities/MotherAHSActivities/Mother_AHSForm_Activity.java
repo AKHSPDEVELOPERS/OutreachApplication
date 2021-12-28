@@ -282,7 +282,20 @@ public class Mother_AHSForm_Activity extends AppCompatActivity {
 //                InputMethodManager inputMethodManager = (InputMethodManager) getApplicationContext().getSystemService(Activity.INPUT_METHOD_SERVICE);
 //                inputMethodManager.hideSoftInputFromWindow(Mother_AHSForm_Activity.this.getCurrentFocus().getWindowToken(), 0);
 
-                if (et_BMI.getText().toString().isEmpty() && et_BMI.getText().toString().equalsIgnoreCase("--")) {
+                if (et_Weight.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+
+                if (et_Height.getText().toString().isEmpty()) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value.", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+                if (et_BMI.getText().toString().isEmpty()) {
                     final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index.", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();

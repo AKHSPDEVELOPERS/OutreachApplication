@@ -82,7 +82,7 @@ public class Utils {
 
     }
 
-    public static void setSpinnerArea(Context ctx, Spinner spVillage,String[][] dataArray ) {
+    public static void  setSpinnerArea(Context ctx, Spinner spVillage,String[][] dataArray ) {
 
         try {
 
