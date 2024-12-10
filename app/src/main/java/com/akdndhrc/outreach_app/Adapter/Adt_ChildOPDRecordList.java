@@ -55,8 +55,6 @@ public class Adt_ChildOPDRecordList extends BaseAdapter {
             holder.cnn_lv_tvDateTime = row.findViewById(R.id.cnn_lv_tvDateTime);
             holder.cnn_lv_rl_background = row.findViewById(R.id.cnn_lv_rl_background);
 
-
-
             row.setTag(holder);
 
         } else {
@@ -64,18 +62,25 @@ public class Adt_ChildOPDRecordList extends BaseAdapter {
         }
 
         if (pos % 2 == 0) {
-
-
             holder.cnn_lv_tvNaam.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("i")));
             holder.cnn_lv_tvDateTime.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("record_date")));
-            holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
+
+            if(hashMapArrayList.get(pos).get("form_code") == null) {
+                holder.cnn_lv_tvFormCode.setText("");
+            } else {
+                holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
+            }
 
         } else {
 
 
             holder.cnn_lv_tvNaam.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("i")));
             holder.cnn_lv_tvDateTime.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("record_date")));
-            holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
+            if(hashMapArrayList.get(pos).get("form_code") == null) {
+                holder.cnn_lv_tvFormCode.setText("");
+            } else {
+                holder.cnn_lv_tvFormCode.setText(Html.fromHtml("" + hashMapArrayList.get(pos).get("form_code")));
+            }
             holder.cnn_lv_rl_background.setBackgroundColor(ctx.getResources().getColor(R.color.color_white));
 
         }

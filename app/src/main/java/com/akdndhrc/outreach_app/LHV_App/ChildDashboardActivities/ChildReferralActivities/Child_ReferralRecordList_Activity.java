@@ -4,7 +4,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -68,11 +70,16 @@ public class Child_ReferralRecordList_Activity extends AppCompatActivity {
 
         image_gender = findViewById(R.id.image_gender);
 
-        if (child_gender.equalsIgnoreCase("0")) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.pink_color));
-            }
+        CardView card_circle_view = findViewById(R.id.card_circle_view);
 
+        if (child_gender.equalsIgnoreCase("0")) {
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_femalepink_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.pink_color));
+        }else {
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_maleblue_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.light_blue_color));
         }
 
         //Button

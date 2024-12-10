@@ -10,7 +10,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
+import com.google.android.material.snackbar.Snackbar;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -24,6 +24,7 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.akdndhrc.outreach_app.LHV_App.HomePage_Activity;
 import com.akdndhrc.outreach_app.DatabaseFiles.Lister;
@@ -43,7 +44,7 @@ public class Register_Activity extends Activity {
 
     Context ctx = Register_Activity.this;
 
-    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber;
+    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber, et_registerMRNumber;
     Spinner spGender, spUnit, spArea;
     Button btn_submit;
     Switch switch_qrcode;
@@ -83,7 +84,7 @@ public class Register_Activity extends Activity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("reg", "USER UID: " + login_useruid);
+           // Log.d("reg", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("reg", "Shared Err:" + e.getMessage());
@@ -108,6 +109,7 @@ public class Register_Activity extends Activity {
         et_registerAge = findViewById(R.id.register_Age);
         et_registerPhoneNumber = findViewById(R.id.register_PhoneNumber);
         et_registerCNICNumber = findViewById(R.id.register_CNICNumber);
+        et_registerMRNumber = findViewById(R.id.register_MRNumber);
 
         //Spinner
         spGender = findViewById(R.id.spGender);
@@ -171,6 +173,31 @@ public class Register_Activity extends Activity {
                     String data = et_registerCNICNumber.getText().toString();
                     et_registerCNICNumber.setText(data + "-");
                     et_registerCNICNumber.setSelection(length + 1);
+                }
+            }
+        });
+
+
+        //Edit Person CNIC
+        et_registerMRNumber.addTextChangedListener(new TextWatcher() {
+            int prev = 0;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                prev = et_registerMRNumber.getText().toString().length();
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                int length = s.length();
+                if ((prev < length) && (length == 3 || length == 6|| length == 10)) {
+                    String data = et_registerMRNumber.getText().toString();
+                    et_registerMRNumber.setText(data + "-");
+                    et_registerMRNumber.setSelection(length + 1);
                 }
             }
         });
@@ -244,21 +271,21 @@ public class Register_Activity extends Activity {
             public void afterTextChanged(Editable s) {
 
                 int length = s.length();
-                Log.d("000987", "AFTER TEXT LENGTH:" + length);
+                //Log.d("000987", "AFTER TEXT LENGTH:" + length);
 
                 if (isDateSelectedFromCal == true) {
-                    Log.d("000987", "NO ACTION PER");
+                  //  Log.d("000987", "NO ACTION PER");
                     if (pre < length) {
-                        Log.d("000987", "IFF");
+                    //    Log.d("000987", "IFF");
                         isDateSelectedFromCal= false;
                     } else {
                         find_dob();
-                        Log.d("000987", "ELSE");
+                      //  Log.d("000987", "ELSE");
                     }
 
                 } else {
                     find_dob();
-                    Log.d("000987", " ACTION PER");
+                    //Log.d("000987", " ACTION PER");
 
                 }
 
@@ -272,64 +299,79 @@ public class Register_Activity extends Activity {
             public void onClick(View v) {
 
 
-                if (et_registerName.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Name.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
+                saveForm(v);
+            }
+        });
 
-                if (et_registerDOB.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Date of Birth.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
+    }
+
+    private void saveForm(View v) {
+        if (et_registerName.getText().toString().isEmpty()) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Enter Name", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (et_registerDOB.getText().toString().isEmpty()) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Date of Birth", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (spGender.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Gender", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (et_registerMRNumber.getText().toString().length() > 0) {
+            if (et_registerMRNumber.getText().toString().length() < 9) {
+                final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid MR Number", Snackbar.LENGTH_SHORT);
+                snackbar.setDuration(2000);
+                snackbar.show();
+                return;
+            }
+        }
+
+        if (et_registerCNICNumber.getText().toString().length() > 0) {
+            if (et_registerCNICNumber.getText().toString().length() < 15) {
+                final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid CNIC Number", Snackbar.LENGTH_SHORT);
+                snackbar.setDuration(2000);
+                snackbar.show();
+                return;
+            }
+        }
 
 
-                if (et_registerCNICNumber.getText().toString().length() > 0) {
-                    if (et_registerCNICNumber.getText().toString().length() < 15) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid CNIC Number.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
-                    }
-                } else {
-                    Log.d("000987", "ELSE NIC NUMBER");
-                }
+        if (et_registerPhoneNumber.getText().toString().length() > 0) {
+            if (et_registerPhoneNumber.getText().toString().length() < 12) {
+                final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid Phone Number", Snackbar.LENGTH_SHORT);
+                snackbar.setDuration(2000);
+                snackbar.show();
+                return;
+            }
+        } else {
+            Log.d("000987", "ELSE Mobile NUMBER");
+        }
 
 
-                if (et_registerPhoneNumber.getText().toString().length() > 0) {
-                    if (et_registerPhoneNumber.getText().toString().length() < 12) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid Phone Number.", Snackbar.LENGTH_SHORT);
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                        return;
-                    }
-                } else {
-                    Log.d("000987", "ELSE Mobile NUMBER");
-                }
 
-                if (spGender.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Gender.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
+        if (spUnit.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Unit", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
 
-                if (spUnit.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Unit.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (spArea.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Area.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
+        if (spArea.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Area", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
 
               /*  if (serviceLocation.showCurrentLocation() == true) {
                     latitude = serviceLocation.getLatitude();
@@ -366,133 +408,180 @@ public class Register_Activity extends Activity {
                     }
                 }*/
 
-                try {
-                    Lister ls = new Lister(Register_Activity.this);
-                    ls.createAndOpenDB();
-                    member_uid = UUID.randomUUID().toString().replace("-", "");
+        try {
+            Lister ls = new Lister(Register_Activity.this);
+            ls.createAndOpenDB();
+            member_uid = UUID.randomUUID().toString().replace("-", "");
 
-                    SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                    Calendar c = Calendar.getInstance();
-                    final String datetime = dates.format(c.getTime());
+            SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            Calendar c = Calendar.getInstance();
+            final String datetime = dates.format(c.getTime());
 
-                    if (Register_QRCode_Activity.switch_qr_code_values.equalsIgnoreCase("1")) {
+            if (Register_QRCode_Activity.switch_qr_code_values.equalsIgnoreCase("1")) {
 
-                        SharedPreferences settings = getSharedPreferences("shared_QR_Value", MODE_PRIVATE);
-                        SharedPreferences.Editor editor = settings.edit();
-                        // Reading from SharedPreferences
-                        qr_code_text = settings.getString("qr_code", "");
-                        editor.apply();
-                        Log.d("000987", "IF: " + qr_code_text);
+                SharedPreferences settings = getSharedPreferences("shared_QR_Value", MODE_PRIVATE);
+                SharedPreferences.Editor editor = settings.edit();
+                // Reading from SharedPreferences
+                qr_code_text = settings.getString("qr_code", "");
+                editor.apply();
+                Log.d("000987", "IF: " + qr_code_text);
 
-                    } else {
-                        qr_code_text = "none";
-                        Log.d("000987", "ELSE: " + qr_code_text);
-                    }
-
-
-                    JSONObject jobj = new JSONObject();
-                    jobj.put("lat", "" + "0.0");
-                    jobj.put("lng", "" + "0.0");
-                    jobj.put("Gender", "" + String.valueOf(spGender.getSelectedItem()));
-                    jobj.put("Gender_pos", "" + String.valueOf(spGender.getSelectedItemPosition() - 1));
-                    jobj.put("Unit", "" + String.valueOf(spUnit.getSelectedItem()));
-                    jobj.put("Unit_pos", "" + String.valueOf(spUnit.getSelectedItemPosition() - 1));
-                    jobj.put("Area", "" + String.valueOf(spArea.getSelectedItem()));
-                    jobj.put("Area_pos", "" + String.valueOf(spArea.getSelectedItemPosition() - 1));
-                    jobj.put("Datetime", "" + datetime);
-
-                    String added_on = String.valueOf(System.currentTimeMillis());
-
-                    String[][] mData_manualId = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM REGISTRATION), -3, 3)");
-                    Log.d("000987", "Manual ID:  " + mData_manualId[0][0]);
-
-                    String manual_Id = TodayDate + "-" + mData_manualId[0][0];
-
-                    String ans1 = "insert into REGISTRATION (member_uid, manual_id, mr_no, name, cnic_number, phone_number, dob, age, gender, metadata, bio_code, qr_code,unit_id,area_id,record_date,added_by,is_synced,added_on)" +
-                            "values" +
-                            "(" +
-                            "'" + member_uid + "'," +
-                            "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
-                            "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
-                            "'" + et_registerName.getText().toString() + "'," +
-                            "'" + et_registerCNICNumber.getText().toString() + "'," +
-                            "'" + et_registerPhoneNumber.getText().toString() + "'," +
-                            "'" + et_registerDOB.getText().toString() + "'," +
-                            "'" + et_registerAge.getText().toString() + "'," +
-                            "'" + String.valueOf(spGender.getSelectedItemPosition() - 1) + "'," +
-                            "'" + jobj + "'," +
-                            "'" + "bio_code" + "'," +
-                            "'" + qr_code_text + "'," +
-                            "(SELECT uid FROM LOC_UNIT WHERE name = '" + String.valueOf(spUnit.getSelectedItem()) + "' LIMIT 1)," +
-                            "(SELECT uid FROM LOC_AREA WHERE name = '" + String.valueOf(spArea.getSelectedItem()) + "' LIMIT 1)," +
-                            "'" + TodayDate + "'," +
-                            "'" + login_useruid + "'," +
-                            "'0'," +
-                            "'" + added_on + "'" +
-                            ")";
-
-                    Boolean res = ls.executeNonQuery(ans1);
-                    Log.d("000987", "Query: " + ans1);
-                    Log.d("000987", "Register Data: " + res.toString());
-
-
-                    if (res.toString().equalsIgnoreCase("true")) {
-
-                        btn_submit.setVisibility(View.GONE);
-                        final Snackbar snackbar = Snackbar.make(v, "Profile created successfully.", Snackbar.LENGTH_SHORT);
-                        View mySbView = snackbar.getView();
-                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
-                        textView.setTextColor(Color.WHITE);
-                        textView.setTextSize(15);
-                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
-                        textView.setCompoundDrawablePadding(10);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
-                        }
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-
-                        Handler handler = new Handler();
-                        handler.postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                Intent intent = new Intent(ctx, HomePage_Activity.class);
-                                startActivity(intent);
-                                Register_QRCode_Activity.switch_qr_code_values = "0";
-                                var_registerform = "1";
-                            }
-                        }, 1200);
-                    } else {
-                        btn_submit.setVisibility(View.VISIBLE);
-                        final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
-                        View mySbView = snackbar.getView();
-                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
-                        textView.setTextColor(Color.WHITE);
-                        textView.setTextSize(15);
-                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
-                        textView.setCompoundDrawablePadding(10);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
-                        }
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                    }
-
-                    ls.closeDB();
-
-                } catch (Exception e) {
-                    Log.d("000987", "Register Err: " + e.getMessage());
-                } finally {
-
-
-                }
+            } else {
+                qr_code_text = "none";
+                Log.d("000987", "ELSE: " + qr_code_text);
             }
-        });
 
+
+            // Get the MR number from the EditText field
+            String mrNumber = et_registerMRNumber.getText().toString();
+
+// Check if the MR number is not null and not empty
+            if (mrNumber != null && !mrNumber.isEmpty()) {
+                // Define the query to count the number of entries with the given MR number
+                String query = "SELECT COUNT(*) FROM REGISTRATION WHERE mr_no = ?";
+
+                // Execute the query with the MR number as a parameter
+                String[][] mData = ls.executeReader(query, new String[]{mrNumber});
+
+                // Check if the query returned any results
+                if (mData.length > 0 && mData[0][0] != null) {
+                    // Convert the count to an integer
+                    int count = Integer.parseInt(mData[0][0]);
+
+                    if (count > 0) {
+                        // MR number already exists
+                        Log.d("Query Result", "MR Number already exists: " + mrNumber);
+                        // Show a message to the user (optional)
+                        final Snackbar snackbar = Snackbar.make(v, "MR Number already exists", Snackbar.LENGTH_SHORT);
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+                        return;
+                    } else {
+                        // MR number does not exist, proceed with further logic
+                        Log.d("Query Result", "MR Number does not exist: " + mrNumber);
+                        // You can proceed with the registration logic here
+                    }
+                } else {
+                    Log.e("Query Error", "Error fetching result or no data.");
+                }
+            } else {
+                // MR number input is empty or invalid
+                Log.e("Input Error", "Please enter a valid MR Number.");
+                Toast.makeText(ctx, "Please enter a valid MR Number.", Toast.LENGTH_SHORT).show();
+            }
+
+
+            String added_on = String.valueOf(System.currentTimeMillis());
+
+
+            JSONObject jobj = new JSONObject();
+            jobj.put("lat", "" + "0.0");
+            jobj.put("lng", "" + "0.0");
+            jobj.put("MemberUID", "" + member_uid);
+            jobj.put("MRNumber", "" + et_registerMRNumber.getText().toString());
+            jobj.put("Name", "" + et_registerName.getText().toString());
+            jobj.put("DOB", "" + et_registerDOB.getText().toString());
+            jobj.put("Age", "" + et_registerAge.getText().toString());
+            jobj.put("CNICNumber", "" + et_registerCNICNumber.getText().toString());
+            jobj.put("PhoneNumber", "" + et_registerPhoneNumber.getText().toString());
+            jobj.put("QRCode", "" + qr_code_text);
+            jobj.put("Gender", "" + String.valueOf(spGender.getSelectedItem()));
+            jobj.put("Gender_pos", "" + String.valueOf(spGender.getSelectedItemPosition() - 1));
+            jobj.put("Unit", "" + String.valueOf(spUnit.getSelectedItem()));
+            jobj.put("Unit_pos", "" + String.valueOf(spUnit.getSelectedItemPosition() - 1));
+            jobj.put("Area", "" + String.valueOf(spArea.getSelectedItem()));
+            jobj.put("Area_pos", "" + String.valueOf(spArea.getSelectedItemPosition() - 1));
+            jobj.put("Datetime", "" + datetime);
+            jobj.put("AddedOn", "" + added_on);
+            jobj.put("AddedBy", "" + login_useruid);
+
+
+            String[][] mData_manualId = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM REGISTRATION), -3, 3)");
+            //Log.d("000987", "Manual ID:  " + mData_manualId[0][0]);
+
+            String manual_Id = TodayDate + "-" + mData_manualId[0][0];
+
+            String ans1 = "insert into REGISTRATION (member_uid, manual_id, mr_no, name, cnic_number, phone_number, dob, age, gender, metadata, bio_code, qr_code,unit_id,area_id,record_date,added_by,is_synced,added_on,is_disable)" +
+                    "values" +
+                    "(" +
+                    "'" + member_uid + "'," +
+                    "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
+                    //"('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
+                    "'" + et_registerMRNumber.getText().toString() + "'," +
+                    "'" + et_registerName.getText().toString() + "'," +
+                    "'" + et_registerCNICNumber.getText().toString() + "'," +
+                    "'" + et_registerPhoneNumber.getText().toString() + "'," +
+                    "'" + et_registerDOB.getText().toString() + "'," +
+                    "'" + et_registerAge.getText().toString() + "'," +
+                    "'" + String.valueOf(spGender.getSelectedItemPosition() - 1) + "'," +
+                    "'" + jobj + "'," +
+                    "'" + "bio_code" + "'," +
+                    "'" + qr_code_text + "'," +
+                    "(SELECT uid FROM LOC_UNIT WHERE name = '" + String.valueOf(spUnit.getSelectedItem()) + "' LIMIT 1)," +
+                    "(SELECT uid FROM LOC_AREA WHERE name = '" + String.valueOf(spArea.getSelectedItem()) + "' LIMIT 1)," +
+                    "'" + TodayDate + "'," +
+                    "'" + login_useruid + "'," +
+                    "'0'," +
+                    "'" + added_on + "'," +
+                    "'0'" +
+                    ")";
+
+            Boolean res = ls.executeNonQuery(ans1);
+            //Log.d("000987", "Query: " + ans1);
+            //Log.d("000987", "Register Data: " + res.toString());
+
+
+            if (res.toString().equalsIgnoreCase("true")) {
+
+                btn_submit.setVisibility(View.GONE);
+                final Snackbar snackbar = Snackbar.make(v, "Profile created successfully", Snackbar.LENGTH_SHORT);
+                View mySbView = snackbar.getView();
+                mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                textView.setTextColor(Color.WHITE);
+                textView.setTextSize(15);
+                textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                textView.setCompoundDrawablePadding(10);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                }
+                snackbar.setDuration(2000);
+                snackbar.show();
+
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        Intent intent = new Intent(ctx, HomePage_Activity.class);
+                        startActivity(intent);
+                        Register_QRCode_Activity.switch_qr_code_values = "0";
+                        var_registerform = "1";
+                    }
+                }, 1200);
+            } else {
+                btn_submit.setVisibility(View.VISIBLE);
+                final Snackbar snackbar = Snackbar.make(v, "Something wrong", Snackbar.LENGTH_SHORT);
+                View mySbView = snackbar.getView();
+                mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                textView.setTextColor(Color.WHITE);
+                textView.setTextSize(15);
+                textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                textView.setCompoundDrawablePadding(10);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+                snackbar.setDuration(2000);
+                snackbar.show();
+            }
+
+            ls.closeDB();
+
+        } catch (Exception e) {
+            Log.d("000987", "Register Err: " + e.getMessage());
+        }
     }
 
     private void find_dob() {
@@ -504,8 +593,8 @@ public class Register_Activity extends Activity {
             int dob = current_year - Integer.parseInt(et_registerAge.getText().toString());
 
             et_registerDOB.setText(dob + "-" + "07" + "-" + "01");
-            Log.d("000123", "Current Year: " + current_year);
-            Log.d("000123", "dob: " + dob);
+            //Log.d("000123", "Current Year: " + current_year);
+            //Log.d("000123", "dob: " + dob);
         } catch (Exception e) {
             et_registerDOB.getText().clear();
             Log.d("000123", "Register Age Err: " + e.getMessage());

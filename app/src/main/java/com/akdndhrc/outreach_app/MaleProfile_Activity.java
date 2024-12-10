@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -16,6 +15,8 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.akdndhrc.outreach_app.LHV_App.HomePage_Activity;
 import com.akdndhrc.outreach_app.LHV_App.DashboardActivities.RegisterActivities.Register_QRCode_Activity;
@@ -61,7 +62,7 @@ public class MaleProfile_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000555", "USER UID: " + login_useruid);
+        //    Log.d("000555", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000555", "Shared Err:" + e.getMessage());
@@ -80,7 +81,7 @@ public class MaleProfile_Activity extends AppCompatActivity {
 
         //Spinner
         spGender = findViewById(R.id.spGender);
-        spDistrict = findViewById(R.id.spDistrict);
+        //spDistrict = findViewById(R.id.spDistrict);
         spUnionCouncil = findViewById(R.id.spUnionCouncil);
         spVillage = findViewById(R.id.spVillage);
 

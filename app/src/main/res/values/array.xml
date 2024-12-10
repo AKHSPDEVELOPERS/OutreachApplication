@@ -39,6 +39,9 @@
         <item>After meals</item>
     </string-array>
 
-
+    <string-array name="array_exclusive_breast_feeding">
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
 
 </resources>

@@ -13,14 +13,14 @@
         <!-- Hint color and label color in FALSE state -->
         <!--<item name="android:textColorHint">@color/dark_blue_color</item>-->
         <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
-        <item name="android:fontFamily">@font/raleway_medium</item>
+        <item name="android:fontFamily">@font/fontfamily</item>
         <item name="colorControlNormal">@color/text_color</item>
         <item name="colorControlActivated">@color/text_color</item>
     </style>
 
-    <style name="StyleTextLoginInputLayout" parent="TextAppearance.AppCompat">
+    <style name="StyleTextLoginInputLayout">
         <!-- Hint color and label color in FALSE state -->
-        <!--<item name="android:textColorHint">@color/dark_blue_color</item>-->
+        <item name="android:textColorHint">@color/color_white</item>
         <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
         <item name="colorControlNormal">@color/color_white</item>
         <item name="colorControlActivated">@color/color_white</item>
@@ -41,9 +41,11 @@
     </style>
 
     <style name="MyCheckBox" parent="Theme.AppCompat.Light">
-        <item name="colorControlNormal">#000</item>   <!-- normal border color change as you wish -->
+        <item name="colorControlNormal">#000
+        </item>   <!-- normal border color change as you wish -->
         <item name="colorControlActivated">#000</item>
-        <item name="android:strokeWidth" tools:targetApi="lollipop">1</item><!-- activated color change as you wish -->
+        <item name="android:strokeWidth" tools:targetApi="lollipop">1
+        </item><!-- activated color change as you wish -->
         <item name="android:strokeColor" tools:targetApi="lollipop">#efefef</item>
         <item name="android:textColor">#FFFF3F3C</item> <!-- checkbox text color -->
     </style>
@@ -61,18 +63,17 @@
     </style>
 
 
-
-<!--Nighedasht Edittext Style-->
+    <!--Nighedasht Edittext Style-->
     <style name="StyleTIL_Light" parent="TextAppearance.AppCompat">
-    <!-- Hint color and label color in FALSE state -->
-    <item name="android:textColorHint">@color/dark_blue_color</item>
-    <item name="android:textSize">@dimen/_12sdp</item>
-    <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
-    <item name="colorControlNormal">@color/edittext_background_color</item>
-    <item name="colorControlActivated">@color/dark_blue_color</item>
-    <item name="android:layout_marginLeft">7dp</item>
-    <item name="android:layout_marginRight">7dp</item>
-        <item name="android:fontFamily">@font/raleway_medium</item>
+        <!-- Hint color and label color in FALSE state -->
+        <item name="android:textColorHint">@color/grey_color</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorControlNormal">@color/edittext_background_color</item>
+        <item name="colorControlActivated">@color/dark_blue_color</item>
+        <item name="android:layout_marginLeft">7dp</item>
+        <item name="android:layout_marginRight">7dp</item>
+        <item name="android:fontFamily">@font/fontfamily</item>
     </style>
 
     <!-- Base application theme. -->

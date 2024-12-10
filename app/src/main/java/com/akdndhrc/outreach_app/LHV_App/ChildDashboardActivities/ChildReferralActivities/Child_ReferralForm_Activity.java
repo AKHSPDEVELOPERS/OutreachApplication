@@ -8,7 +8,9 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
+
+import com.google.android.material.snackbar.Snackbar;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -39,7 +41,7 @@ public class Child_ReferralForm_Activity extends Activity {
     Context ctx = Child_ReferralForm_Activity.this;
 
 
-    Spinner spBillId, spReferTo, spReferType, spReferBy,spReferReason;
+    Spinner spBillId, spReferTo, spReferType, spReferBy, spReferReason;
     Button btn_submit;
 
     ImageView iv_home;
@@ -71,7 +73,7 @@ public class Child_ReferralForm_Activity extends Activity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000666", "USER UID: " + login_useruid);
+            // Log.d("000666", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000666", "Shared Err:" + e.getMessage());
@@ -118,32 +120,32 @@ public class Child_ReferralForm_Activity extends Activity {
 
 
                 if (spBillId.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Billing Id.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Billing Id", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (spReferTo.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer To.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer To", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (spReferType.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Type.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Type", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (spReferReason.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Reason.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Reason", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (spReferBy.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer By.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer By", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -195,6 +197,8 @@ public class Child_ReferralForm_Activity extends Activity {
                     Calendar c = Calendar.getInstance();
                     final String datetime = dates.format(c.getTime());
 
+                    String added_on = String.valueOf(System.currentTimeMillis());
+
 
                     JSONObject jobj = new JSONObject();
                     jobj.put("lat", "" + "0.0");
@@ -210,37 +214,38 @@ public class Child_ReferralForm_Activity extends Activity {
                     jobj.put("ReferBy", "" + spReferBy.getSelectedItem().toString());
                     jobj.put("ReferBy_pos", "" + String.valueOf(spReferBy.getSelectedItemPosition() - 1));
                     jobj.put("Datetime", "" + datetime);
+                    jobj.put("AddedOn", "" + added_on);
+                    jobj.put("AddedBy", "" + login_useruid);
 
-                    String added_on = String.valueOf(System.currentTimeMillis());
 
-
-                    String ans1 = "insert into REFERRAL (uid, member_uid, bill_id, refer_to, refer_type,refer_reason,refer_by, metadata, record_date, added_on,added_by)" +
+                    String ans1 = "insert into REFERRAL (uid, member_uid, bill_id, refer_to, refer_type,refer_reason,refer_by, metadata, record_date, added_on,added_by,is_disable)" +
                             "values" +
                             "(" +
                             "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REFERRAL WHERE uid LIKE '" + TodayDate + "%'), -3, 3)) ," +
                             "'" + child_uid + "'," +
                             "'" + spBillId.getSelectedItem().toString() + "'," +
-                            "'" +  String.valueOf(spReferTo.getSelectedItemPosition() - 1)+ "'," +
-                            "'" +  String.valueOf(spReferType.getSelectedItemPosition() - 1)+ "'," +
-                            "'" +  String.valueOf(spReferReason.getSelectedItemPosition() - 1) + "'," +
-                            "'" +  String.valueOf(spReferBy.getSelectedItemPosition() - 1) + "'," +
+                            "'" + String.valueOf(spReferTo.getSelectedItemPosition() - 1) + "'," +
+                            "'" + String.valueOf(spReferType.getSelectedItemPosition() - 1) + "'," +
+                            "'" + String.valueOf(spReferReason.getSelectedItemPosition() - 1) + "'," +
+                            "'" + String.valueOf(spReferBy.getSelectedItemPosition() - 1) + "'," +
                             "'" + jobj + "'," +
                             "'" + TodayDate + "'," +
                             "'" + added_on + "'," +
-                            "'" + login_useruid + "'" +
+                            "'" + login_useruid + "'," +
+                            "'0'" +
                             ")";
 
                     Boolean res = ls.executeNonQuery(ans1);
                     Log.d("000666", "Query: " + ans1);
-                    Log.d("000666", "OPD Data: " + res.toString());
+                    //  Log.d("000666", "OPD Data: " + res.toString());
 
 
                     if (res.toString().equalsIgnoreCase("true")) {
-                        final Snackbar snackbar = Snackbar.make(v, "Referral added successfully.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Referral added successfully", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -259,11 +264,11 @@ public class Child_ReferralForm_Activity extends Activity {
                             }
                         }, 1200);
                     } else {
-                        final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Something wrong", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
@@ -295,8 +300,8 @@ public class Child_ReferralForm_Activity extends Activity {
 
             Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
-           // String[][] mData = ls.executeReader("SELECT bill_id,type from SERVICESPROVIDED where member_uid='" + child_uid + "'  GROUP BY bill_id ");
-            String[][] mData = ls.executeReader("SELECT max(bill_id),type from SERVICESPROVIDED where member_uid='"+child_uid+"'  GROUP BY type ");
+            // String[][] mData = ls.executeReader("SELECT bill_id,type from SERVICESPROVIDED where member_uid='" + child_uid + "'  GROUP BY bill_id ");
+            String[][] mData = ls.executeReader("SELECT max(bill_id),type from SERVICESPROVIDED where member_uid='" + child_uid + "'  GROUP BY type ");
 
             List a = new ArrayList();
             for (int i = 0; i < mData.length; i++) {
@@ -306,6 +311,7 @@ public class Child_ReferralForm_Activity extends Activity {
             Log.d("000666", "spBill name: " + a);
 
             String[] bill_id = (String[]) a.toArray(new String[0]);
+
 
             ArrayAdapter<String> spinnerArrayAdapter = new ArrayAdapter<String>(ctx, android.R.layout.simple_spinner_item, bill_id); //selected item will look like a spinner set from XML
             spinnerArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

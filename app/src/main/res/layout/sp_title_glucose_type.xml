@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:drawableRight="@drawable/ic_keyboard_arrow_down_black_24dp"
-    android:drawableTint="@color/dark_blue_color"
+    android:drawableTint="@color/grey_color"
     android:ellipsize="marquee"
-    android:fontFamily="@font/raleway_medium"
+    android:fontFamily="@font/fontfamily"
     android:gravity="center_vertical"
     android:text="Select type"
-    android:textColor="@color/dark_blue_color"
+    android:textColor="@color/grey_color"
     android:textSize="@dimen/_12sdp" />

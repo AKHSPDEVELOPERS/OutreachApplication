@@ -4,11 +4,13 @@ import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
 import android.widget.DatePicker;
@@ -37,6 +39,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.Locale;
 
 public class OverallBilling_Activity extends AppCompatActivity {
 
@@ -332,23 +335,22 @@ public class OverallBilling_Activity extends AppCompatActivity {
     private void print_overall_receipt() {
         try {
 
-            SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
-            final Calendar c = Calendar.getInstance();
-            String bill_date = dates.format(c.getTime());
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
 
-            SimpleDateFormat time = new SimpleDateFormat("hh:mm aa");
-            final Calendar cal = Calendar.getInstance();
-            String bill_time = time.format(cal.getTime());
-            int subtotal = 0;
-            int discount = 0;
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
 
-            String content = "$big$" + padString(bill_date, bill_time, false) + "$intro$";
-            content += "$bighw$      Outreach App$intro$$intro$$intro$";
-            content += "$big$Bill Date: " + etRecordDate.getText().toString() + "$intro$$intro$";
+           // String content = "" + padString(bill_date, bill_time, false) + "";
+            String content = "<BAF>";
+            content += "Date: " + bill_date + "                    Time: " + bill_time + "\n\n";
+            content += "               Outreach Application\n\n";
+//            content += "Bill Date: " + etRecordDate.getText().toString() + "";
             content +=
-                    "------------------------------------------------$intro$" +
+                    "-----------------------------------------------\n" +
                             "                    Quantity   Amount   Discount$intro$";
-            content += "------------------------------------------------$intro$";
+            content +=  "-----------------------------------------------\n" ;
 
             /*content += "AHS Consultation       "+ tv_AHSQuantity.getText().toString() +"        "+tv_AHSTotal.getText().toString() + "         " + tv_AHSDiscount.getText().toString() +"$intro$";
             content += "OPD Consultation       "+ tv_OPDQuantity.getText().toString() +"        "+tv_OPDTotal.getText().toString() + "         " + tv_OPDDiscount.getText().toString() +"$intro$";
@@ -359,7 +361,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
             content += padString("SHS Screening          " + tv_SHSQuantity.getText().toString() + "        " + tv_SHSTotal.getText().toString() + "  ", tv_SHSDiscount.getText().toString(), false) + "$intro$";
 
 
-                    content += "------------------------------------------------$intro$" +
+                    content +=  "-----------------------------------------------\n" +
                     padString("Total                  " + tv_TotalRefQuantity.getText().toString() + "        " + tv_TotalAmount.getText().toString() + "  ", tv_TotalDiscount.getText().toString(), false) + "$intro$";
 
             content += "------------------------------------------------$intro$" ;
@@ -367,32 +369,114 @@ public class OverallBilling_Activity extends AppCompatActivity {
             content += padString("Referred (OPD)         " + tv_RefOPDQuantity.getText().toString(), " ", false) + "$intro$";
             content += padString("Referred (SHS)         " + tv_RefSHSQuantity.getText().toString(), " ", false) + "$intro$";
 
-            content += "------------------------------------------------$intro$" ;
+            content +=  "-----------------------------------------------\n"  ;
                     content += padString("Total Referred         " + tv_TotalRefQuantity2.getText().toString(), " ", false) + "$intro$";
                    // padString("Total Referred         " + tv_TotalRefQuantity2.getText().toString() + "        " + tv_TotalAmount.getText().toString() + "  ", tv_TotalDiscount.getText().toString(), false) + "$intro$";
 
-            content += "------------------------------------------------$intro$" +
-                    padString("Total Amount Received", String.valueOf(total_final_received_amount), true) + "$intro$" +
-                    "------------------------------------------------$intro$" +
-                    "$intro$" +
-                    "$intro$" +
-                    "$intro$" +
-                    "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
+            content +=  "-----------------------------------------------\n" +
+                    padString("Total Amount", String.valueOf(total_final_received_amount), true) + "$intro$" +
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
 
-
+            content = content.replace("$intro$", "\n");
             String dataToPrint = content;
-            Log.d("000256", "Print Data: " + dataToPrint);
+           // Log.d("000256", "Print Data: " + dataToPrint);
 
-            Intent intentPrint = new Intent();
-            intentPrint.setAction(Intent.ACTION_SEND);
-            intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
-            intentPrint.setType("text/plain");
 
-            startActivity(intentPrint);
+            printWithBluetoothApp(dataToPrint);
         } catch (Exception e) {
             Log.d("000532", "Err: " + e.getMessage());
         }
     }
+
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
+    }
+
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+
 
     public static String padString(String item, String price, boolean isPrice) {
 
@@ -403,7 +487,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
         if (item.length() > 39) {
             String[] t = item.split("-");
             sub = t[1].length();
-            item = item.replace("-", "-$intro$");
+            item = item.replace("-", "-\n");
         }
         content += item;
         String priceF = "";

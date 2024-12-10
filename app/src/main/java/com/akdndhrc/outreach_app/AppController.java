@@ -9,10 +9,6 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.Volley;
 
-/**
- * Created by mani on 29/09/2017.
- */
-
 
 
 public class AppController extends Application {

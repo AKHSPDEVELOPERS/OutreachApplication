@@ -1,7 +1,7 @@
 package com.akdndhrc.outreach_app;
 
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -89,7 +89,7 @@ public class Demo extends AppCompatActivity {
         LayoutInflater layoutInflater = LayoutInflater.from(this);
         View view = layoutInflater.inflate(R.layout.dialog_morbidity, null);
 
-        final AlertDialog alertD = new AlertDialog.Builder(this).create();
+         AlertDialog alertD = new AlertDialog.Builder(this).create();
         alertD.setView(view);
 
         alertD.setCanceledOnTouchOutside(false);

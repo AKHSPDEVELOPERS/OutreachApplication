@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -28,7 +28,7 @@
 
                 <TextView
                     android:id="@+id/tv"
-                    android:fontFamily="@font/raleway_medium"
+                    android:fontFamily="@font/fontfamily"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
@@ -115,9 +115,9 @@
             android:id="@+id/childregister_card_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="15dp"
-            android:layout_marginRight="15dp"
-            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
             app:optRoundCardBottomEdges="false"
             app:optRoundCardCornerRadius="20dp"
             app:optRoundCardLeftBottomCorner="false"
@@ -144,11 +144,11 @@
 
 
                     <TextView
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:text="Service Name"
+                        android:text="Service Name*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -166,11 +166,11 @@
                         android:theme="@style/StyleTIL_Light" />
 
                     <TextView
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:text="Conducted By"
+                        android:text="Conducted By*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -190,8 +190,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:text="Rate"
-                        android:fontFamily="@font/raleway_medium"
+                        android:text="Rate*"
+                        android:fontFamily="@font/fontfamily"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -224,7 +224,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_15sdp"
                             android:text="Discount"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
 
@@ -248,8 +248,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_15sdp"
-                            android:text="Total Amount"
-                            android:fontFamily="@font/raleway_medium"
+                            android:text="Total Amount*"
+                            android:fontFamily="@font/fontfamily"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
 
@@ -281,11 +281,11 @@
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/_50sdp"
                         android:background="@drawable/login_button_shape_layout"
+                        android:fontFamily="@font/poppins_medium"
                         android:text="Submit"
                         android:textAllCaps="false"
                         android:textColor="@color/color_white"
-                        android:fontFamily="@font/raleway_medium"
-                        android:textSize="@dimen/_16sdp" />
+                        android:textSize="@dimen/_14sdp" />
 
                 </LinearLayout>
 
@@ -298,4 +298,4 @@
     </LinearLayout>
 
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

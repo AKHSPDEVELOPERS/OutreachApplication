@@ -15,12 +15,13 @@
         android:layout_toRightOf="@+id/checkbox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/fontfamily"
         android:layout_centerVertical="true"
         android:gravity="center_vertical"
         android:text="text"
         android:layout_marginStart="@dimen/_5sdp"
         android:textColor="@color/dark_blue_color"
-        android:textSize="@dimen/_13sdp"
+        android:textSize="@dimen/_12sdp"
         android:textStyle="bold" />
 
 

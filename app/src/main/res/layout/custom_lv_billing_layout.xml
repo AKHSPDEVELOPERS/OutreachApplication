@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card_sync"
     android:layout_width="match_parent"
@@ -18,14 +18,18 @@
             android:id="@+id/tvType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginRight="@dimen/_5sdp"
-            android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+
+            android:layout_marginRight="@dimen/_3sdp"
+            android:fontFamily="@font/fontfamily"
             android:lineSpacingExtra="@dimen/_10sdp"
             android:text="Type"
+            android:drawableEnd="@drawable/ic_print_black_24dp"
+            android:drawableTint="@color/uvv_black"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_14sdp"
             android:textStyle="bold" />
+
+
 
 
         <TextView
@@ -36,9 +40,8 @@
             android:layout_marginTop="5dp"
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:text="Provided By: Doctor"
-
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
 
@@ -47,10 +50,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/tvProvidedBy"
-            android:layout_marginTop="5dp"
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:text="Number of Services: 2"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
@@ -60,10 +62,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/tvQuantity"
-            android:layout_marginTop="5dp"
+
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:text="Service Name: LHV"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
@@ -74,10 +76,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/tvServiceName"
-            android:layout_marginTop="5dp"
+
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:text="Sub Total: 0"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
@@ -88,10 +90,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/tvSubTotal"
-            android:layout_marginTop="5dp"
+
             android:layout_marginRight="@dimen/_5sdp"
             android:layout_toLeftOf="@+id/ll_TotalAmount"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:text="Discount: 0"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_10sdp" />
@@ -114,7 +116,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/raleway_medium"
+                android:fontFamily="@font/fontfamily"
                 android:text="Rate Per Visit: @"
                 android:textColor="@color/dark_blue_color"
                 android:textSize="@dimen/_10sdp" />
@@ -124,7 +126,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/raleway_medium"
+                android:fontFamily="@font/fontfamily"
                 android:gravity="left"
                 android:text="Quantity: @"
                 android:textColor="@color/dark_blue_color"
@@ -146,7 +148,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:fontFamily="@font/raleway_medium"
+                android:fontFamily="@font/fontfamily"
                 android:text="Total"
                 android:textColor="@color/dark_blue_color"
                 android:textSize="@dimen/_10sdp" />
@@ -156,7 +158,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:fontFamily="@font/raleway_medium"
+                android:fontFamily="@font/poppins_medium"
                 android:text="50"
                 android:textColor="@color/dark_blue_color"
                 android:textSize="@dimen/_16sdp"
@@ -166,4 +168,4 @@
 
 
     </RelativeLayout>
-</android.support.v7.widget.CardView>
+</androidx.cardview.widget.CardView>

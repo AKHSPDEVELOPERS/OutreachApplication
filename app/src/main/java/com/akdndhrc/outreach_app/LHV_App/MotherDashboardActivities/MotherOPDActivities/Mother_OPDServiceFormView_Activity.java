@@ -1,7 +1,7 @@
 package com.akdndhrc.outreach_app.LHV_App.MotherDashboardActivities.MotherOPDActivities;
 
 import android.content.Context;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -32,6 +32,8 @@ public class Mother_OPDServiceFormView_Activity extends AppCompatActivity {
 
 
     String mother_uid,added_on;
+    JSONObject jsonObject;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,7 +92,7 @@ public class Mother_OPDServiceFormView_Activity extends AppCompatActivity {
         try {
             Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
-            String[][] mData = ls.executeReader("SELECT service_name,performed_by,JSON_EXTRACT(metadata, '$.Rate'),JSON_EXTRACT(metadata, '$.Discount'),total_amount from SERVICESPROVIDED" +
+            String[][] mData = ls.executeReader("SELECT service_name,performed_by,metadata,total_amount from SERVICESPROVIDED" +
                     " where member_uid='" + mother_uid + "' AND added_on = '" + added_on + "'");
             Log.d("000256", "Length: " + mData.length);
 
@@ -99,6 +101,8 @@ public class Mother_OPDServiceFormView_Activity extends AppCompatActivity {
             etRate.setEnabled(false);
             etTotalAmount.setEnabled(false);
             spDoctor.setEnabled(false);
+
+            jsonObject = new JSONObject(mData[0][2]);
 
 
             String selectedService = "";
@@ -117,9 +121,9 @@ public class Mother_OPDServiceFormView_Activity extends AppCompatActivity {
             }
 
             etServiceName.setText(selectedService);
-            etRate.setText(mData[0][2]);
-            etDiscount.setText(mData[0][3]);
-            etTotalAmount.setText(mData[0][4]);
+            etRate.setText(jsonObject.getString("Rate"));
+            etDiscount.setText(jsonObject.getString("Discount"));
+            etTotalAmount.setText(mData[0][3]);
             spDoctor.setSelection(Integer.parseInt(mData[0][1]) + 1);
 
         } catch (Exception e) {

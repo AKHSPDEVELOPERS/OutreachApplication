@@ -3,7 +3,7 @@ package com.akdndhrc.outreach_app.Adapter;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Build;
-import android.support.annotation.RequiresApi;
+import androidx.annotation.RequiresApi;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -52,9 +52,9 @@ public class Adt_ExpandableList extends BaseExpandableListAdapter {
         final ViewHolder holder;
         final String childText = (String) getChild(groupPosition, childPosition);
 
-        Log.d("000999","Name: "+childText.split("@")[1]);
+       /* Log.d("000999","Name: "+childText.split("@")[1]);
         Log.d("000999","Age: "+childText.split("@")[2]);
-        Log.d("000999","Gender: "+childText.split("@")[3]);
+        Log.d("000999","Gender: "+childText.split("@")[3]);*/
 
         if (convertView == null) {
             holder = new ViewHolder();

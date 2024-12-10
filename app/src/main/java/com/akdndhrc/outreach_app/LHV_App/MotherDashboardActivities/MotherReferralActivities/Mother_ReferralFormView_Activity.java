@@ -7,8 +7,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -72,7 +72,7 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000888", "USER UID: " + login_useruid);
+         //   Log.d("000888", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000888", "Shared Err:" + e.getMessage());
@@ -122,7 +122,7 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
 
 
                     }
-                }, 2500);
+                }, 1500);
 
             }
         });
@@ -132,26 +132,26 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
 
 
                 if (spReferTo.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer To.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer To", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (spReferType.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Type.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Type", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (spReferReason.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Reason.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer Reason", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (spReferBy.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer By.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Refer By", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -319,6 +319,7 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
                 jsonObject.put("ReferBy_pos", "" + String.valueOf(spReferBy.getSelectedItemPosition() - 1));
                 jsonObject.put("Updated_datetime", "" + updated_datetime);
                 jsonObject.put("Updated_added_on", "" + updated_added_on);
+                jsonObject.put("updated_addedBy", "" + login_useruid);
             }
 
             Handler handler = new Handler();
@@ -344,11 +345,11 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
                         Log.d("000654", "Query: " + res.toString());
 
                         if (res == true) {
-                            final Snackbar snackbar = Snackbar.make(v, "Data updated successfully.", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Data updated successfully", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -372,11 +373,11 @@ public class Mother_ReferralFormView_Activity extends AppCompatActivity {
 
                         } else {
                             alertDialog.dismiss();
-                            final Snackbar snackbar = Snackbar.make(v, "Somrthing wrong..", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);

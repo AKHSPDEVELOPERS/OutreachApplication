@@ -1,19 +1,28 @@
 package com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.ChildSHSActivities;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
-import android.support.annotation.RequiresApi;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.annotation.RequiresApi;
+
+import com.akdndhrc.outreach_app.Adapter.SelectedItemsAdapter;
+import com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.GrowthMonitoring.ExtraActivity;
+import com.google.android.material.snackbar.Snackbar;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -21,6 +30,7 @@ import android.util.Log;
 import android.util.SparseBooleanArray;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.inputmethod.InputMethodManager;
@@ -55,6 +65,8 @@ import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Locale;
 
 public class Child_SHSForm_Activity extends AppCompatActivity {
 
@@ -86,6 +98,14 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
     String selectedService, selectedRates, print_servicesNameAndRates;
     JSONObject jsonObject;
 
+    private ArrayList<String> selectedItemsWithCategory;
+    //private ArrayAdapter<String> selectedItemsAdapter;
+    Lister ls;
+
+    private SelectedItemsAdapter selectedItemsAdapter;
+
+
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -107,7 +127,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000333", "USER UID: " + login_useruid);
+            // Log.d("000333", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000333", "Shared Err:" + e.getMessage());
@@ -146,11 +166,10 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
         //LinearLayout
         ll_WhatProblem = findViewById(R.id.ll_WhatProblem);
-        ll_FacilityName = findViewById(R.id.ll_FacilityName);
+        //ll_FacilityName = findViewById(R.id.ll_FacilityName);
 
         //ListView
         lv_whatproblem = findViewById(R.id.lv_whatproblem);
-
 
         iv_receipt.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -208,10 +227,15 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             }
         });
 
+        selectedItemsWithCategory = new ArrayList<>();
+        selectedItemsAdapter = new SelectedItemsAdapter(this, selectedItemsWithCategory);
+        lv_whatproblem.setAdapter(selectedItemsAdapter);
+
+
         et_WhatProblem.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                DialogWhatProblem();
+                whatProblemDialog();
             }
         });
 
@@ -219,7 +243,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         lv_whatproblem.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                DialogWhatProblem();
+                whatProblemDialog();
             }
         });
 
@@ -228,189 +252,165 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                if (et_Weight.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (et_Height.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (et_BMI.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (spStunted.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Stunted Status.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (sp_ProblemIdentified.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Problem Identified.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-                if (sp_ProblemIdentified.getSelectedItemPosition() == 1) {
-                    problem = "none";
-                    whatProblem = "none";
-                } else {
-
-                }
-
-                if (spPerformedBy.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By.", Snackbar.LENGTH_SHORT);
-                    snackbar.setDuration(2000);
-                    snackbar.show();
-                    return;
-                }
-
-               /* if (serviceLocation.showCurrentLocation() == true) {
-                    latitude = serviceLocation.getLatitude();
-                    longitude = serviceLocation.getLongitude();
-                    Log.d("000333", " latitude: " + latitude);
-                    Log.d("000333", " longitude: " + longitude);
-                } else {
-
-                    serviceLocation.doAsynchronousTask.cancel();
-                    try {
-                        Lister ls = new Lister(ctx);
-                        ls.createAndOpenDB();
-
-                        String[][] mData = ls.executeReader("SELECT max(added_on),metadata,count(*) from SHS");
-
-                        if (Integer.parseInt(mData[0][2]) > 0) {
-                            JSONObject jsonObject = new JSONObject(mData[0][1]);
-                            Log.d("000333", "  Last Latitude: " + jsonObject.getString("lat"));
-                            Log.d("000333", "  Last Longitude: " + jsonObject.getString("lng"));
-
-                            latitude = Double.parseDouble(jsonObject.getString("lat"));
-                            longitude = Double.parseDouble(jsonObject.getString("lng"));
-
-                            Toast.makeText(ctx, "Data GPS", Toast.LENGTH_SHORT).show();
-                        } else {
-                            latitude = Double.parseDouble("0.0");
-                            longitude = Double.parseDouble("0.0");
-                            Toast.makeText(ctx, "Not Data GPS", Toast.LENGTH_SHORT).show();
-                        }
-
-                    } catch (Exception e) {
-
-                        Log.d("000333", "Read OPD Error Catch: " + e.getMessage());
-                    }
-                }*/
-
-                try {
-                    Lister ls = new Lister(Child_SHSForm_Activity.this);
-                    ls.createAndOpenDB();
-
-                    SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                    Calendar c = Calendar.getInstance();
-                    final String datetime = dates.format(c.getTime());
-
-                    JSONObject jobj = new JSONObject();
-                    jobj.put("lat", "" + "0.0");
-                    jobj.put("lng", "" + "0.0");
-                    jobj.put("Weight", "" + et_Weight.getText().toString());
-                    jobj.put("Height", "" + et_Height.getText().toString());
-                    jobj.put("BMIStatus", "" + tvBMI_Status.getText().toString());
-                    jobj.put("Stunted", "" + String.valueOf(spStunted.getSelectedItem()));
-                    jobj.put("Stunted_pos", "" + String.valueOf(spStunted.getSelectedItemPosition() - 1));
-                    jobj.put("ProblemIdentified", "" + String.valueOf(sp_ProblemIdentified.getSelectedItem()));
-                    jobj.put("ProblemIdentified_pos", "" + String.valueOf(sp_ProblemIdentified.getSelectedItemPosition() - 1));
-                    jobj.put("WhatProblemList", "" + whatProblem.toString());
-                    jobj.put("ProblemList", "" + problem.toString());
-                    jobj.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
-                    jobj.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
-                    jobj.put("Datetime", "" + datetime);
-
-
-                    String added_on = String.valueOf(System.currentTimeMillis());
-
-                    String ans1 = "insert into SHS (bill_id,member_uid, bmi, problem_identified, what_problem,performed_by, metadata, record_date,added_by,is_synced,added_on)" +
-                            "values" +
-                            "(" +
-                            "'" + bill_id + "'," +
-                            "'" + child_uid + "'," +
-                            "'" + et_BMI.getText().toString() + "'," +
-                            "'" + String.valueOf(sp_ProblemIdentified.getSelectedItemPosition() - 1) + "'," +
-                            "'" + problem.toString() + "'," +
-                            "'" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1) + "'," +
-                            "'" + jobj + "'," +
-                            "'" + TodayDate + "'," +
-                            "'" + login_useruid + "'," +
-                            "'0'," +
-                            "'" + added_on + "'" +
-                            ")";
-
-                    Boolean res = ls.executeNonQuery(ans1);
-                    Log.d("000333", "Query: " + ans1);
-                    Log.d("000333", "SHS Data: " + res.toString());
-
-
-                    if (res.toString().equalsIgnoreCase("true")) {
-                        final Snackbar snackbar = Snackbar.make(v, "Data saved successfully.", Snackbar.LENGTH_SHORT);
-                        View mySbView = snackbar.getView();
-                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
-                        textView.setTextColor(Color.WHITE);
-                        textView.setTextSize(15);
-                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
-                        textView.setCompoundDrawablePadding(10);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
-                        }
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-
-                        Handler handler = new Handler();
-                        handler.postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                // pbProgress_card.setVisibility(View.GONE);
-                                Intent intent = new Intent(ctx, Child_SHSRecordList_Activity.class);
-                                intent.putExtra("u_id", child_uid);
-                                startActivity(intent);
-
-                            }
-                        }, 1200);
-                    } else {
-                        final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
-                        View mySbView = snackbar.getView();
-                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
-                        textView.setTextColor(Color.WHITE);
-                        textView.setTextSize(15);
-                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
-                        textView.setCompoundDrawablePadding(10);
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
-                        }
-                        snackbar.setDuration(2000);
-                        snackbar.show();
-                    }
-
-                } catch (Exception e) {
-                    Log.d("000333", "SHS Err: " + e.getMessage());
-                } finally {
-                }
+                saveForm(v);
 
             }
         });
+    }
+
+    private void saveForm(View v) {
+        if (et_Weight.getText().toString().isEmpty()) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (et_Height.getText().toString().isEmpty()) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (et_BMI.getText().toString().isEmpty()) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (spStunted.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Stunted Status", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (sp_ProblemIdentified.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Problem Identified", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (sp_ProblemIdentified.getSelectedItemPosition() == 1) {
+            problem = "none";
+            whatProblem = "none";
+        }
+
+        if (sp_ProblemIdentified.getSelectedItemPosition() == 2 && selectedItemsWithCategory.size() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select What Problem", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        if (spPerformedBy.getSelectedItemPosition() == 0) {
+            final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By", Snackbar.LENGTH_SHORT);
+            snackbar.setDuration(2000);
+            snackbar.show();
+            return;
+        }
+
+        try {
+
+            SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            Calendar c = Calendar.getInstance();
+            final String datetime = dates.format(c.getTime());
+            String added_on = String.valueOf(System.currentTimeMillis());
+
+            JSONObject jobj = new JSONObject();
+            jobj.put("lat", "" + "0.0");
+            jobj.put("lng", "" + "0.0");
+            jobj.put("Weight", "" + et_Weight.getText().toString());
+            jobj.put("Height", "" + et_Height.getText().toString());
+            jobj.put("BMIValue", "" + et_BMI.getText().toString());
+            jobj.put("BMIStatus", "" + tvBMI_Status.getText().toString());
+            jobj.put("Stunted", "" + String.valueOf(spStunted.getSelectedItem()));
+            jobj.put("Stunted_pos", "" + String.valueOf(spStunted.getSelectedItemPosition() - 1));
+            jobj.put("ProblemIdentified", "" + String.valueOf(sp_ProblemIdentified.getSelectedItem()));
+            jobj.put("ProblemIdentified_pos", "" + String.valueOf(sp_ProblemIdentified.getSelectedItemPosition() - 1));
+            jobj.put("WhatProblemList", "" + whatProblem.toString());
+            jobj.put("ProblemList", "" + problem.toString());
+            jobj.put("PerformedBy", "" + String.valueOf(spPerformedBy.getSelectedItem()));
+            jobj.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
+            jobj.put("problemArray", "" + selectedItemsWithCategory.toString());
+            jobj.put("AddedOn", "" + added_on);
+            jobj.put("Datetime", "" + datetime);
+            jobj.put("AddedBy", "" + login_useruid);
+            Log.d("000333", "JSON Object: " + jobj.toString());
+
+            String ans1 = "insert into SHS (bill_id,member_uid, bmi, problem_identified, what_problem,performed_by, metadata, record_date,added_by,is_synced,added_on,is_disable)" +
+                    "values" +
+                    "(" +
+                    "'" + bill_id + "'," +
+                    "'" + child_uid + "'," +
+                    "'" + et_BMI.getText().toString() + "'," +
+                    "'" + String.valueOf(sp_ProblemIdentified.getSelectedItemPosition() - 1) + "'," +
+                    "'" + problem.toString() + "'," +
+                    "'" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1) + "'," +
+                    "'" + jobj + "'," +
+                    "'" + TodayDate + "'," +
+                    "'" + login_useruid + "'," +
+                    "'0'," +
+                    "'" + added_on + "'," +
+                    "'0'" +
+                    ")";
+
+            Boolean res = ls.executeNonQuery(ans1);
+           //Log.d("000333", "Query: " + ans1);
+            Log.d("000333", "SHS Data Query: " + res.toString());
+
+
+            if (res.toString().equalsIgnoreCase("true")) {
+                final Snackbar snackbar = Snackbar.make(v, "Data saved successfully", Snackbar.LENGTH_SHORT);
+                View mySbView = snackbar.getView();
+                mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                textView.setTextColor(Color.WHITE);
+                textView.setTextSize(15);
+                textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                textView.setCompoundDrawablePadding(10);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                }
+                snackbar.setDuration(2000);
+                snackbar.show();
+
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        // pbProgress_card.setVisibility(View.GONE);
+                        Intent intent = new Intent(ctx, Child_SHSRecordList_Activity.class);
+                        intent.putExtra("u_id", child_uid);
+                        startActivity(intent);
+
+                    }
+                }, 1200);
+            } else {
+                final Snackbar snackbar = Snackbar.make(v, "Something wrong", Snackbar.LENGTH_SHORT);
+                View mySbView = snackbar.getView();
+                mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                textView.setTextColor(Color.WHITE);
+                textView.setTextSize(15);
+                textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                textView.setCompoundDrawablePadding(10);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.hp_listview_textview_redcolor));
+                }
+                snackbar.setDuration(2000);
+                snackbar.show();
+            }
+
+        }
+        catch (Exception e) {
+            Log.d("000333", "SHS Err: " + e.getMessage());
+        }
     }
 
 
@@ -438,8 +438,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         TextView tvTotalDiscount = dialogView.findViewById(R.id.tvTotalDiscount);
 
         try {
-            Lister ls = new Lister(ctx);
-            ls.createAndOpenDB();
+
             mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob,t0.service_rate from SERVICESPROVIDED t0 " +
                     " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
                     " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='" + bill_id + "'");
@@ -450,10 +449,9 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             selectedRates = "";
             print_servicesNameAndRates = "";
 
-
             for (int i = 0; i < mData_billing.length; i++) {
 
-                Log.d("000256", "bill_id: " + mData_billing[i][0]);
+                /*Log.d("000256", "bill_id: " + mData_billing[i][0]);
                 Log.d("000256", "type: " + mData_billing[i][1]);
                 Log.d("000256", "service_name: " + mData_billing[i][2]);
                 Log.d("000256", "performed_by: " + mData_billing[i][3]);
@@ -461,7 +459,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
                 Log.d("000256", "NAME: " + mData_billing[0][6]);
                 Log.d("000256", "MRNumber: " + mData_billing[0][7]);
                 Log.d("000256", "DOB: " + mData_billing[0][8]);
-                Log.d("000256", "Ser_Rates: " + mData_billing[i][9]);
+                Log.d("000256", "Ser_Rates: " + mData_billing[i][9]);*/
 
                 if (selectedService == "") {
                     selectedService = mData_billing[i][2];
@@ -469,33 +467,28 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 //                    print_servicesNameAndRates=  mData_billing[i][2]+"      "+" Rs " +mData_billing[i][9];
 
 //                    if (mData_billing[i][])
-                    print_servicesNameAndRates += padString(mData_billing[i][2], mData_billing[i][9]) + "$intro$";
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
 
                     Log.d("000256", "selectedService IF: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
-
 
                 } else {
                     selectedService += "\n" + mData_billing[i][2];
                     selectedRates += "\n" + mData_billing[i][9];
 //                    print_servicesNameAndRates += "\n" + mData_billing[i][2]+"                 "+" Rs. " +mData_billing[i][9];
-                    print_servicesNameAndRates += padString(mData_billing[i][2], mData_billing[i][9]) + "$intro$";
-
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
 
                     Log.d("000256", "selectedService  ELSE: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
-
                 }
-
-
             }
+
             tvBillingId.setText(mData_billing[0][0]);
             tvType.setText(mData_billing[0][1]);
             tvServiceName.setText(selectedService);
             tvConductedBy.setText(jsonObject.getString("ConductedBy"));
             tvTotalDiscount.setText(jsonObject.getString("Discount"));
             tvTotalRate.setText(mData_billing[0][4] + " Rs");
-
 
         } catch (Exception e) {
             Log.d("000369", "Err: " + e.getMessage());
@@ -506,7 +499,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 alertDialog.dismiss();
-
             }
         });
 
@@ -515,7 +507,8 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             public void onClick(View v) {
                 alertDialog.dismiss();
 
-                SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
+                generateReceipt();
+                /*SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
                 final Calendar c = Calendar.getInstance();
                 String bill_date = dates.format(c.getTime());
 
@@ -556,7 +549,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
                                     //  "              Thank You$intro$$intro$$cut$";
                                     "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
 
-                    Log.d("000256", "Print Data: " + dataToPrint);
+                    //  Log.d("000256", "Print Data: " + dataToPrint);
 
                     Intent intentPrint = new Intent();
                     intentPrint.setAction(Intent.ACTION_SEND);
@@ -567,10 +560,144 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
                 } catch (Exception e) {
                     Log.d("000258", "Er: " + e.getMessage());
-                }
+                }*/
 
             }
         });
+    }
+
+
+    public void generateReceipt() {
+        try {
+            // Get current date and time
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
+
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
+
+            String dataToPrint ="<BAF>" +
+                    "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
+                    "               Outreach Application\n\n" +
+
+                    // Bill Details
+                    "Bill#: " + bill_id + "\n" +
+                    "MR Number: " + mData_billing[0][7] + "\n" +
+                    "Patient Name: " + mData_billing[0][6] + "\n" +
+                    "DOB: " + mData_billing[0][8] + "\n\n" +
+                    "Type: School Health Screening\n\n" +
+
+                    "-----------------------------------------------\n" +
+                    "Item                                  Price\n" +
+                    "-----------------------------------------------\n" +
+
+                    print_servicesNameAndRates +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Subtotal", jsonObject.getString("Rate")) + "\n" +
+                    padddString("Discount", jsonObject.getString("Discount")) + "\n" +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Total", mData_billing[0][4]) + "\n" +
+
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
+
+            // Print the receipt
+            printWithBluetoothApp(dataToPrint);
+
+        } catch (Exception e) {
+            Log.d("ReceiptError", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
     }
 
     public static String padString(String item, String price) {
@@ -587,9 +714,9 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         content += item;
         String priceF = "Rs." + String.format("%5s", price);
         int spaces = length - (sub == 0 ? content.length() : sub);
-        Log.d("0002560", "Spaces: " + spaces);
-        Log.d("0002560", "content: " + content.length());
-        Log.d("0002560", "price: " + priceF.length());
+        //Log.d("0002560", "Spaces: " + spaces);
+        //Log.d("0002560", "content: " + content.length());
+        //Log.d("0002560", "price: " + priceF.length());
 
         content += String.format("%" + String.valueOf(spaces) + "s", priceF);
         return content;
@@ -714,12 +841,23 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             sp_ProblemIdentified.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                    if (sp_ProblemIdentified.getSelectedItemPosition() == 1) {
+                        ll_WhatProblem.setVisibility(View.GONE);
+                        selectedItemsWithCategory.clear();
+                        selectedItemsAdapter.notifyDataSetChanged();
+                    }
+
+
                     if (sp_ProblemIdentified.getSelectedItemPosition() == 2) {
                         ll_WhatProblem.setVisibility(View.VISIBLE);
-                        DialogWhatProblem();
+                        //DialogWhatProblem();
+                        whatProblemDialog();
 
                     } else {
                         ll_WhatProblem.setVisibility(View.GONE);
+                        selectedItemsWithCategory.clear();
+                        selectedItemsAdapter.notifyDataSetChanged();
                     }
                 }
 
@@ -774,8 +912,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
     }
 
     private void DialogWhatProblem() {
-
-
         LayoutInflater layoutInflater = LayoutInflater.from(this);
         View view = layoutInflater.inflate(R.layout.dialog_what_problem, null);
 
@@ -792,9 +928,9 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         arrayList_ListItems = new ArrayList<>();
         arrayList_SpWhatProblem = new ArrayList<>();*/
 
-       // arrayList_PreviewItems.clear();
+        arrayList_PreviewItems.clear();
         arrayList_ListItems.clear();
-      //  arrayList_SpWhatProblem.clear();
+        arrayList_SpWhatProblem.clear();
 
         //Spinner
         spWhatProblem = (Spinner) view.findViewById(R.id.spWhatProblem);
@@ -812,6 +948,13 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_multiple_choice, arrayList_ListItems);
         lv.setAdapter(adapter);
 
+        for (int i = 0; i < lv.getCount(); i++) {
+            String serviceName = (String) lv.getItemAtPosition(i);
+            if (arrayList_PreviewItems.contains(serviceName)) {
+                lv.setItemChecked(i, true); // Mark item as checked if it was selected before
+            }
+        }
+
 
         //////////////////// Spinner WhatProblem /////////////////////////
         Utils.setSpinnerWhatProblem(getApplicationContext(), spWhatProblem);
@@ -825,17 +968,12 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
                     lv.setAdapter(adapter);
 
-                    Lister ls = new Lister(ctx);
-                    ls.createAndOpenDB();
                     String selProb = String.valueOf(spWhatProblem.getSelectedItem());
                     String[][] mData_problems = ls.executeReader("SELECT detail_name FROM DIC_ASSESSMENT WHERE assessment_name =  '" + selProb + "'");
                     for (int i = 0; i < mData_problems.length; i++) {
                         arrayList_ListItems.add(mData_problems[i][0]);
-
-                        Log.d("000222", "11111 " + mData_problems[i][0]);
+                        // Log.d("000222", "SpWhatProblem Data: " + mData_problems[i][0]);
                     }
-
-                    Log.d("000222", "11111");
 
                 } catch (Exception ex) {
                     Log.d("000222", "Exception spWhatProblem:  " + ex.getMessage());
@@ -848,9 +986,11 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             }
         });
 
-        Log.d("000696", "Array Size 111: " + arrayList_PreviewItems.size());
+        // Log.d("000696", "Array Size 111: " + arrayList_PreviewItems.size());
 
-        try {
+
+
+       /* try {
             SparseBooleanArray checked = lv.getCheckedItemPositions();
             for (int i = 0; i < lv.getAdapter().getCount(); i++) {
                 if (checked.get(i)) {
@@ -860,7 +1000,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         } catch (Exception e) {
             Log.d("000222", "ExceptionSSSSSSSSSS:  " + e.getMessage());
         }
-
+*/
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
@@ -876,15 +1016,14 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
                         arrayList_SpWhatProblem.remove(spWhatProblem.getSelectedItem());     //remove deselected item from the list of selected items
 
 
-                        Log.d("000696", "ArrayList: " + arrayList_PreviewItems.toString());
-                        Log.d("000696", "IF Array Size: " + arrayList_PreviewItems.size());
+                        Log.d("000696", "IF ArrayList Selected Problem: " + arrayList_PreviewItems.toString());
+                        Log.d("000696", "IF Selected Problem Size: " + arrayList_PreviewItems.size());
 
-                        Log.d("000696", "ArrayList SPPPPP: " + arrayList_SpWhatProblem.toString());
-                        Log.d("000696", "IF Array Size SPPP: " + arrayList_SpWhatProblem.size());
+                        Log.d("000696", "IF ArrayList Category: " + arrayList_SpWhatProblem.toString());
+                        Log.d("000696", "IF Array Category Size: " + arrayList_SpWhatProblem.size());
 
                     } else {
-                        Lister ls = new Lister(ctx);
-                        ls.createAndOpenDB();
+
                         String[][] mData = ls.executeReader("SELECT detail_id FROM DIC_ASSESSMENT where assessment_name ='" + selectedItem + "' ");
                         arrayList_PreviewItems.add(selectedItem); //add selected item to the list of selected items
                         arrayList_SpWhatProblem.add(spWhatProblem.getSelectedItem().toString()); //add selected item to the list of selected items
@@ -894,11 +1033,11 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
                         ListHelper.getListViewSize(lv_whatproblem);
 
-                        Log.d("000696", "ArrayList: " + arrayList_PreviewItems.toString());
-                        Log.d("000696", "ELSE Array Size: " + arrayList_PreviewItems.size());
+                        Log.d("000696", "ELSE ArrayList Selected Problem: " + arrayList_PreviewItems.toString());
+                        Log.d("000696", "ELSE Selected Problem Size: " + arrayList_PreviewItems.size());
 
-                        Log.d("000696", "ArrayList SPPPPP: " + arrayList_SpWhatProblem.toString());
-                        Log.d("000696", "ELSEIF Array Size SPPP: " + arrayList_SpWhatProblem.size());
+                        Log.d("000696", "ELSE ArrayList Category: " + arrayList_SpWhatProblem.toString());
+                        Log.d("000696", "ELSE Array Category Size: " + arrayList_SpWhatProblem.size());
 
                     }
 
@@ -953,6 +1092,144 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
     }
 
+    private void whatProblemDialog() {
+        // Create dialog
+        android.app.AlertDialog alertD = new android.app.AlertDialog.Builder(Child_SHSForm_Activity.this).create();
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_what_problem, null);
+        alertD.getWindow().requestFeature(Window.FEATURE_NO_TITLE);
+        alertD.setView(dialogView);
+
+        alertD.setCanceledOnTouchOutside(false);
+        alertD.setCancelable(false);
+        alertD.show();
+
+
+        alertD.setView(dialogView);
+
+        Spinner spinner = dialogView.findViewById(R.id.spWhatProblem);
+        ListView listView = dialogView.findViewById(R.id.lv);
+        TextView doneButton = dialogView.findViewById(R.id.tvDone);
+        TextView cancelButton = dialogView.findViewById(R.id.tvCancel);
+
+        cancelButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(selectedItemsWithCategory.isEmpty()){
+                   ll_WhatProblem.setVisibility(View.GONE);
+
+                   sp_ProblemIdentified.setSelection(0);
+                }
+
+
+                alertD.dismiss();
+            }
+        });
+
+        // Fetch categories from the database using the updated query
+        final String[][] mData_service = ls.executeReader("SELECT assessment_name FROM DIC_ASSESSMENT GROUP BY UPPER(assessment_name)");
+
+        // Prepare category names for the spinner
+        ArrayList<String> categories = new ArrayList<>();
+        for (int i = 0; i < mData_service.length; i++) {
+            categories.add(mData_service[i][0]);  // mData_service[i][0] is 'assessment_name'
+        }
+
+        // Set Spinner Adapter
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(spinnerAdapter);
+
+        // Fetch initial items based on the first spinner selection
+        updateListView(listView, categories.get(0));
+
+        // Spinner item selected listener
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedCategory = categories.get(position);
+                updateListView(listView, selectedCategory);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
+        // Done button click listener
+        doneButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if(selectedItemsWithCategory.isEmpty()){
+                    Toast.makeText(Child_SHSForm_Activity.this, "Please select at least one item", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                String selItems = "";
+                for (String itemWithCategory : selectedItemsWithCategory) {
+                    // Split the string at the " (" to separate item name and category
+                    String[] parts = itemWithCategory.split(" \\(");  // e.g., ["External Ear", "Ears)"]
+
+                    String item = parts[0];  // Item name (e.g., "External Ear")
+                    String cat = parts[1].replace(")", "");  // Category (remove closing parenthesis, e.g., "Ears")
+
+                    if (selItems.isEmpty()) {
+                        selItems = "- " + itemWithCategory;  // Format for selItems (for display purposes)
+                        problem = item;                      // First item added to problem string
+                        whatProblem = cat;                      // First category added to category string
+                    } else {
+                        selItems += "\n- " + itemWithCategory;  // Add formatted item with category to selItems
+                        problem += "," + item;                  // Concatenate item to problem string
+                        whatProblem += "," + cat;                  // Concatenate category to category string
+                    }
+                }
+                selectedItemsAdapter.notifyDataSetChanged();
+                ListHelper.getListViewSize(lv_whatproblem);
+                alertD.dismiss();
+            }
+        });
+
+    }
+
+    private void updateListView(ListView listView, String selectedCategory) {
+        // Fetch items based on the selected category using the updated query
+        final String[][] mData = ls.executeReader("SELECT detail_name FROM DIC_ASSESSMENT WHERE assessment_name = '" + selectedCategory + "'");
+
+        // Prepare items for the ListView
+        ArrayList<String> items = new ArrayList<>();
+        for (int i = 0; i < mData.length; i++) {
+            items.add(mData[i][0]);  // mData[i][0] is 'detail_name'
+        }
+
+        ArrayAdapter<String> listAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_multiple_choice, items);
+        listView.setAdapter(listAdapter);
+        listView.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
+
+        // Restore previous selections
+        for (int i = 0; i < items.size(); i++) {
+            String itemWithCategory = items.get(i) + " (" + selectedCategory + ")";
+            if (selectedItemsWithCategory.contains(itemWithCategory)) {
+                listView.setItemChecked(i, true);
+            }
+        }
+
+        // ListView item click listener
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String selectedItem = items.get(position);
+                String itemWithCategory = selectedItem + " (" + selectedCategory + ")";
+
+                if (selectedItemsWithCategory.contains(itemWithCategory)) {
+                    selectedItemsWithCategory.remove(itemWithCategory); // Remove item if unselected
+                } else {
+                    selectedItemsWithCategory.add(itemWithCategory); // Add item if selected
+                }
+            }
+        });
+    }
+
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (Integer.parseInt(android.os.Build.VERSION.SDK) > 5
@@ -966,8 +1243,16 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
     }
 
     @Override
-    public void onBackPressed() {
+    protected void onResume() {
+        super.onResume();
 
+        ls = new Lister(ctx);
+        ls.createAndOpenDB();
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
         android.app.AlertDialog.Builder dialogBuilder = new android.app.AlertDialog.Builder(ctx);
         dialogBuilder.setIcon(ctx.getResources().getDrawable(R.drawable.ic_exit_to_app_black_24dp));
         dialogBuilder.setMessage("Are you sure you want to delete this service?");
@@ -986,19 +1271,17 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             public void onClick(View v) {
 
                 try {
-                    Lister ls = new Lister(ctx);
-                    ls.createAndOpenDB();
                     String delete = "DELETE from SERVICESPROVIDED where bill_id='" + bill_id + "'";
                     Boolean query = ls.executeNonQuery(delete);
                     Log.d("000444", "DELETED Query: " + query);
 
                     if (query == true) {
                         alertDialog.dismiss();
-                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_shs), "Services deleted successfully.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_shs), "Services deleted successfully", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -1021,11 +1304,11 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
                         }, 1200);
                     } else {
                         alertDialog.dismiss();
-                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_opd), "Something wrong.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_opd), "Something wrong", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
@@ -1044,7 +1327,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
         Button negativeButton = alertDialog.getButton(DialogInterface.BUTTON_NEGATIVE);
         // override the text color of negative button
-        negativeButton.setTextColor(getResources().getColor(R.color.dark_blue_color));
+        negativeButton.setTextColor(getResources().getColor(R.color.grey_color));
         // provides login_dialog_shape implementation to negative button click
         negativeButton.setOnClickListener(new View.OnClickListener() {
             @Override

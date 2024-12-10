@@ -3,7 +3,7 @@ package com.akdndhrc.outreach_app.LHV_App;
 import android.content.Context;
 import android.content.Intent;
 import android.os.AsyncTask;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -17,6 +17,7 @@ import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.akdndhrc.outreach_app.Adapter.Adt_SearchVillages;
 import com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.Child_Dashboard_Activity;
@@ -178,7 +179,7 @@ public class SearchArea_Activity extends AppCompatActivity implements SearchAnim
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
-                    if (spArea.getSelectedItemPosition()==0)
+                    if (spArea.getSelectedItemPosition() == 0)
                     {
                         Log.d("000321", "spArea IF !!!!!!!!");
                     }
@@ -204,13 +205,25 @@ public class SearchArea_Activity extends AppCompatActivity implements SearchAnim
 
         hashMapArrayList.clear();
 
+
+
         try {
             Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
 
-            mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender,t1.member_uid from REGISTRATION t1  " +
-                    "INNER JOIN LOC_AREA t2 ON t1.area_id = t2.uid " +
-                    "WHERE t1.name LIKE  '%" + query.toString() + "%'  OR t1.phone_number LIKE  '%" + query.toString() + "%' OR t2.name = '" + query + "' ORDER BY UPPER(t1.name)");
+            if(query.equalsIgnoreCase("All"))
+            {
+                mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender,t1.member_uid from REGISTRATION t1  " +
+                        "INNER JOIN LOC_AREA t2 ON t1.area_id = t2.uid " +
+                        "ORDER BY UPPER(t2.name)");
+
+            }else{
+                mData_search = ls.executeReader("SELECT t1.name,t2.name,t1.age,t1.gender,t1.member_uid from REGISTRATION t1  " +
+                        "INNER JOIN LOC_AREA t2 ON t1.area_id = t2.uid " +
+                        "WHERE t1.name LIKE  '%" + query.toString() + "%'  OR t1.phone_number LIKE  '%" + query.toString() + "%' OR t2.name = '" + query + "' ORDER BY UPPER(t1.name)");
+            }
+
+
 
             Log.d("000321", "SearchQueryData LEN: " + String.valueOf(mData_search.length));
 
@@ -221,10 +234,10 @@ public class SearchArea_Activity extends AppCompatActivity implements SearchAnim
 
             HashMap<String, String> map;
             for (int i = 0; i < mData_search.length; i++) {
-                Log.d("000321", "NAme: " + mData_search[i][0]);
+                /*Log.d("000321", "NAme: " + mData_search[i][0]);
                 Log.d("000321", "VillageName: " + mData_search[i][1]);
                 Log.d("000321", "Age: " + mData_search[i][2]);
-                Log.d("000321", "Gender: " + mData_search[i][3]);
+                Log.d("000321", "Gender: " + mData_search[i][3]);*/
 
                 map = new HashMap<>();
                 map.put("full_name", "" + mData_search[i][0]);
@@ -274,10 +287,10 @@ public class SearchArea_Activity extends AppCompatActivity implements SearchAnim
 
             HashMap<String, String> map;
             for (int i = 0; i < mData_search.length; i++) {
-                Log.d("000321", "NAme: " + mData_search[i][0]);
+               /* Log.d("000321", "NAme: " + mData_search[i][0]);
                 Log.d("000321", "VillageName: " + mData_search[i][1]);
                 Log.d("000321", "Age: " + mData_search[i][2]);
-                Log.d("000321", "Gender: " + mData_search[i][3]);
+                Log.d("000321", "Gender: " + mData_search[i][3]);*/
 
                 map = new HashMap<>();
                 map.put("full_name", "" + mData_search[i][0]);

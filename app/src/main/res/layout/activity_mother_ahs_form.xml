@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mother_ahs"
@@ -46,7 +46,7 @@
                     android:layout_centerInParent="true"
                     android:layout_centerHorizontal="true"
                     android:ellipsize="end"
-                    android:fontFamily="@font/raleway_medium"
+                    android:fontFamily="@font/fontfamily"
                     android:maxLines="1"
                     android:text="Adult Health Screening"
                     android:textColor="@color/color_white"
@@ -84,9 +84,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_below="@+id/rl_home_top"
-            android:layout_marginLeft="15dp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginRight="15dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
             app:optRoundCardBottomEdges="false"
             app:optRoundCardCornerRadius="20dp"
             app:optRoundCardLeftBottomCorner="false"
@@ -126,7 +126,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="@string/shs_BMI_txt"
                             android:gravity="center_vertical"
                             android:textColor="@color/dark_blue_color"
@@ -138,7 +138,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:gravity="right|center_vertical"
                             android:layout_gravity="center_vertical"
                            android:paddingEnd="@dimen/_5sdp"
@@ -234,7 +234,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="@string/ahs_BP_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
@@ -245,7 +245,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:gravity="right|center_vertical"
                             android:layout_gravity="center_vertical"
                             android:paddingEnd="@dimen/_5sdp"
@@ -329,7 +329,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="@string/ahs_BloodGlucoseLevel_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
@@ -340,7 +340,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginRight="@dimen/_3sdp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:gravity="right"
                             android:textSize="@dimen/_11sdp" />
 
@@ -395,7 +395,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="@string/ahs_CholesterolLevel_txt"
                             android:layout_gravity="center_vertical"
                             android:textColor="@color/dark_blue_color"
@@ -408,7 +408,7 @@
                             android:layout_marginRight="@dimen/_3sdp"
                             android:layout_weight="1"
                             android:layout_gravity="center_vertical"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:gravity="right"
                             android:textSize="@dimen/_11sdp" />
 
@@ -440,7 +440,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:layout_gravity="center_vertical"
                             android:text="@string/ahs_HBLevel_txt"
                             android:textColor="@color/dark_blue_color"
@@ -453,7 +453,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginRight="@dimen/_3sdp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:gravity="right"
                             android:layout_gravity="center_vertical"
                             android:textSize="@dimen/_11sdp" />
@@ -480,7 +480,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="Performed by"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -501,11 +501,11 @@
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/_50sdp"
                         android:background="@drawable/login_button_shape_layout"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/poppins_medium"
                         android:text="Submit"
                         android:textAllCaps="false"
                         android:textColor="@color/color_white"
-                        android:textSize="@dimen/_16sdp" />
+                        android:textSize="@dimen/_14sdp" />
 
                 </LinearLayout>
 
@@ -518,4 +518,4 @@
     </RelativeLayout>
 
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

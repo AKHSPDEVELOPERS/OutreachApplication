@@ -8,8 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.support.v7.view.menu.MenuBuilder;
-import android.support.v7.view.menu.MenuPopupHelper;
+import android.os.Handler;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -49,6 +48,9 @@ import static com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.Child_P
 import static com.akdndhrc.outreach_app.LHV_App.DashboardActivities.RegisterActivities.Register_Activity.var_registerform;
 import static com.akdndhrc.outreach_app.LHV_App.MotherDashboardActivities.Mother_Profile_Activity.var_motherProfileUpdate;
 
+import androidx.appcompat.view.menu.MenuBuilder;
+import androidx.appcompat.view.menu.MenuPopupHelper;
+
 
 public class HomePage_Activity extends Activity {
 
@@ -87,7 +89,7 @@ public class HomePage_Activity extends Activity {
             String usernaame = prefelse.getString("username", null); // getting String
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000222", "USER UID: " + login_useruid);
+            //Log.d("000222", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000222", "Shared Err:" + e.getMessage());
@@ -181,14 +183,12 @@ public class HomePage_Activity extends Activity {
                         intent.putExtra("u_id", mDatachild_5to15[childPosition][0]);
                         intent.putExtra("child_gender", mDatachild_5to15[childPosition][3]);
                         startActivity(intent);
-                    }
-                    else if (groupPosition == 2) {
+                    } else if (groupPosition == 2) {
                         Intent intent = new Intent(ctx, Mother_Dashboard_Activity.class);
                         intent.putExtra("u_id", mDatafemale_15ToOnwards[childPosition][0]);
                         intent.putExtra("mother_gender", mDatafemale_15ToOnwards[childPosition][3]);
                         startActivity(intent);
-                    }
-                    else {
+                    } else {
                         Toast.makeText(ctx, "Position:  " + childPosition, Toast.LENGTH_SHORT).show();
                     }
                 } catch (Exception e) {
@@ -242,191 +242,220 @@ public class HomePage_Activity extends Activity {
                                 return false;
                         }
                     }
-
                     @Override
                     public void onMenuModeChange(MenuBuilder menu) {
                     }
                 });
 
-
                 // Display the menu
                 optionsMenu.show();
             }
         });
-
-
     }
 
     private void prepareListData() {
         listDataHeader.clear();
         listDataChild.clear();
 
-        try{
-        List<String> child_under5 = new ArrayList<String>();
-        List<String> child_btw5to15 = new ArrayList<String>();
-        List<String> mother_15toOnwards = new ArrayList<String>();
-
-
-        Lister ls = new Lister(HomePage_Activity.this);
-        ls.createAndOpenDB();
-
-        // Adding Child  Under 5 yeras
         try {
+            List<String> child_under5 = new ArrayList<String>();
+            List<String> child_btw5to15 = new ArrayList<String>();
+            List<String> mother_15toOnwards = new ArrayList<String>();
 
-            if (IsGender == true) {
-                Log.d("000651", "Child Under 5 IF IsGender: " + IsGender);
 
-                String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where gender = '" + gender + "' AND age <= 5");
-                Log.d("000651", "Under 5 ChildCount: " + mData_count_child[0][0]);
-                listDataHeader.add("Age group under 5" + "@" + mData_count_child[0][0]);
-                    mDatachild_under5 = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where gender = '" + gender + "' AND age <= 5 ORDER BY added_on DESC ");
+            Lister ls = new Lister(HomePage_Activity.this);
+            ls.createAndOpenDB();
 
-            } else {
-                Log.d("000651", "ELSE Child Under 5 IsGender: " + IsGender);
+            // Adding Child  Under 5 yeras
+            try {
+                if (IsGender == true) {
+                    Log.d("000651", "Child Under 5 IF IsGender: " + IsGender);
 
-                String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where age <= 5");
-                Log.d("000651", "Under 5 ChildCount: " + mData_count_child[0][0]);
-                listDataHeader.add("Age group under 5" + "@" + mData_count_child[0][0]);
-                mDatachild_under5 = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where age <= 5 ORDER BY added_on DESC ");
+                    // Query to calculate age from DOB and count members where age <= 5 and gender matches
+                    String[][] mData_count_child = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 5"
+                    );
 
-            }
+                    listDataHeader.add("Age group under 5" + "@" + mData_count_child[0][0]);
 
-            if (mDatachild_under5 != null) {
+                    // Query to select member details with calculated age where age <= 5 and gender matches
+                    mDatachild_under5 = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, " +
+                                    "gender, cnic_number, phone_number FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 5 ORDER BY added_on DESC"
+                    );
+                } else {
+                    Log.d("000651", "ELSE Child Under 5 IsGender: " + IsGender);
 
-                for (int i = 0; i < mDatachild_under5.length; i++) {
-                    Log.d("000651", "Member_uid: " + mDatachild_under5[i][0]);
-                    Log.d("000651", "Name: " + mDatachild_under5[i][1]);
-                    Log.d("000651", "Age: " + mDatachild_under5[i][2]);
-                    Log.d("000651", "Gender: " + mDatachild_under5[i][3]);
+                    // Query to calculate age from DOB and count members where age <= 5
+                    String[][] mData_count_child = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 5"
+                    );
 
-                    child_under5.add(mDatachild_under5[i][0] + "@" + mDatachild_under5[i][1] + "@" + mDatachild_under5[i][2] + "@" + mDatachild_under5[i][3]);
+                    listDataHeader.add("Age group under 5" + "@" + mData_count_child[0][0]);
+
+                    // Query to select member details with calculated age where age <= 5
+                    mDatachild_under5 = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, " +
+                                    "gender, cnic_number, phone_number FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 5 ORDER BY added_on DESC"
+                    );
                 }
 
-            }
-        } catch (Exception e) {
-            Log.d("000651", "ChildUnder5 Err: " + e.getMessage());
-        }
-
-
-        //Child from 5 to 15
-        try {
-
-            if (IsGender == true) {
-                Log.d("000652", "Child 5to15 IF IsGender: " + IsGender);
-
-                String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where gender = '" + gender + "' AND  age > 5 and age <=15 ");
-                Log.d("000652", "5to15 ChildCount: " + mData_count_child[0][0]);
-                listDataHeader.add("Age group 5 to 15" + "@" + mData_count_child[0][0]);
-                mDatachild_5to15 = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where gender = '" + gender + "' AND age > 5 and age <=15 ORDER BY added_on DESC ");
-
-            } else {
-                Log.d("000652", "ELSE Child 5to15 IsGender: " + IsGender);
-
-                String[][] mData_count_child = ls.executeReader("Select count(*) from REGISTRATION where age > 5 and age <=15");
-                Log.d("000652", "5to15 ChildCount: " + mData_count_child[0][0]);
-                listDataHeader.add("Age group 5 to 15" + "@" + mData_count_child[0][0]);
-                mDatachild_5to15 = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where age > 5 and age <=15 ORDER BY added_on DESC ");
-
+                if (mDatachild_under5 != null) {
+                    for (int i = 0; i < mDatachild_under5.length; i++) {
+                        child_under5.add(mDatachild_under5[i][0] + "@" + mDatachild_under5[i][1] + "@" + mDatachild_under5[i][2] + "@" + mDatachild_under5[i][3]);
+                    }
+                }
+            } catch (Exception e) {
+                Log.d("000651", "ChildUnder5 Err: " + e.getMessage());
             }
 
-            if (mDatachild_5to15 != null) {
+            //Child from 5 to 15
+            try {
+                if (IsGender == true) {
+                    Log.d("000652", "Child 5to15 IF IsGender: " + IsGender);
 
-                for (int i = 0; i < mDatachild_5to15.length; i++) {
-                    Log.d("000652", "Member_uid: " + mDatachild_5to15[i][0]);
-                    Log.d("000652", "Name: " + mDatachild_5to15[i][1]);
-                    Log.d("000652", "Age: " + mDatachild_5to15[i][2]);
-                    Log.d("000652", "Gender: " + mDatachild_5to15[i][3]);
+                    // Query to calculate age from DOB and count members where age > 5 and <= 15 and gender matches
+                    String[][] mData_count_child = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 5 " +
+                                    "AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 15"
+                    );
 
-                    child_btw5to15.add(mDatachild_5to15[i][0] + "@" + mDatachild_5to15[i][1] + "@" + mDatachild_5to15[i][2] + "@" + mDatachild_5to15[i][3]);
+                    listDataHeader.add("Age group 5 to 15" + "@" + mData_count_child[0][0]);
+
+                    // Query to select member details with calculated age where age > 5 and <= 15 and gender matches
+                    mDatachild_5to15 = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, gender, cnic_number, phone_number " +
+                                    "FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 5 " +
+                                    "AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 15 ORDER BY added_on DESC"
+                    );
+                } else {
+                    Log.d("000652", "ELSE Child 5to15 IsGender: " + IsGender);
+
+                    // Query to calculate age from DOB and count members where age > 5 and <= 15
+                    String[][] mData_count_child = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 5 " +
+                                    "AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 15"
+                    );
+
+                    listDataHeader.add("Age group 5 to 15" + "@" + mData_count_child[0][0]);
+
+                    // Query to select member details with calculated age where age > 5 and <= 15
+                    mDatachild_5to15 = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, gender, cnic_number, phone_number " +
+                                    "FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 5 " +
+                                    "AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) <= 15 ORDER BY added_on DESC"
+                    );
                 }
 
-            }
-        } catch (Exception e) {
-            Log.d("000652", "Child5to15 Err: " + e.getMessage());
-        }
-
-
-        //Women age from 15 to onwards
-        try {
-
-            if (IsGender == true) {
-                Log.d("000653", "Mother IF IsGender: " + IsGender);
-
-                String[][] mData_count_mother = ls.executeReader("Select count(*) from REGISTRATION where gender = '" + gender + "' AND age > 15");
-                listDataHeader.add("Age group 15 and above" + "@" + mData_count_mother[0][0]);
-                Log.d("000653", "MotherCount: " + mData_count_mother[0][0]);
-                mDatafemale_15ToOnwards = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where gender =  '" + gender + "' AND age > 15  ORDER BY added_on DESC ");
-
-            } else {
-                Log.d("000653", "Mother ELSE IsGender: " + IsGender);
-                String[][] mData_count_mother = ls.executeReader("Select count(*) from REGISTRATION where age > 15 ");
-                listDataHeader.add("Age group 15 and above" + "@" + mData_count_mother[0][0]);
-                Log.d("000653", "MotherCount: " + mData_count_mother[0][0]);
-                mDatafemale_15ToOnwards = ls.executeReader("Select member_uid, name, age, gender, cnic_number, phone_number from REGISTRATION where age > 15  ORDER BY added_on DESC ");
-            }
-
-            if (mDatafemale_15ToOnwards != null) {
-                for (int i = 0; i < mDatafemale_15ToOnwards.length; i++) {
-
-                    Log.d("000653", "Member_uid: " + mDatafemale_15ToOnwards[i][0]);
-                    Log.d("000653", "Name: " + mDatafemale_15ToOnwards[i][1]);
-                    Log.d("000653", "Age: " + mDatafemale_15ToOnwards[i][2]);
-                    Log.d("000653", "Gender: " + mDatafemale_15ToOnwards[i][3]);
-
-                    mother_15toOnwards.add(mDatafemale_15ToOnwards[i][0] + "@" + mDatafemale_15ToOnwards[i][1] + "@" + mDatafemale_15ToOnwards[i][2] + "@" + mDatafemale_15ToOnwards[i][3]);
-
+                if (mDatachild_5to15 != null) {
+                    for (int i = 0; i < mDatachild_5to15.length; i++) {
+                        child_btw5to15.add(mDatachild_5to15[i][0] + "@" + mDatachild_5to15[i][1] + "@" + mDatachild_5to15[i][2] + "@" + mDatachild_5to15[i][3]);
+                    }
                 }
+            } catch (Exception e) {
+                Log.d("000652", "Child5to15 Err: " + e.getMessage());
             }
 
+            //Women age from 15 to onwards
+            try {
+                if (IsGender == true) {
+                    Log.d("000653", "Mother IF IsGender: " + IsGender);
+
+                    // Query to calculate age from DOB and count members where age > 15 and gender matches
+                    String[][] mData_count_mother = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 15"
+                    );
+
+                    listDataHeader.add("Age group 15 and above" + "@" + mData_count_mother[0][0]);
+
+                    // Query to select member details with calculated age where age > 15 and gender matches
+                    mDatafemale_15ToOnwards = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, gender, cnic_number, phone_number " +
+                                    "FROM REGISTRATION WHERE gender = '" + gender +
+                                    "' AND strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 15 ORDER BY added_on DESC"
+                    );
+                } else {
+                    Log.d("000653", "Mother ELSE IsGender: " + IsGender);
+
+                    // Query to calculate age from DOB and count members where age > 15
+                    String[][] mData_count_mother = ls.executeReader(
+                            "SELECT COUNT(*) FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 15"
+                    );
+
+                    listDataHeader.add("Age group 15 and above" + "@" + mData_count_mother[0][0]);
+
+                    // Query to select member details with calculated age where age > 15
+                    mDatafemale_15ToOnwards = ls.executeReader(
+                            "SELECT member_uid, name, (strftime('%Y', 'now') - strftime('%Y', dob) - " +
+                                    "(strftime('%m-%d', 'now') < strftime('%m-%d', dob))) as age, gender, cnic_number, phone_number " +
+                                    "FROM REGISTRATION WHERE strftime('%Y', 'now') - strftime('%Y', dob) - (strftime('%m-%d', 'now') < strftime('%m-%d', dob)) > 15 ORDER BY added_on DESC"
+                    );
+                }
+
+                if (mDatafemale_15ToOnwards != null) {
+                    for (int i = 0; i < mDatafemale_15ToOnwards.length; i++) {
+                        mother_15toOnwards.add(mDatafemale_15ToOnwards[i][0] + "@" + mDatafemale_15ToOnwards[i][1] + "@" + mDatafemale_15ToOnwards[i][2] + "@" + mDatafemale_15ToOnwards[i][3]);
+                    }
+                }
+            } catch (Exception e) {
+                Log.d("000653", "Mother 15toOnwards Err: " + e.getMessage());
+            }
+
+
+            listDataChild.put(listDataHeader.get(0), child_under5);
+            listDataChild.put(listDataHeader.get(1), child_btw5to15);
+            listDataChild.put(listDataHeader.get(2), mother_15toOnwards); // Header, Child data
+
+            expListView.setClickable(true);
+
         } catch (Exception e) {
-            Log.d("000653", "Mother 15toOnwards Err: " + e.getMessage());
+            Log.d("000654", "Error: " + e.getMessage());
+        }
+    }
+
+
+    class Task extends AsyncTask<String, Integer, Boolean> {
+        @Override
+        protected void onPreExecute() {
+            Log.d("000654", "ON PREEEEE: ");
+            expListView.setVisibility(View.GONE);
+            ll_pbProgress.setVisibility(View.VISIBLE);
+            super.onPreExecute();
         }
 
-        listDataChild.put(listDataHeader.get(0), child_under5);
-        listDataChild.put(listDataHeader.get(1), child_btw5to15);
-        listDataChild.put(listDataHeader.get(2), mother_15toOnwards); // Header, Child data
-
-        expListView.setClickable(true);
-
-    } catch(Exception e)
-    {
-        Log.d("000654", "Error: " + e.getMessage());
-    }
-}
-
-
-class Task extends AsyncTask<String, Integer, Boolean> {
-    @Override
-    protected void onPreExecute() {
-        Log.d("000654", "ON PREEEEE: ");
-        expListView.setVisibility(View.GONE);
-        ll_pbProgress.setVisibility(View.VISIBLE);
-        super.onPreExecute();
-    }
-
-    @Override
-    protected Boolean doInBackground(String... params) {
-        try {
-            Log.d("000654", "ON BACkGROUND: ");
-            prepareListData();
-            Thread.sleep(1500);
-        } catch (Exception e) {
-            e.printStackTrace();
+        @Override
+        protected Boolean doInBackground(String... params) {
+            try {
+                Log.d("000654", "ON BACkGROUND: ");
+                prepareListData();
+                Thread.sleep(1500);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return null;
         }
-        return null;
+
+        @Override
+        protected void onPostExecute(Boolean result) {
+            Log.d("000654", "ON EXECUTE: ");
+            expListView.setVisibility(View.VISIBLE);
+            ll_pbProgress.setVisibility(View.GONE);
+
+            explistAdapter.notifyDataSetChanged();
+            super.onPostExecute(result);
+        }
+
     }
-
-    @Override
-    protected void onPostExecute(Boolean result) {
-        Log.d("000654", "ON EXECUTE: ");
-        expListView.setVisibility(View.VISIBLE);
-        ll_pbProgress.setVisibility(View.GONE);
-
-        explistAdapter.notifyDataSetChanged();
-        super.onPostExecute(result);
-    }
-
-}
 
     @Override
     protected void onRestart() {
@@ -436,14 +465,13 @@ class Task extends AsyncTask<String, Integer, Boolean> {
             finish();
             startActivity(getIntent());
             var_registerform = "0";
-        }
-        else if (var_childProfileUpdate.equalsIgnoreCase("1")) {
+        } else if (var_childProfileUpdate.equalsIgnoreCase("1")) {
             Log.d("000654", "RESTART ELSE IF RegisterForm !!!!!!!!!!!!!!: ");
             finish();
             startActivity(getIntent());
             var_childProfileUpdate = "0";
 
-        }    else if (var_motherProfileUpdate.equalsIgnoreCase("1")) {
+        } else if (var_motherProfileUpdate.equalsIgnoreCase("1")) {
             Log.d("000654", "RESTART ELSE IF RegisterForm !!!!!!!!!!!!!!: ");
             finish();
             startActivity(getIntent());
@@ -487,11 +515,21 @@ class Task extends AsyncTask<String, Integer, Boolean> {
         positiveButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent newIntent = new Intent(ctx, Login_Activity.class);
-                newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                newIntent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(newIntent);
+                alertDialog.dismiss();
+
+                final Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        Intent newIntent = new Intent(ctx, Login_Activity.class);
+                        newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        newIntent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                        newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(newIntent);
+                    }
+                }, 1200);
+
+
             }
         });
 

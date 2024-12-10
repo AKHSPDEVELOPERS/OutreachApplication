@@ -21,3 +21,6 @@
 #-renamesourcefileattribute SourceFile
 
 -ignorewarnings
+-keep class com.akdndhrc.** { *; }
+-dontwarn com.google.**
+-keepattributes *Annotation*

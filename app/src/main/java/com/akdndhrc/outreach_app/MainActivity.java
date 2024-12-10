@@ -1,7 +1,5 @@
 package com.akdndhrc.outreach_app;
 
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.SparseBooleanArray;
@@ -16,6 +14,9 @@ import android.widget.ExpandableListView;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.akdndhrc.outreach_app.Adapter.Adt_WhatProblem;
 import com.akdndhrc.outreach_app.Adapter.ex_adp;
@@ -60,8 +61,6 @@ public class   MainActivity extends AppCompatActivity {
                 DialogWhatProblem();
             }
         });
-
-
     }
 
     private void initData() {

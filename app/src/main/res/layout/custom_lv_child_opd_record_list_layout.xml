@@ -7,11 +7,11 @@
 
 
     <RelativeLayout
-        android:padding="@dimen/_10sdp"
         android:id="@+id/cnn_lv_rl_background"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/afm_rl_background_color">
+        android:background="@color/afm_rl_background_color"
+        android:padding="@dimen/_10sdp">
 
 
         <TextView
@@ -20,6 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentLeft="true"
             android:layout_centerVertical="true"
+            android:fontFamily="@font/fontfamily"
             android:text="Name"
             android:textColor="@color/text_color"
             android:textSize="@dimen/_12sdp" />
@@ -31,23 +32,27 @@
             android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/_5sdp"
             android:layout_toRightOf="@+id/cnn_lv_tvNaam"
+            android:fontFamily="@font/fontfamily"
             android:text="2019-28-25"
+
             android:textColor="@color/text_color"
             android:textSize="@dimen/_12sdp" />
 
         <TextView
-        android:id="@+id/cnn_lv_tvFormCode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-       android:layout_centerHorizontal="true"
+            android:id="@+id/cnn_lv_tvFormCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerHorizontal="true"
             android:layout_marginEnd="@dimen/_10sdp"
-        android:layout_alignParentRight="true"
-        android:text="2019-28-25"
-        android:textColor="@color/light_blue_color"
-        android:textSize="@dimen/_12sdp" />
+            android:fontFamily="@font/fontfamily"
+            android:text="2019-28-25"
+            android:textColor="@color/light_blue_color"
+            android:textSize="@dimen/_12sdp"
+            android:visibility="gone" />
 
 
-
+        a
     </RelativeLayout>
 
 </RelativeLayout>

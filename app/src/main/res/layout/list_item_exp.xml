@@ -11,6 +11,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/lb1ListItem"
         android:paddingTop="5dp"
+        android:fontFamily="@font/fontfamily"
         android:paddingBottom="5dp"
-        android:textSize="16dp" />
+        android:textSize="@dimen/_14sdp" />
 </LinearLayout>

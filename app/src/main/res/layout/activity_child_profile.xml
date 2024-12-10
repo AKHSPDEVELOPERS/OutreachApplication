@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/raleway_medium"
+                    android:fontFamily="@font/fontfamily"
                     android:text="Profile"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_15sdp"
@@ -79,9 +79,9 @@
             android:id="@+id/childregister_card_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="15dp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginRight="15dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
             app:optRoundCardBottomEdges="false"
             app:optRoundCardCornerRadius="20dp"
             app:optRoundCardLeftBottomCorner="false"
@@ -112,7 +112,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_name_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -138,7 +138,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_dob_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -163,7 +163,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_age_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -188,7 +188,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_gender_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -210,7 +210,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_CNICNumber_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -235,7 +235,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_PhoneNumber_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -263,7 +263,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_uc_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -282,7 +282,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/reg_village_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -345,7 +345,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_marginLeft="@dimen/_5sdp"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="QR Code"
                             android:textColor="@color/grey_color"
                             android:textSize="@dimen/_12sdp" />
@@ -373,9 +373,10 @@
                         android:layout_marginTop="@dimen/_50sdp"
                         android:background="@drawable/login_button_shape_layout"
                         android:text="Submit"
+                        android:fontFamily="@font/poppins_medium"
                         android:textAllCaps="false"
                         android:textColor="@color/color_white"
-                        android:textSize="@dimen/_16sdp" />
+                        android:textSize="@dimen/_14sdp" />
 
 
                 </LinearLayout>
@@ -400,4 +401,4 @@
     </LinearLayout>
 
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

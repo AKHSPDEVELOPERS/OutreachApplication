@@ -1,7 +1,9 @@
 package com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.ChildOPDActivities;
 
 import android.content.Context;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -14,16 +16,19 @@ import com.akdndhrc.outreach_app.DatabaseFiles.Lister;
 import com.akdndhrc.outreach_app.R;
 import com.akdndhrc.outreach_app.Utils;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class Child_OPDServiceFormView_Activity extends AppCompatActivity {
 
     Context ctx = Child_OPDServiceFormView_Activity.this;
 
 
-    EditText etServiceName, etRate,etDiscount,etTotalAmount;
+    EditText etServiceName, etRate, etDiscount, etTotalAmount;
     Spinner spDoctor;
 
 
-    String mother_uid,added_on;
+    String mother_uid, added_on;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +44,6 @@ public class Child_OPDServiceFormView_Activity extends AppCompatActivity {
         etServiceName = findViewById(R.id.et_ServiceName);
         etDiscount = findViewById(R.id.et_Discount);
         etTotalAmount = findViewById(R.id.et_TotalAmount);
-
 
 
         //Spinner
@@ -78,11 +82,10 @@ public class Child_OPDServiceFormView_Activity extends AppCompatActivity {
         super.onResume();
 
 
-
         try {
             Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
-            String[][] mData = ls.executeReader("SELECT service_name,performed_by,JSON_EXTRACT(metadata, '$.Rate'),JSON_EXTRACT(metadata, '$.Discount'),total_amount from SERVICESPROVIDED" +
+            String[][] mData = ls.executeReader("SELECT service_name,performed_by, metadata,total_amount from SERVICESPROVIDED" +
                     " where member_uid='" + mother_uid + "' AND added_on = '" + added_on + "'");
             Log.d("000256", "Length: " + mData.length);
 
@@ -107,11 +110,37 @@ public class Child_OPDServiceFormView_Activity extends AppCompatActivity {
                     Log.d("000256", "selectedService  ELSE: " + selectedService);
                 }
             }
+            String rate, discount;
+
+            // Check if metadata (JSON) exists
+            if (mData[0][2] != null) {
+                try {
+                    // Parse the JSON string from the metadata column
+                    JSONObject metadataJson = new JSONObject(mData[0][2]);
+
+
+                    rate = metadataJson.optString("Rate", "");
+                    Log.d("000888", "Rate: " + rate);
+
+                    discount = metadataJson.optString("Discount", "");
+                    Log.d("000888", "Discount: " + discount);
+
+
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                   rate = null;
+                    discount = null;
+                }
+            } else {
+                rate = null;
+                discount = null;
+            }
+
 
             etServiceName.setText(selectedService);
-            etRate.setText(mData[0][2]);
-            etDiscount.setText(mData[0][3]);
-            etTotalAmount.setText(mData[0][4]);
+            etRate.setText(rate);
+            etDiscount.setText(discount);
+            etTotalAmount.setText(mData[0][3]);
             spDoctor.setSelection(Integer.parseInt(mData[0][1]) + 1);
 
         } catch (Exception e) {

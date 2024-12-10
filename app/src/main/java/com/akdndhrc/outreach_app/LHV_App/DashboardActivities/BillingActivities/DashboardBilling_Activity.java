@@ -5,12 +5,14 @@ import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -41,6 +43,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.Locale;
 
 public class DashboardBilling_Activity extends AppCompatActivity {
 
@@ -99,6 +102,7 @@ public class DashboardBilling_Activity extends AppCompatActivity {
 
         //ImageView
         iv_receipt = findViewById(R.id.iv_receipt);
+        iv_receipt.setVisibility(View.GONE);
         iv_home = findViewById(R.id.iv_home);
 
 
@@ -210,7 +214,7 @@ public class DashboardBilling_Activity extends AppCompatActivity {
                     "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
 
             dataToPrint = content;
-            Log.d("000256", "Print Data: " + dataToPrint);
+           // Log.d("000256", "Print Data: " + dataToPrint);
 
             Intent intentPrint = new Intent();
             intentPrint.setAction(Intent.ACTION_SEND);
@@ -263,14 +267,14 @@ public class DashboardBilling_Activity extends AppCompatActivity {
                     selectedService = mData_billing[j][0];
                     selectedRates = mData_billing[j][1];
 
-                    print_servicesNameAndRates += padString(mData_billing[j][0], mData_billing[j][1],true) + "$intro$";
+                    print_servicesNameAndRates += padddString(mData_billing[j][0], mData_billing[j][1]) + "\n";
 
                     Log.d("000256", "selectedService IF: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
                 } else {
                     selectedService += "\n" + mData_billing[j][0];
                     selectedRates += "\n" + mData_billing[j][1];
-                    print_servicesNameAndRates += padString(mData_billing[j][0], mData_billing[j][1], true) + "$intro$";
+                    print_servicesNameAndRates += padddString(mData_billing[j][0], mData_billing[j][1]) + "\n";
 
                     Log.d("000256", "selectedService  ELSE: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
@@ -302,8 +306,10 @@ public class DashboardBilling_Activity extends AppCompatActivity {
             public void onClick(View v) {
                 alertDialog.dismiss();
 
+                generateReceipt(position);
 
-                SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
+
+                /*SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
                 final Calendar c = Calendar.getInstance();
                 String bill_date = dates.format(c.getTime());
 
@@ -343,7 +349,8 @@ public class DashboardBilling_Activity extends AppCompatActivity {
                                     //  "              Thank You$intro$$intro$$cut$";
                                     "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
 
-                    Log.d("000256", "Print Data: " + dataToPrint);
+
+                    //Log.d("000256", "Print Data: " + dataToPrint);
 
                     Intent intentPrint = new Intent();
                     intentPrint.setAction(Intent.ACTION_SEND);
@@ -354,11 +361,144 @@ public class DashboardBilling_Activity extends AppCompatActivity {
 
                 } catch (Exception e) {
                     Log.d("000258", "Er: " + e.getMessage());
-                }
+                }*/
 
             }
         });
 
+    }
+
+    public void generateReceipt(int position) {
+        try {
+            // Get current date and time
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
+
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
+
+            String dataToPrint ="<BAF>" +
+                    "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
+                    "               Outreach Application\n\n" +
+
+                    // Bill Details
+                    "Bill#: " + mData[position][0] + "\n" +
+                    "MR Number: " + mData[position][10] + "\n" +
+                    "Patient Name: " + mData[position][9] + "\n" +
+                    "DOB: " + mData[position][11] + "\n\n" +
+                    "Type: " + mData_billing[0][2] + "\n\n" +
+
+                    "-----------------------------------------------\n" +
+                    "Item                                  Price\n" +
+                    "-----------------------------------------------\n" +
+
+                    print_servicesNameAndRates +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Subtotal", jsonObject_1.getString("Rate")) + "\n" +
+                    padddString("Discount", jsonObject_1.getString("Discount")) + "\n" +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Total", mData[position][6]) + "\n" +
+
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
+
+            // Print the receipt
+            printWithBluetoothApp(dataToPrint);
+
+        } catch (Exception e) {
+            Log.d("ReceiptError", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
     }
 
     public static String padString(String item, String price, boolean isPrice) {
@@ -535,7 +675,7 @@ public class DashboardBilling_Activity extends AppCompatActivity {
             for (int i = 0; i < mData.length; i++) {
                 map = new HashMap<>();
 
-                Log.d("000147", "bill_id: " + mData[i][0]);
+                /*Log.d("000147", "bill_id: " + mData[i][0]);
                 Log.d("000147", "record_date: " + mData[i][1]);
                 Log.d("000147", "type: " + mData[i][2]);
                 Log.d("000147", "performed_by: " + mData[i][3]);
@@ -548,7 +688,7 @@ public class DashboardBilling_Activity extends AppCompatActivity {
                 Log.d("000147", "MRNumber: " + mData[0][10]);
                 Log.d("000147", "DOB: " + mData[0][11]);
                 Log.d("000147", "Service Rate: " + mData[i][12]);
-                Log.d("000147", "Total Amount: " + mData[i][13]);
+                Log.d("000147", "Total Amount: " + mData[i][13]);*/
 
 
                 jsonObject = new JSONObject(mData[i][8]);
@@ -594,6 +734,7 @@ public class DashboardBilling_Activity extends AppCompatActivity {
             lv.setAdapter(adt);
 
             tvTotalAmount.setText("Total Amount= " + amount);
+            iv_receipt.setVisibility(View.GONE);
 
         } catch (Exception e) {
             Log.d("000147", "Error: " + e.getMessage());

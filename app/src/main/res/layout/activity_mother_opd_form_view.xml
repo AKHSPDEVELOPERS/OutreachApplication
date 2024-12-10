@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -43,7 +43,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
                     android:layout_centerHorizontal="true"
-                    android:fontFamily="@font/raleway_medium"
+                    android:fontFamily="@font/fontfamily"
                     android:text="Patient Visit"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_15sdp"
@@ -79,9 +79,9 @@
             android:id="@+id/childregister_card_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="15dp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginRight="15dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
             app:optRoundCardBottomEdges="false"
             app:optRoundCardCornerRadius="20dp"
             app:optRoundCardLeftBottomCorner="false"
@@ -119,7 +119,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="Patient Complain"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -155,7 +155,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/opd_TreatmentGiven_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -189,7 +189,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/opd_Morbidity_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -220,7 +220,7 @@
                             android:id="@+id/tvCBE"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="Clinical Breast Examination Finding (CBE)"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
@@ -240,14 +240,14 @@
                             app:cbd_strokeSize="1dp"
                             app:cbd_tickColor="#FFFFFF"
                             android:textSize="@dimen/_12sdp"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             app:cbd_width="@dimen/_40sdp" />
 
 
                         <com.rey.material.widget.CheckBox
                             android:id="@+id/cb_No"
                             android:textSize="@dimen/_12sdp"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/tvCBE"
@@ -291,7 +291,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/opd_Referred_txt"
 
                         android:textColor="@color/dark_blue_color"
@@ -320,7 +320,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/raleway_medium"
+                            android:fontFamily="@font/fontfamily"
                             android:text="@string/opd_FacilityName_txt"
                             android:textColor="@color/dark_blue_color"
                             android:textSize="@dimen/_12sdp" />
@@ -341,7 +341,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_10sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="@string/opd_ReasonOfReferral_txt"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -360,7 +360,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/fontfamily"
                         android:text="Performed by"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -394,12 +394,12 @@
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/_60sdp"
                         android:background="@drawable/login_button_shape_layout"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/poppins_medium"
                         android:text="Submit"
                         android:visibility="gone"
                         android:textAllCaps="false"
                         android:textColor="@color/color_white"
-                        android:textSize="@dimen/_16sdp" />
+                        android:textSize="@dimen/_14sdp" />
 
                 </LinearLayout>
 
@@ -417,7 +417,7 @@
                 android:padding="@dimen/_5sdp"
                 android:visibility="gone" />
 
-            <!--            <android.support.v7.widget.CardView-->
+            <!--            <androidx.cardview.widget.CardView-->
             <!--                android:id="@+id/pbProgress_card"-->
             <!--                android:layout_width="wrap_content"-->
             <!--                android:layout_height="wrap_content"-->
@@ -439,7 +439,7 @@
             <!--                    android:padding="@dimen/_5sdp" />-->
 
 
-            <!--            </android.support.v7.widget.CardView>-->
+            <!--            </androidx.cardview.widget.CardView>-->
 
 
         </com.github.captain_miao.optroundcardview.OptRoundCardView>
@@ -447,4 +447,4 @@
     </LinearLayout>
 
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -10,8 +10,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -86,7 +86,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000555", "USER UID: " + login_useruid);
+           // Log.d("000555", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000555", "Shared Err:" + e.getMessage());
@@ -107,7 +107,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
         //Spinner
         spGender = findViewById(R.id.spGender);
-        spDistrict = findViewById(R.id.spDistrict);
+        //spDistrict = findViewById(R.id.spDistrict);
         spUnit = findViewById(R.id.spUnionCouncil);
         spArea = findViewById(R.id.spVillage);
 
@@ -289,7 +289,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
 
                     }
-                }, 2500);
+                }, 1500);
 
             }
         });
@@ -300,14 +300,14 @@ public class Child_Profile_Activity extends AppCompatActivity {
             public void onClick(View v) {
 
                 if (et_registerName.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Name.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Name", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_registerDOB.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Date of Birth.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Date of Birth", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -316,7 +316,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
                 if (et_registerCNICNumber.getText().toString().length() > 0) {
                     if (et_registerCNICNumber.getText().toString().length() < 15) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid CNIC Number.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid CNIC Number", Snackbar.LENGTH_SHORT);
                         snackbar.setDuration(2000);
                         snackbar.show();
                         return;
@@ -328,7 +328,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
                 if (et_registerPhoneNumber.getText().toString().length() > 0) {
                     if (et_registerPhoneNumber.getText().toString().length() < 12) {
-                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid Phone Number.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid Phone Number", Snackbar.LENGTH_SHORT);
                         snackbar.setDuration(2000);
                         snackbar.show();
                         return;
@@ -338,21 +338,21 @@ public class Child_Profile_Activity extends AppCompatActivity {
                 }
 
                 if (spGender.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Gender.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Gender", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
 //                if (spUnit.getSelectedItemPosition() == 0) {
-//                    final Snackbar snackbar = Snackbar.make(v, "Please Select Unit.", Snackbar.LENGTH_SHORT);
+//                    final Snackbar snackbar = Snackbar.make(v, "Please Select Unit", Snackbar.LENGTH_SHORT);
 //                    snackbar.setDuration(2000);
 //                    snackbar.show();
 //                    return;
 //                }
 //
 //                if (spArea.getSelectedItemPosition() == 0) {
-//                    final Snackbar snackbar = Snackbar.make(v, "Please Select Area.", Snackbar.LENGTH_SHORT);
+//                    final Snackbar snackbar = Snackbar.make(v, "Please Select Area", Snackbar.LENGTH_SHORT);
 //                    snackbar.setDuration(2000);
 //                    snackbar.show();
 //                    return;
@@ -481,14 +481,14 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
             jsonObject = new JSONObject(json);
 
-            Log.d("000123", "FullName: " + mDatachild[0][0]);
+          /*  Log.d("000123", "FullName: " + mDatachild[0][0]);
             Log.d("000123", "CNIC: " + mDatachild[0][1]);
             Log.d("000123", "PhoneNumber: " + mDatachild[0][2]);
             Log.d("000123", "DOB: " + mDatachild[0][3]);
             Log.d("000123", "age: " + mDatachild[0][4]);
             Log.d("000123", "Gender: " + mDatachild[0][5]);
             Log.d("000123", "JSON Data: " + mDatachild[0][6]);
-            Log.d("000123", "QR Data: " + mDatachild[0][7]);
+            Log.d("000123", "QR Data: " + mDatachild[0][7]);*/
 
 
             et_registerName.setEnabled(false);
@@ -588,6 +588,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
                 jsonObject.put("Gender_pos", "" + String.valueOf(spGender.getSelectedItemPosition() - 1));
                 jsonObject.put("Updated_datetime", "" + updated_datetime);
                 jsonObject.put("Updated_added_on", "" + updated_added_on);
+                jsonObject.put("updated_addedBy", "" + login_useruid);
             }
 
             Handler handler = new Handler();
@@ -613,14 +614,14 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
                         Boolean res = ls.executeNonQuery(update_record);
                         Log.d("000654", "Data: " + update_record);
-                        Log.d("000654", "Query: " + res.toString());
+                        //Log.d("000654", "Query: " + res.toString());
 
                         if (res == true) {
-                            final Snackbar snackbar = Snackbar.make(v, "Profile updated successfully.", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Profile updated successfully", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -646,11 +647,11 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
                         } else {
                             alertDialog.dismiss();
-                            final Snackbar snackbar = Snackbar.make(v, "Somrthing wrong..", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);

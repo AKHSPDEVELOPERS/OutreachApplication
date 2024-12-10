@@ -8,9 +8,9 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -86,7 +86,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000333", "USER UID: " + login_useruid);
+           // Log.d("000333", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000333", "Shared Err:" + e.getMessage());
@@ -178,14 +178,14 @@ public class Child_SHSService_Activity extends AppCompatActivity {
 //                inputMethodManager.hideSoftInputFromWindow(Child_SHSService_Activity.this.getCurrentFocus().getWindowToken(), 0);
 
                 if (etServiceName.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Service Name.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Service Name", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (spDoctor.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Conducted By.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Conducted By", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -193,7 +193,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
 
 
                 if (etRate.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Amount.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Amount", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -205,7 +205,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                 }
                 else {
                     if (Integer.parseInt(etDiscount.getText().toString()) > Integer.parseInt(etRate.getText().toString())) {
-                        final Snackbar snackbar = Snackbar.make(v, "Your Discount Amount should be less than Total Amount.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Your Discount Amount should be less than Total Amount", Snackbar.LENGTH_SHORT);
                         snackbar.setDuration(5000);
                         snackbar.show();
                         return;
@@ -260,7 +260,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
         Lister ls = new Lister(ctx);
         ls.createAndOpenDB();
         String[][] mData_billID = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM SERVICESPROVIDED), -3, 3)");
-        Log.d("000333", "Bill ID:  " + mData_billID[0][0]);
+       // Log.d("000333", "Bill ID:  " + mData_billID[0][0]);
         final String Billing_ID = TodayDate + "-" + mData_billID[0][0];
 
         if (etDiscount.getText().toString().isEmpty())
@@ -292,7 +292,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
 
 
 
-                String ans1 = "insert into SERVICESPROVIDED (bill_id, member_uid,service_code,service_name,service_rate,type,performed_by,total_amount,metadata,record_date,added_on)" +
+                String ans1 = "insert into SERVICESPROVIDED (bill_id, member_uid,service_code,service_name,service_rate,type,performed_by,total_amount,metadata,record_date,added_on,added_by,is_disable)" +
                         "values" +
                         "(" +
 //                        "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM SERVICESPROVIDED WHERE bill_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
@@ -306,20 +306,22 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                         "'" + etTotalAmount.getText().toString() + "'," +
                         "'" + jobj + "'," +
                         "'" + TodayDate + "'," +
-                        "'" + added_on + "'" +
+                        "'" + added_on + "'," +
+                        "'" + login_useruid + "'," +
+                        "'0'" +
                         ")";
 
                 Boolean res = ls.executeNonQuery(ans1);
-                Log.d("000333", "Query: " + ans1);
-                Log.d("000333", "SerProv Data: " + res.toString());
+                //Log.d("000333", "Query: " + ans1);
+                Log.d("000333", "SerProv Data Query: " + res.toString());
 
                 if (res.toString().equalsIgnoreCase("true")) {
                     if (i == arrayList_PreviewServices.size() - 1) {
-                        final Snackbar snackbar = Snackbar.make(v, "Service added successfully.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Service added successfully", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -341,17 +343,17 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                                 startActivity(intent);
 
                             }
-                        }, 1200);
+                        }, 1500);
 
                     } else {
                         Log.d("000333", "INSERT ELSEEE: ");
                     }
                 } else {
-                    final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Something wrong", Snackbar.LENGTH_SHORT);
                     View mySbView = snackbar.getView();
                     mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                     mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                    TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                    TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                     textView.setTextColor(Color.WHITE);
                     textView.setTextSize(15);
                     textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
@@ -431,7 +433,7 @@ public class Child_SHSService_Activity extends AppCompatActivity {
         ls.createAndOpenDB();
         try {
 
-            final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM DIC_SERVICERATES DIC_SERVICERATES where form_code = '2'  AND active = '1' ORDER by (form_code) ASC");
+            final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM DIC_SERVICERATES where form_code = '2'  AND active = '1' ORDER by (form_code) ASC");
 
             //String[][] mData_service = ls.executeReader("SELECT name FROM DIC_SERVICERATES where form_code = '001' AND active = '1'");
             Log.d("000696", "SerRate LEN:: " + mData_service.length);
@@ -439,6 +441,13 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                 arrayList_SelectedServices.add(mData_service[i][0]);
             }
             adapter.notifyDataSetChanged();
+
+            for (int i = 0; i < lv.getCount(); i++) {
+                String serviceName = (String) lv.getItemAtPosition(i);
+                if (arrayList_PreviewServices.contains(serviceName)) {
+                    lv.setItemChecked(i, true); // Mark item as checked if it was selected before
+                }
+            }
 
         } catch (Exception ex) {
             Log.d("000333", "Exception :  " + ex.getMessage());
@@ -456,7 +465,8 @@ public class Child_SHSService_Activity extends AppCompatActivity {
                 try {
                     // if (arrayList_PreviewServices.contains(selectedItem)) {
                     if (arrayList_PreviewServices.toString().contains(selectedItem)) {
-                        arrayList_PreviewServices.remove(selectedItem);     //remove deselected item from the list of selected items
+                        arrayList_PreviewServices.remove(selectedItem);
+                        mData = ls.executeReader("SELECT uid,rate FROM DIC_SERVICERATES where name ='" + selectedItem + "' ");//remove deselected item from the list of selected items
                         arrayList_Rates.remove(mData[0][0] + "@" + mData[0][1]);     //remove deselected item from the list of selected items
 
                         Log.d("000696", "ArrayList: " + arrayList_PreviewServices.toString());
@@ -485,10 +495,10 @@ public class Child_SHSService_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                if (arrayList_PreviewServices.isEmpty()) {
+               /* if (arrayList_PreviewServices.isEmpty()) {
                     Toast.makeText(ctx, "Please Select Service.", Toast.LENGTH_SHORT).show();
                     return;
-                }
+                }*/
                 String selItems = "";
                 for (String item : arrayList_PreviewServices) {
                     if (selItems == "") {

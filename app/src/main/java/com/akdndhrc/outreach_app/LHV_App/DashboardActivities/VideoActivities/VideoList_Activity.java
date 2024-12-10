@@ -6,9 +6,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -57,9 +57,6 @@ public class VideoList_Activity extends AppCompatActivity {
     final ArrayList<String> arrayListPatientFile = new ArrayList<>();
     int counter_male1, counter_female1, counter_male2, counter_female2, counter_male3, counter_female3, counter_male4, counter_female4;
     String videoLink, TodayDate;
-   /* double latitude;
-    double longitude;
-    ServiceLocation serviceLocation;*/
 
     Snackbar snackbar;
 
@@ -84,19 +81,11 @@ public class VideoList_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000987", "USER UID: " + login_useruid);
+            //Log.d("000987", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000987", "Shared Err:" + e.getMessage());
         }
-
-       /* try {
-            serviceLocation = new ServiceLocation(ctx);
-            serviceLocation.locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-            serviceLocation.callAsynchronousTask();
-        } catch (Exception e) {
-            Log.d("000987", "GPS Service Err:  " + e.getMessage());
-        }*/
 
 
         //ListView
@@ -123,7 +112,6 @@ public class VideoList_Activity extends AppCompatActivity {
             }
         });
 
-
         // check_gps();
 
         ListDir();
@@ -138,9 +126,13 @@ public class VideoList_Activity extends AppCompatActivity {
         });
     }
 
-
     void ListDir() {
-        File root = new File(Environment.getExternalStorageDirectory() + "/Outreach App/Videos/");
+        File root = new File(Environment.getExternalStorageDirectory() + "/Outreach/Videos/");
+
+        Log.d("000123", "ListDir: " + root);
+
+       // String folder = getExternalFilesDir(null)+ File.separator + "Videos";
+       // File root = new File(folder);
 
         final ArrayList<String> arrayListPatient = new ArrayList<>();
 
@@ -587,6 +579,10 @@ public class VideoList_Activity extends AppCompatActivity {
                     ls.createAndOpenDB();
 
                     JSONObject jobj = new JSONObject();
+                    String added_on = String.valueOf(System.currentTimeMillis());
+                    SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    Calendar c = Calendar.getInstance();
+                    final String datetime = dates.format(c.getTime());
 
                     jobj.put("lat", "" + "0.0");
                     jobj.put("lng", "" + "0.0");
@@ -600,9 +596,12 @@ public class VideoList_Activity extends AppCompatActivity {
                     jobj.put("tv_count_male_communityleaders", "" + tv_count_male_communityleaders.getText().toString());
                     jobj.put("tv_count_female_communityleaders", "" + tv_count_female_communityleaders.getText().toString());
 
-                    String added_on = String.valueOf(System.currentTimeMillis());
+                    jobj.put("AddedOn", "" + added_on);
+                    jobj.put("Datetime", "" + datetime);
+                    jobj.put("AddedBy", "" + login_useruid);
 
-                    String ans1 = "insert into VIDEOS (video_name, record_data, data,added_by, is_synced,added_on)" +
+
+                    String ans1 = "insert into VIDEOS (video_name, record_data, data,added_by, is_synced,added_on,is_disable)" +
                             "values" +
                             "(" +
                             "'" + videoLink + "'," +
@@ -610,7 +609,8 @@ public class VideoList_Activity extends AppCompatActivity {
                             "'" + jobj + "'," +
                             "'" + login_useruid + "'," +
                             "'0'," +
-                            "'" + added_on + "'" +
+                            "'" + added_on + "'," +
+                            "'0'" +
                             ")";
 
                     Boolean res = ls.executeNonQuery(ans1);
@@ -633,7 +633,7 @@ public class VideoList_Activity extends AppCompatActivity {
                             i.putExtra("KeyVideoLink", videoLink);
                             startActivity(i);
                         }
-                    }, 1000);
+                    }, 1200);
 
                 }
 
@@ -704,6 +704,7 @@ public class VideoList_Activity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        super.onBackPressed();
         Intent newIntent = new Intent(ctx, HomePage_Activity.class);
         newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

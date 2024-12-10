@@ -4,7 +4,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -77,17 +79,18 @@ public class Mother_AHSRecordList_Activity extends AppCompatActivity {
 
 
 
+        CardView card_circle_view = findViewById(R.id.card_circle_view);
+
         if (mother_gender.equalsIgnoreCase("0")) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_woman_icon));
-            }
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_woman_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.pink_color));
+        }else {
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_man_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.light_blue_color));
         }
-        else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_man_icon));
-                image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.light_blue_color));
-            }
-        }
+
 
         //Button
         btn_addform = findViewById(R.id.btn_addform);
@@ -170,7 +173,7 @@ public class Mother_AHSRecordList_Activity extends AppCompatActivity {
 
         } catch (Exception e) {
             Log.d("000777", "Error: " + e.getMessage());
-            Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
+           // Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
 
         }
     }

@@ -4,14 +4,18 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.annotation.RequiresApi;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
+
+import com.google.android.material.snackbar.Snackbar;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -41,6 +45,7 @@ import org.json.JSONObject;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
 
 public class Mother_AHSFormView_Activity extends AppCompatActivity {
 
@@ -88,7 +93,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("mahsfv", "USER UID: " + login_useruid);
+
 
         } catch (Exception e) {
             Log.d("mahsfv", "Shared Err:" + e.getMessage());
@@ -290,7 +295,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
 
 
                     }
-                }, 2500);
+                }, 1500);
 
             }
         });
@@ -301,61 +306,61 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
             public void onClick(View v) {
 
                 if (et_Weight.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Weight Value", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_Height.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Height Value", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_BMI.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Body Mass Index", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_Systolic.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Systolic Value.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Systolic Value", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (et_Diastolic.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Diastolic Value.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Diastolic Value", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (spBloodGlucose.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select  Blood Glucose Type.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select  Blood Glucose Type", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
                 if (et_BloodGlucoseLevel.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Blood Glucose Level.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Blood Glucose Level", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_CholesterolLevel.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Cholesterol Level.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Cholesterol Level", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (et_HBLevel.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter HB Level.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter HB Level", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -363,7 +368,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
 
 
                 if (spPerformedBy.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Performed By", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -416,7 +421,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
 
             for (int i = 0; i < mData_billing.length; i++) {
 
-                Log.d("000256", "bill_id: " + mData_billing[i][0]);
+             /*   Log.d("000256", "bill_id: " + mData_billing[i][0]);
                 Log.d("000256", "type: " + mData_billing[i][1]);
                 Log.d("000256", "service_name: " + mData_billing[i][2]);
                 Log.d("000256", "performed_by: " + mData_billing[i][3]);
@@ -424,7 +429,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                 Log.d("000256", "NAME: " + mData_billing[0][6]);
                 Log.d("000256", "MRNumber: " + mData_billing[0][7]);
                 Log.d("000256", "DOB: " + mData_billing[0][8]);
-                Log.d("000256", "Ser_Rates: " + mData_billing[i][9]);
+                Log.d("000256", "Ser_Rates: " + mData_billing[i][9]);*/
 
                 if (selectedService == "") {
                     selectedService = mData_billing[i][2];
@@ -432,7 +437,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
 //                    print_servicesNameAndRates=  mData_billing[i][2]+"      "+" Rs " +mData_billing[i][9];
 
 //                    if (mData_billing[i][])
-                    print_servicesNameAndRates += padString(mData_billing[i][2], mData_billing[i][9]) + "$intro$";
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
 
                     Log.d("000256", "selectedService IF: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
@@ -442,7 +447,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                     selectedService += "\n" + mData_billing[i][2];
                     selectedRates += "\n" + mData_billing[i][9];
 //                    print_servicesNameAndRates += "\n" + mData_billing[i][2]+"                 "+" Rs. " +mData_billing[i][9];
-                    print_servicesNameAndRates += padString(mData_billing[i][2], mData_billing[i][9]) + "$intro$";
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
 
 
                     Log.d("000256", "selectedService  ELSE: " + selectedService);
@@ -478,7 +483,10 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
             public void onClick(View v) {
                 alertDialog.dismiss();
 
-                SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
+
+                generateReceipt();
+
+               /* SimpleDateFormat dates = new SimpleDateFormat("dd-MM-yy");
                 final Calendar c = Calendar.getInstance();
                 String bill_date = dates.format(c.getTime());
 
@@ -518,7 +526,7 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                                     //  "              Thank You$intro$$intro$$cut$";
                                     "$bigh$                 Thank You$intro$$intro$$intro$$intro$$intro$$intro$$intro$$intro$$cut$";
 
-                    Log.d("000256", "Print Data: " + dataToPrint);
+                   // Log.d("000256", "Print Data: " + dataToPrint);
 
                     Intent intentPrint = new Intent();
                     intentPrint.setAction(Intent.ACTION_SEND);
@@ -530,10 +538,145 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                 } catch (Exception e) {
                     Log.d("000258", "Er: " + e.getMessage());
                 }
-
+*/
             }
         });
     }
+
+
+    public void generateReceipt() {
+        try {
+            // Get current date and time
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
+
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
+
+            String dataToPrint ="<BAF>" +
+                    "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
+                    "               Outreach Application\n\n" +
+
+                    // Bill Details
+                    "Bill#: " + bill_id + "\n" +
+                    "MR Number: " + mData_billing[0][7] + "\n" +
+                    "Patient Name: " + mData_billing[0][6] + "\n" +
+                    "DOB: " + mData_billing[0][8] + "\n\n" +
+                    "Type: Adult Health Screening\n\n" +
+
+                    "-----------------------------------------------\n" +
+                    "Item                                  Price\n" +
+                    "-----------------------------------------------\n" +
+
+                    print_servicesNameAndRates +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Subtotal", jsonObject.getString("Rate")) + "\n" +
+                    padddString("Discount", jsonObject.getString("Discount")) + "\n" +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Total", mData_billing[0][4]) + "\n" +
+
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
+
+            // Print the receipt
+            printWithBluetoothApp(dataToPrint);
+
+        } catch (Exception e) {
+            Log.d("ReceiptError", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
+    }
+
 
     public static String padString(String item, String price) {
 
@@ -598,6 +741,8 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                 jsonObject.put("PerformedBy_pos", "" + String.valueOf(spPerformedBy.getSelectedItemPosition() - 1));
                 jsonObject.put("Updated_datetime", "" + updated_datetime);
                 jsonObject.put("Updated_added_on", "" + updated_added_on);
+                jsonObject.put("updated_addedBy", "" + login_useruid);
+
             }
 
             Handler handler = new Handler();
@@ -629,11 +774,11 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
                         Log.d("000100", "Query: " + res.toString());
 
                         if (res == true) {
-                            final Snackbar snackbar = Snackbar.make(v, "Data updated successfully.", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Data updated successfully", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -657,11 +802,11 @@ public class Mother_AHSFormView_Activity extends AppCompatActivity {
 
                         } else {
                             alertDialog.dismiss();
-                            final Snackbar snackbar = Snackbar.make(v, "Somrthing wrong..", Snackbar.LENGTH_SHORT);
+                            final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
                             View mySbView = snackbar.getView();
                             mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                             mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                            TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                            TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                             textView.setTextColor(Color.WHITE);
                             textView.setTextSize(15);
                             textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);

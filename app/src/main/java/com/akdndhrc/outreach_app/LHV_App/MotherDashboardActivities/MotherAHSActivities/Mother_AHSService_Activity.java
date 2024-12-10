@@ -7,9 +7,10 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import com.google.android.material.snackbar.Snackbar;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -84,7 +85,7 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-            Log.d("000333", "USER UID: " + login_useruid);
+          //  Log.d("000333", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000333", "Shared Err:" + e.getMessage());
@@ -171,14 +172,14 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
 
 
                 if (etServiceName.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Service Name.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Service Name", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
                 }
 
                 if (spDoctor.getSelectedItemPosition() == 0) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Select Conducted By.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Conducted By", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -186,7 +187,7 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
 
 
                 if (etRate.getText().toString().isEmpty()) {
-                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Amount.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Please Enter Amount", Snackbar.LENGTH_SHORT);
                     snackbar.setDuration(2000);
                     snackbar.show();
                     return;
@@ -197,47 +198,12 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
                 }
                 else {
                     if (Integer.parseInt(etDiscount.getText().toString()) > Integer.parseInt(etRate.getText().toString())) {
-                        final Snackbar snackbar = Snackbar.make(v, "Your Discount Amount should be less than Total Amount.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Your Discount Amount should be less than Total Amount", Snackbar.LENGTH_SHORT);
                         snackbar.setDuration(5000);
                         snackbar.show();
                         return;
                     }
                 }
-
-
-              /*  if (serviceLocation.showCurrentLocation() == true) {
-                    latitude = serviceLocation.getLatitude();
-                    longitude = serviceLocation.getLongitude();
-                    Log.d("000333", " latitude: " + latitude);
-                    Log.d("000333", " longitude: " + longitude);
-                } else {
-
-                    serviceLocation.doAsynchronousTask.cancel();
-                    try {
-                        Lister ls = new Lister(ctx);
-                        ls.createAndOpenDB();
-
-                        String[][] mData = ls.executeReader("SELECT max(added_on),metadata,count(*) from SERVICESPROVIDED");
-
-                        if (Integer.parseInt(mData[0][2]) > 0) {
-                            JSONObject jsonObject = new JSONObject(mData[0][1]);
-                            Log.d("000333", "  Last Latitude: " + jsonObject.getString("lat"));
-                            Log.d("000333", "  Last Longitude: " + jsonObject.getString("lng"));
-
-                            latitude = Double.parseDouble(jsonObject.getString("lat"));
-                            longitude = Double.parseDouble(jsonObject.getString("lng"));
-
-                            Toast.makeText(ctx, "Data GPS", Toast.LENGTH_SHORT).show();
-                        } else {
-                            latitude = Double.parseDouble("0.0");
-                            longitude = Double.parseDouble("0.0");
-                            Toast.makeText(ctx, "Not Data GPS", Toast.LENGTH_SHORT).show();
-                        }
-
-                    } catch (Exception e) {
-                        Log.d("000333", "Read SERVICESPROVIDED Error Catch: " + e.getMessage());
-                    }
-                }*/
 
                 insert_db(v);
 
@@ -283,9 +249,10 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
                 jobj.put("Discount", "" + etDiscount.getText().toString());
                 jobj.put("TotalAmount", "" + etTotalAmount.getText().toString());
                 jobj.put("Datetime", "" + datetime);
+                jobj.put("AddedOn", "" + added_on);
+                jobj.put("AddedBy", "" + login_useruid);
 
-
-                String ans1 = "insert into SERVICESPROVIDED (bill_id, member_uid,service_code,service_name,service_rate,type,performed_by,total_amount,metadata,record_date,added_on)" +
+                String ans1 = "insert into SERVICESPROVIDED (bill_id, member_uid,service_code,service_name,service_rate,type,performed_by,total_amount,metadata,record_date,added_on,added_by,is_disable)" +
                         "values" +
                         "(" +
 //                        "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM SERVICESPROVIDED WHERE bill_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
@@ -299,20 +266,22 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
                         "'" + etTotalAmount.getText().toString() + "'," +
                         "'" + jobj + "'," +
                         "'" + TodayDate + "'," +
-                        "'" + added_on + "'" +
+                        "'" + added_on + "'," +
+                        "'" + login_useruid + "'," +
+                        "'0'" +
                         ")";
 
                 Boolean res = ls.executeNonQuery(ans1);
                 Log.d("000333", "Query: " + ans1);
-                Log.d("000333", "SerProv Data: " + res.toString());
+             //  Log.d("000333", "SerProv Data: " + res.toString());
 
                 if (res.toString().equalsIgnoreCase("true")) {
                     if (i == arrayList_PreviewServices.size() - 1) {
-                        final Snackbar snackbar = Snackbar.make(v, "Service added successfully.", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(v, "Service added successfully", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                        TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                         textView.setTextColor(Color.WHITE);
                         textView.setTextSize(15);
                         textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
@@ -340,11 +309,11 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
                         Log.d("000333", "INSERT ELSEEE: ");
                     }
                 } else {
-                    final Snackbar snackbar = Snackbar.make(v, "Something wrong.", Snackbar.LENGTH_SHORT);
+                    final Snackbar snackbar = Snackbar.make(v, "Something wrong", Snackbar.LENGTH_SHORT);
                     View mySbView = snackbar.getView();
                     mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                     mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
-                    TextView textView = mySbView.findViewById(android.support.design.R.id.snackbar_text);
+                    TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
                     textView.setTextColor(Color.WHITE);
                     textView.setTextSize(15);
                     textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
@@ -390,7 +359,7 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
         LayoutInflater layoutInflater = LayoutInflater.from(this);
         View view = layoutInflater.inflate(R.layout.dialog_select_service, null);
 
-        final AlertDialog alertD = new AlertDialog.Builder(this).create();
+         AlertDialog alertD = new AlertDialog.Builder(this).create();
         alertD.getWindow().requestFeature(Window.FEATURE_NO_TITLE);
         alertD.setView(view);
 
@@ -423,12 +392,20 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
         final Lister ls = new Lister(ctx);
         ls.createAndOpenDB();
         try {
-            final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM DIC_SERVICERATES DIC_SERVICERATES where form_code = '3'  AND active = '1' ORDER by (form_code) ASC");
+            final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM  DIC_SERVICERATES where form_code = '3'  AND active = '1' ORDER by (form_code) ASC");
+            
             Log.d("000696", "SerRate LEN:: " + mData_service.length);
             for (int i = 0; i < mData_service.length; i++) {
                 arrayList_SelectedServices.add(mData_service[i][0]);
             }
             adapter.notifyDataSetChanged();
+
+            for (int i = 0; i < lv.getCount(); i++) {
+                String serviceName = (String) lv.getItemAtPosition(i);
+                if (arrayList_PreviewServices.contains(serviceName)) {
+                    lv.setItemChecked(i, true); // Mark item as checked if it was selected before
+                }
+            }
 
         } catch (Exception ex) {
             Log.d("000333", "Exception :  " + ex.getMessage());
@@ -476,7 +453,7 @@ public class Mother_AHSService_Activity extends AppCompatActivity {
             public void onClick(View v) {
 
                 if (arrayList_PreviewServices.isEmpty()) {
-                    Toast.makeText(ctx, "Please Select Service.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ctx, "Please Select Service  ", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 String selItems = "";

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -24,7 +24,7 @@
                 android:layout_centerInParent="true">
 
                 <TextView
-                    android:fontFamily="@font/raleway_medium"
+                    android:fontFamily="@font/fontfamily"
                     android:id="@+id/tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -97,16 +97,18 @@
                 android:layout_marginTop="@dimen/_10sdp">
 
 
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:id="@+id/card_circle_view"
                     android:layout_width="70dp"
                     android:layout_height="70dp"
                     android:layout_centerInParent="true"
+                    app:cardPreventCornerOverlap="true"
                     android:layout_marginBottom="10dp"
-                    android:layout_marginRight="10dp"
-                    app:cardBackgroundColor="@color/color_white"
-                    app:cardCornerRadius="35dp"
-                    app:cardElevation="10dp">
+                    app:cardElevation="@dimen/_1sdp"
+                    app:cardMaxElevation="@dimen/_5sdp"
+                    app:cardBackgroundColor="@color/light_blue_color"
+                    android:alpha="0.8"
+                    app:cardCornerRadius="@dimen/_30sdp">
 
                     <ImageView
                         android:id="@+id/image_gender"
@@ -114,9 +116,9 @@
                         android:layout_height="@dimen/_30sdp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_man_icon"
-                        android:tint="#2E86AB" />
+                        android:tint="@color/color_white" />
 
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
 
             </RelativeLayout>
@@ -128,8 +130,8 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rl_circle_home"
                 android:layout_marginLeft="@dimen/_10sdp"
-                android:layout_marginRight="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginRight="@dimen/_10sdp"
                 android:orientation="vertical"
                 android:paddingBottom="@dimen/_10sdp">
 
@@ -138,17 +140,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
+                    android:fontFamily="@font/poppins_medium"
                     android:gravity="center_horizontal"
                     android:text="Name"
-                    android:fontFamily="@font/raleway_medium"
                     android:textColor="@color/register_khandan_text_color"
-                    android:textSize="@dimen/_14sdp" />
+                    android:textSize="@dimen/_12sdp" />
 
                 <View
                     android:layout_width="@dimen/_150sdp"
                     android:layout_height="1dp"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/_10sdp"
                     android:background="@color/pink_color" />
 
 
@@ -167,9 +168,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/fontfamily"
                         android:gravity="left"
                         android:text="Age: "
-                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/light_grey_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -178,9 +179,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/fontfamily"
                         android:gravity="right"
                         android:text="0.0 Years 0.0 Months"
-                        android:fontFamily="@font/raleway_medium"
                         android:textColor="@color/register_khandan_text_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -200,9 +201,9 @@
                 android:id="@+id/register_card_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
-                android:layout_marginTop="15dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="10dp"
                 app:optRoundCardBackgroundColor="@color/color_white"
                 app:optRoundCardBottomEdges="false"
                 app:optRoundCardCornerRadius="20dp"
@@ -239,9 +240,10 @@
                         android:layout_centerHorizontal="true"
                         android:background="@drawable/login_button_shape_layout"
                         android:text="Add New Form"
-                        android:fontFamily="@font/raleway_medium"
+                        android:fontFamily="@font/poppins_medium"
+                        android:textAllCaps="false"
                         android:textColor="@color/color_white"
-                        android:textSize="@dimen/_16sdp" />
+                        android:textSize="@dimen/_14sdp" />
 
                 </RelativeLayout>
 
@@ -253,4 +255,4 @@
 
     </RelativeLayout>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

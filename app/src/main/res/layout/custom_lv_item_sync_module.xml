@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v7.widget.CardView
+<androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card_sync"
@@ -7,6 +7,7 @@
     android:layout_height="wrap_content"
     app:cardCornerRadius="5dp"
     app:cardElevation="@dimen/_5sdp"
+    app:cardMaxElevation="@dimen/_1sdp"
     app:cardUseCompatPadding="true">
 
         <RelativeLayout
@@ -21,8 +22,9 @@
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="@dimen/_10sdp"
                 android:text="UnKnown"
+                android:fontFamily="@font/fontfamily"
                 android:textColor="@color/dark_blue_color"
-                android:textSize="@dimen/_14sdp"
+                android:textSize="@dimen/_12sdp"
                 android:textStyle="bold" />
 
 
@@ -33,6 +35,7 @@
                 android:layout_below="@id/tvName"
                 android:layout_marginTop="5dp"
                 android:text="ID:1298100"
+                android:fontFamily="@font/fontfamily"
                 android:textColor="@color/light_blue_color"
                 android:textSize="@dimen/_10sdp" />
 
@@ -43,10 +46,12 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:layout_below="@id/tvName"
+                android:fontFamily="@font/fontfamily"
+
                 android:layout_marginTop="5dp"
                 android:text="26-10-2019 02:05:10"
                 android:textColor="@color/dark_blue_color"
                 android:textSize="@dimen/_10sdp" />
 
         </RelativeLayout>
-    </android.support.v7.widget.CardView>
+    </androidx.cardview.widget.CardView>

@@ -4,7 +4,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -15,14 +17,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.akdndhrc.outreach_app.Adapter.Adt_MotherOPDRecordList;
-import com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.ChildOPDActivities.Child_OPDFormView_Activity;
-import com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.ChildOPDActivities.Child_OPDServiceFormView_Activity;
 import com.akdndhrc.outreach_app.LHV_App.HomePage_Activity;
 import com.akdndhrc.outreach_app.DatabaseFiles.Lister;
 import com.akdndhrc.outreach_app.DefaultExceptionHandler;
 import com.akdndhrc.outreach_app.R;
 
 
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,6 +44,9 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
     ImageView iv_navigation_drawer, iv_home, image_gender;
     String mother_uid, mother_name, mother_age,mother_gender;
     String[][] mData;
+
+    CardView card_circle_view;
+    String formCode = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,17 +81,16 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
         image_gender = findViewById(R.id.image_gender);
 
 
+        card_circle_view = findViewById(R.id.card_circle_view);
 
         if (mother_gender.equalsIgnoreCase("0")) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_woman_icon));
-            }
-        }
-        else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_man_icon));
-                image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.light_blue_color));
-            }
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_woman_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.pink_color));
+        }else {
+            image_gender.setImageDrawable(ctx.getResources().getDrawable(R.drawable.ic_man_icon));
+            image_gender.setImageTintList(ctx.getResources().getColorStateList(R.color.color_white));
+            card_circle_view.setCardBackgroundColor(ctx.getResources().getColorStateList(R.color.light_blue_color));
         }
 
 
@@ -127,7 +131,8 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
-                if (mData[position][2] == null)
+                Log.d("000", "onItemClick: " + formCode);
+                if (formCode == null)
                 {
                     Intent newIntent = new Intent(ctx, Mother_OPDFormView_Activity.class);
                     newIntent.putExtra("u_id", mother_uid);
@@ -138,7 +143,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
                 }
                 else
                 {
-                    if (mData[position][2].equalsIgnoreCase("1"))
+                    if (formCode.equalsIgnoreCase("1"))
                     {
                         Intent newIntent = new Intent(ctx, Mother_OPDFormView_Activity.class);
                         newIntent.putExtra("u_id", mother_uid);
@@ -147,7 +152,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
                         newIntent.putExtra("bill_id", mData[position][1]);
                         startActivity(newIntent);
                     }
-                    else if (mData[position][2].equalsIgnoreCase("4"))
+                    else if (formCode.equalsIgnoreCase("4"))
                     {
                         Intent newIntent = new Intent(ctx, Mother_OPDFormView_Activity.class);
                         newIntent.putExtra("u_id", mother_uid);
@@ -156,7 +161,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
                         newIntent.putExtra("bill_id", mData[position][1]);
                         startActivity(newIntent);
                     }
-                    else if (mData[position][2].equalsIgnoreCase("5"))
+                    else if (formCode.equalsIgnoreCase("5"))
                     {
                         Intent newIntent = new Intent(ctx, Mother_OPDServiceFormView_Activity.class);
                         newIntent.putExtra("u_id", mother_uid);
@@ -169,8 +174,8 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
                     }
                 }
 
-                Log.d("000888", "record_date" + mData[position][0]);
-                Log.d("000888", "added_on" + mData[position][1]);
+                //Log.d("000888", "record_date" + mData[position][0]);
+              //  Log.d("000888", "added_on" + mData[position][1]);
 
             }
         });
@@ -189,7 +194,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
 
             //mData = ls.executeReader("Select record_date,added_on,bill_id from OPD where member_uid = '" + mother_uid + "' ORDER BY added_on DESC");
 
-            mData = ls.executeReader("SELECT t0.bill_id,t1.bill_id, JSON_EXTRACT(t0.metadata, '$.FormCode'),t0.record_date,t0.added_on,t1.record_date,t1.added_on from SERVICESPROVIDED t0" +
+            mData = ls.executeReader("SELECT t0.bill_id,t1.bill_id, t0.metadata ,t0.record_date,t0.added_on,t1.record_date,t1.added_on from SERVICESPROVIDED t0" +
                     " LEFT JOIN OPD t1 ON t0.bill_id=t1.bill_id" +
                     " where t0.member_uid = '" + mother_uid + "'" +
                     " GROUP BY t0.bill_id" +
@@ -202,30 +207,46 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
                 map = new HashMap<>();
                 map.put("i", ""+ String.valueOf(i + 1)+ ":");
                 map.put("record_date", "" + mData[i][0]);
-                if (mData[i][2] == null)
-                {
-                    map.put("form_code", "" + "");
+
+                if (mData[i][2] != null) {
+                    try {
+                        // Parse the JSON string from the metadata column
+                        JSONObject metadataJson = new JSONObject(mData[i][2]);
+
+                        if(metadataJson.has("FormCode")){
+                            //Log.d("000888", "Form Code: " + metadataJson.optString("FormCode", ""));
+                            formCode = metadataJson.optString("FormCode", "");
+                            // Log.d("000888", "Form Code: " + formCode);
+
+                            // Map the formCode based on its value
+                            if (formCode.equalsIgnoreCase("1")) {
+                                map.put("form_code", "(LHV OPD)");
+                            } else if (formCode.equalsIgnoreCase("4")) {
+                                map.put("form_code", "(CBE OPD)");
+                            } else if (formCode.equalsIgnoreCase("5")) {
+                                map.put("form_code", "(Investigate)");
+                            } else {
+                                map.put("form_code", "");
+                            }
+                        }
+                        else{
+                            formCode = null;
+                            Log.e("000", "No form code found in JSON");
+                        }
+
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        map.put("form_code", "");
+                        formCode = null;// Handle invalid JSON
+                    }
                 }
-                else
-                {
-                    if (mData[i][2].equalsIgnoreCase("1"))
-                    {
-                        map.put("form_code", "" + "(LHV OPD)");
-                    }
-                    else if (mData[i][2].equalsIgnoreCase("4"))
-                    {
-                        map.put("form_code", "" + "(CBE OPD)");
-                    }
-                    else if (mData[i][2].equalsIgnoreCase("5"))
-                    {
-                        map.put("form_code", "" + "(Investigate)");
-                    }
-                    else{
-                        map.put("form_code", "" + "");
-                    }
+                else {
+                    map.put("form_code", "");
+                    formCode = null;
                 }
 
                 hashMapArrayList.add(map);
+
             }
 
             adt = new Adt_MotherOPDRecordList(ctx, hashMapArrayList);
@@ -234,7 +255,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
 
         } catch (Exception e) {
             Log.d("000888", "Error: " + e.getMessage());
-            Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(ctx, "No records", Toast.LENGTH_SHORT).show();
 
         }
     }

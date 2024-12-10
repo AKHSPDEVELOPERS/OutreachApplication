@@ -1,11 +1,18 @@
 package com.akdndhrc.outreach_app.LHV_App.DashboardActivities.RegisterActivities;
 
+import static android.Manifest.permission.CAMERA;
+import static com.akdndhrc.outreach_app.Login_Activity.RequestPermissionCodeLogin;
+
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -58,6 +65,55 @@ public class Register_QRCode_Activity extends AppCompatActivity implements ZXing
             }
         });
 
+
+        if (checkPermission()) {
+
+        } else {
+            requestPermission();
+        }
+    }
+
+
+    private boolean checkPermission() {
+
+
+        int cameraPermission = ContextCompat.checkSelfPermission(this, CAMERA);
+
+
+        return
+                cameraPermission == PackageManager.PERMISSION_GRANTED;
+
+    }
+
+    private void requestPermission() {
+
+        ActivityCompat.requestPermissions(
+                this,
+                new String[]{CAMERA},
+                RequestPermissionCodeLogin
+        );
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        switch (requestCode) {
+
+            case RequestPermissionCodeLogin:
+
+                if (grantResults.length > 0) {
+
+                    boolean CameraPermission = grantResults[0] == PackageManager.PERMISSION_GRANTED;
+
+                    if (CameraPermission) {
+                        Log.d("000147", "All Permission Allowed");
+                    }
+                }
+
+                break;
+        }
     }
 
     @Override

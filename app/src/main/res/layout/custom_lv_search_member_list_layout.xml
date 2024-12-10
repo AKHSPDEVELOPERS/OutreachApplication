@@ -23,7 +23,7 @@
             android:layout_marginTop="5dp">
 
 
-            <android.support.v7.widget.CardView
+            <androidx.cardview.widget.CardView
                 android:id="@+id/card_circle_view"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
@@ -41,14 +41,14 @@
 
                     android:layout_gravity="center" />
 
-            </android.support.v7.widget.CardView>
+            </androidx.cardview.widget.CardView>
 
         </RelativeLayout>
 
         <TextView
 
             android:id="@+id/sfml_lv_tvNaam"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignTop="@+id/rl_circle_men"
@@ -59,7 +59,7 @@
            android:layout_toLeftOf="@+id/sfml_lv_male_female_icon"
             android:text="Khashif ali khan"
             android:textColor="@color/dark_blue_color"
-            android:textSize="@dimen/_14sdp" />
+            android:textSize="@dimen/_12sdp" />
 
 <!--        android:layout_toRightOf="@+id/sfml_lv_male_female_icon"-->
         <View
@@ -83,7 +83,7 @@
 
             android:layout_marginTop="@dimen/_3sdp"
             android:layout_marginLeft="@dimen/_8sdp"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
 
             android:layout_toRightOf="@+id/rl_circle_men"
             android:text="Age:"
@@ -100,7 +100,7 @@
             android:layout_marginTop="@dimen/_3sdp"
             android:layout_toRightOf="@+id/sfml_lv_tvUmer"
             android:text="2 Years 2 Months"
-            android:fontFamily="@font/raleway_medium"
+            android:fontFamily="@font/fontfamily"
             android:textColor="@color/hp_listview_textview_greycolor"
             android:textSize="@dimen/_10sdp" />
 

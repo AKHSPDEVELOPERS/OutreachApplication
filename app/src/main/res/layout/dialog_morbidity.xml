@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_white"
@@ -22,14 +23,15 @@
         android:visibility="gone" />
 
     <SearchView
-        android:visibility="gone"
         android:id="@+id/ivSerach"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/iv_close"
         android:clickable="true"
+        android:hint="Search Morbidity"
         android:inputType="textCapWords"
-        android:searchIcon="@drawable/search" />
+        android:searchIcon="@drawable/search"
+        android:visibility="gone" />
 
     <ListView
         android:id="@+id/lv"
@@ -39,7 +41,7 @@
         android:layout_below="@+id/ivSerach"
         android:layout_marginTop="@dimen/_5sdp"
         android:layout_marginBottom="@dimen/_5sdp"
-
+        android:choiceMode="multipleChoice"
         android:dividerHeight="1dp"
         android:scrollbarSize="@dimen/_1sdp"
         android:scrollbarThumbVertical="@color/dark_blue_color"
@@ -53,7 +55,7 @@
         android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
         android:layout_marginRight="@dimen/_10sdp"
-        android:fontFamily="@font/raleway_medium"
+        android:fontFamily="@font/fontfamily"
         android:padding="@dimen/_12sdp"
         android:text="Done"
         android:textColor="@color/dark_blue_color"
@@ -67,20 +69,19 @@
         android:layout_alignParentBottom="true"
         android:layout_marginRight="@dimen/_15sdp"
         android:layout_toLeftOf="@+id/tvDone"
-        android:fontFamily="@font/raleway_medium"
+        android:fontFamily="@font/fontfamily"
         android:padding="@dimen/_12sdp"
         android:text="Cancel"
-        android:textColor="@color/dark_blue_color"
+        android:textColor="@color/grey_color"
         android:textSize="@dimen/_13sdp"
-        android:textStyle="bold"
-        />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvRecord"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:fontFamily="@font/raleway_medium"
+        android:fontFamily="@font/fontfamily"
         android:text="Cancel"
         android:textColor="@color/dark_blue_color"
         android:textSize="@dimen/_12sdp"
