@@ -463,6 +463,12 @@ public class Child_OPDFormView_Activity extends Activity {
                 }*/
             }
         });
+        rl_Cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+            }
+        });
     }
 
     public void generateReceipt() {

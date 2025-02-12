@@ -95,7 +95,6 @@
                 android:layout_centerVertical="true">
 
                 <ImageView
-                    android:visibility="gone"
                     android:id="@+id/iv_receipt"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

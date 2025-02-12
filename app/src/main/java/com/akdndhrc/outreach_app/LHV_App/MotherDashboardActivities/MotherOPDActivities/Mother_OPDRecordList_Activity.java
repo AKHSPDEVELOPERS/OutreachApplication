@@ -131,6 +131,22 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
+                try {
+                    // Extract metadata JSON and get FormCode
+                    if (mData[position][2] != null) {
+                        JSONObject metadataJson = new JSONObject(mData[position][2]);
+                        formCode = metadataJson.optString("FormCode", "");
+                    } else {
+                        formCode = "No FormCode";
+                    }
+
+                    Log.d("000", "Clicked Item FormCode: " + formCode);
+                    // Toast.makeText(ctx, "Form Code: " + formCode, Toast.LENGTH_SHORT).show();
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    Log.e("000", "Invalid JSON format");
+                    Toast.makeText(ctx, "Invalid metadata JSON", Toast.LENGTH_SHORT).show();
+                }
                 Log.d("000", "onItemClick: " + formCode);
                 if (formCode == null)
                 {
@@ -194,11 +210,13 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
 
             //mData = ls.executeReader("Select record_date,added_on,bill_id from OPD where member_uid = '" + mother_uid + "' ORDER BY added_on DESC");
 
-            mData = ls.executeReader("SELECT t0.bill_id,t1.bill_id, t0.metadata ,t0.record_date,t0.added_on,t1.record_date,t1.added_on from SERVICESPROVIDED t0" +
-                    " LEFT JOIN OPD t1 ON t0.bill_id=t1.bill_id" +
-                    " where t0.member_uid = '" + mother_uid + "'" +
-                    " GROUP BY t0.bill_id" +
-                    " ORDER BY t0.added_on DESC");
+            mData = ls.executeReader("SELECT t0.bill_id, t1.bill_id, t0.metadata, t0.record_date, t0.added_on, t1.record_date, t1.added_on " +
+                    "FROM SERVICESPROVIDED t0 " +
+                    "LEFT JOIN OPD t1 ON t0.bill_id = t1.bill_id " +
+                    "LEFT JOIN DIC_SERVICERATES t3 ON t0.service_code = t3.uid  " +
+                    "WHERE t0.member_uid = '" + mother_uid + "' AND t3.form_code IN (1,4,5) " +
+                    "GROUP BY t0.bill_id " +
+                    "ORDER BY t0.added_on DESC");
 
             Log.d("000888","Mother OPD Data LEN: "+ String.valueOf(mData.length));
 
@@ -236,7 +254,7 @@ public class Mother_OPDRecordList_Activity extends AppCompatActivity {
 
                     } catch (JSONException e) {
                         e.printStackTrace();
-                        map.put("form_code", "");
+                        map.put("form_code", "(Invalid JSON)");
                         formCode = null;// Handle invalid JSON
                     }
                 }

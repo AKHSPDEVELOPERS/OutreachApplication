@@ -48,7 +48,7 @@ public class Adt_MotherOPDRecordList extends BaseAdapter {
     if (row == null) {
       holder = new ViewHolder();
 
-      row = inflater.inflate(R.layout.custom_lv_child_opd_record_list_layout, null);
+      row = inflater.inflate(R.layout.custom_lv_opd_record_list_layout, null);
       holder.cnn_lv_tvNaam = row.findViewById(R.id.cnn_lv_tvNaam);
       holder.cnn_lv_tvDateTime = row.findViewById(R.id.cnn_lv_tvDateTime);
       holder.cnn_lv_tvFormCode = row.findViewById(R.id.cnn_lv_tvFormCode);

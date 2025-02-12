@@ -12,9 +12,12 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
+
 import com.google.android.material.snackbar.Snackbar;
+
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -61,7 +64,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
     EditText etServiceName, etRate, etDiscount, etTotalAmount;
     Spinner spDoctor;
     Button btn_submit;
-    ImageView iv_home,iv_receipt,iv_delete;
+    ImageView iv_home, iv_receipt, iv_delete;
 
     String child_uid, TodayDate, login_useruid;
    /* double latitude;
@@ -80,8 +83,8 @@ public class Child_OPDService_Activity extends AppCompatActivity {
     String selectedItem;
     String Billing_ID_2;
 
-   String[][] mData_billing_print;
-    String selectedService,selectedRates,print_servicesNameAndRates;
+    String[][] mData_billing_print;
+    String selectedService, selectedRates, print_servicesNameAndRates;
     JSONObject jsonObject;
     String form_code = "0";
 
@@ -112,14 +115,12 @@ public class Child_OPDService_Activity extends AppCompatActivity {
         TodayDate = dates.format(c.getTime());
 
 
-
-
         //Get shared USer name
         try {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-           // Log.d("000333", "USER UID: " + login_useruid);
+            // Log.d("000333", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000333", "Shared Err:" + e.getMessage());
@@ -247,14 +248,13 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                 boolean a = false, b = false, c = false;
 
 
-
                 //Log.d("000696", "SIZE: " + arrayList_PreviewServices.size());
                 for (int i = 0; i < arrayList_PreviewServices.size(); i++) {
 
-                   // Log.d("000696", "DATA: "+ arrayList_PreviewServices.get(i));
+                    // Log.d("000696", "DATA: "+ arrayList_PreviewServices.get(i));
 
-                    final String[][] mno = ls.executeReader("SELECT form_code FROM DIC_SERVICERATES where name = '" + arrayList_PreviewServices.get(i)+ "'");
-                  //  Log.d("000696", "FORM CODE : " + mno[0][0]);
+                    final String[][] mno = ls.executeReader("SELECT form_code FROM DIC_SERVICERATES where name = '" + arrayList_PreviewServices.get(i) + "'");
+                    //  Log.d("000696", "FORM CODE : " + mno[0][0]);
 
                     switch (mno[0][0]) {
                         case "1":
@@ -268,7 +268,8 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                             Log.d("000696", "CBE FORM OPEN ");
                             break;
 
-                        case "5": form_code="5";
+                        case "5":
+                            form_code = "5";
                             c = true;
                             Log.d("000696", "Avail Services ");
                             break;
@@ -296,19 +297,19 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                 } else if (a == true && b == false && c == false) {
                     Log.d("000696", "OPD FORMs Services ");
 
-                    form_code="1";
+                    form_code = "1";
                     insert_db(v);
 
                 } else if (a == false && b == true && c == false) {
                     Log.d("000696", "OPD FORMs CBE  ");
 
-                    form_code="4";
+                    form_code = "4";
                     insert_db(v);
 
                 } else if (a == false && b == false && c == true) {
                     Log.d("000696", "ONLY RATE FORMs  ");
 
-                    form_code="5";
+                    form_code = "5";
                     insert_db_2(v);
                 } else {
 
@@ -330,8 +331,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                     //Log.d("000696", "ELSEEEEEEEEEE ");
                 }
 
-                  //insert_db(v);
-
+                //insert_db(v);
 
 
             }
@@ -346,7 +346,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
 
         String[][] mData_billID = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM SERVICESPROVIDED), -3, 3)");
         //Log.d("000333", "Bill ID:  " + mData_billID[0][0]);
-        final String  Billing_ID = TodayDate + "-" + mData_billID[0][0];
+        final String Billing_ID = TodayDate + "-" + mData_billID[0][0];
 
         if (etDiscount.getText().toString().isEmpty()) {
             etDiscount.setText("0");
@@ -398,7 +398,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                         ")";
 
                 Boolean res = ls.executeNonQuery(ans1);
-                //Log.d("000333", "Query: " + ans1);
+                Log.d("000333", "Query: " + ans1);
                 Log.d("000333", "Insert Query: " + res.toString());
 
                 if (res.toString().equalsIgnoreCase("true")) {
@@ -515,7 +515,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                         ")";
 
                 Boolean res = ls.executeNonQuery(ans1);
-               // Log.d("000333", "Query: " + ans1);
+                Log.d("000333", "Query: " + ans1);
                 Log.d("000333", "Insert Result: " + res.toString());
 
                 if (res.toString().equalsIgnoreCase("true")) {
@@ -652,7 +652,6 @@ public class Child_OPDService_Activity extends AppCompatActivity {
         lv.setAdapter(adapter);
 
 
-
         try {
             final String[][] mData_service = ls.executeReader("SELECT name,form_code FROM DIC_SERVICERATES where form_code IN  (1,4,5)  AND active = '1' ORDER by (form_code) ASC");
             //Log.d("000696", "SerRate LEN:: " + mData_service.length);
@@ -717,7 +716,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                         //remove deselected item from the list of selected items
                         arrayList_Rates.remove(mData[0][0] + "@" + mData[0][1]);     //remove deselected item from the list of selected items
 
-                       /// Log.d("000696", "ArrayList: " + arrayList_PreviewServices.toString());
+                        /// Log.d("000696", "ArrayList: " + arrayList_PreviewServices.toString());
                         Log.d("000696", "IF Array Size: " + arrayList_PreviewServices.size());
                         Log.d("000696", "IF ArrayList RATES: " + arrayList_Rates.toString());
                         Log.d("000696", "IF List Rate SIze: " + arrayList_Rates.size());
@@ -725,7 +724,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                         mData = ls.executeReader("SELECT uid,rate FROM DIC_SERVICERATES where name ='" + selectedItem + "' ");
                         arrayList_PreviewServices.add(selectedItem); //add selected item to the list of selected items
                         arrayList_Rates.add(mData[0][0] + "@" + mData[0][1]);
-                       // Log.d("000696", "ArrayList: " + arrayList_PreviewServices.toString());
+                        // Log.d("000696", "ArrayList: " + arrayList_PreviewServices.toString());
                         Log.d("000696", "ELSE Array Size: " + arrayList_PreviewServices.size());
                         Log.d("000696", "ELSE ArrayList RATES: " + arrayList_Rates.toString());
                         Log.d("000696", "ELSE List Rate SIze: " + arrayList_Rates.size());
@@ -819,15 +818,14 @@ public class Child_OPDService_Activity extends AppCompatActivity {
         TextView tvTotalDiscount = dialogView.findViewById(R.id.tvTotalDiscount);
 
 
-
         try {
             mData_billing_print = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob,t0.service_rate from SERVICESPROVIDED t0 " +
                     " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
-                    " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='"+Billing_ID_2+"'");
+                    " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='" + Billing_ID_2 + "'");
             Log.d("000256", "Length: " + mData_billing_print.length);
 
 
-             jsonObject = new JSONObject(mData_billing_print[0][5]);
+            jsonObject = new JSONObject(mData_billing_print[0][5]);
             selectedService = "";
             selectedRates = "";
             print_servicesNameAndRates = "";
@@ -851,7 +849,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
 //                    print_servicesNameAndRates=  mData_billing_print[i][2]+"      "+" Rs " +mData_billing_print[i][9];
 
 //                    if (mData_billing_print[i][])
-                    print_servicesNameAndRates +=  padddString(mData_billing_print[i][2], mData_billing_print[i][9])+ "\n";
+                    print_servicesNameAndRates += padddString(mData_billing_print[i][2], mData_billing_print[i][9]) + "\n";
 
                     Log.d("000256", "selectedService IF: " + selectedService);
                     Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
@@ -860,7 +858,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
                     selectedService += "\n" + mData_billing_print[i][2];
                     selectedRates += "\n" + mData_billing_print[i][9];
 //                    print_servicesNameAndRates += "\n" + mData_billing_print[i][2]+"                 "+" Rs. " +mData_billing_print[i][9];
-                    print_servicesNameAndRates +=  padddString(mData_billing_print[i][2], mData_billing_print[i][9])+ "\n";
+                    print_servicesNameAndRates += padddString(mData_billing_print[i][2], mData_billing_print[i][9]) + "\n";
 
                     //Log.d("000256", "selectedService  ELSE: " + selectedService);
                     //Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
@@ -871,8 +869,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
             tvServiceName.setText(selectedService);
             tvConductedBy.setText(jsonObject.getString("ConductedBy"));
             tvTotalDiscount.setText(jsonObject.getString("Discount"));
-            tvTotalRate.setText(mData_billing_print[0][4] +" Rs");
-
+            tvTotalRate.setText(mData_billing_print[0][4] + " Rs");
 
 
         } catch (Exception e) {
@@ -960,7 +957,6 @@ public class Child_OPDService_Activity extends AppCompatActivity {
     }
 
 
-
     public void generateReceipt() {
         try {
             // Get current date and time
@@ -971,7 +967,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
             String bill_date = dateFormat.format(calendar.getTime());
             String bill_time = timeFormat.format(calendar.getTime());
 
-            String dataToPrint ="<BAF>" +
+            String dataToPrint = "<BAF>" +
                     "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
                     "               Outreach Application\n\n" +
 
@@ -1094,25 +1090,25 @@ public class Child_OPDService_Activity extends AppCompatActivity {
         }
     }
 
-    public static String padString(String item,  String price) {
+    public static String padString(String item, String price) {
 
 //        String[] x = item.split("[-]");
         int length = 48;
         String content = "";
         int sub = 0;
-        if(item.length() > 39) {
+        if (item.length() > 39) {
             String[] t = item.split("-");
             sub = t[1].length();
             item = item.replace("-", "-$intro$");
         }
         content += item;
-        String priceF = "Rs."+String.format("%5s", price);
+        String priceF = "Rs." + String.format("%5s", price);
         int spaces = length - (sub == 0 ? content.length() : sub);
         Log.d("0002560", "Spaces: " + spaces);
         Log.d("0002560", "content: " + content.length());
         Log.d("0002560", "price: " + priceF.length());
 
-        content += String.format("%"+String.valueOf(spaces)+"s", priceF);
+        content += String.format("%" + String.valueOf(spaces) + "s", priceF);
         return content;
 
 

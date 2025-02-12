@@ -388,7 +388,125 @@
 
                         </TableRow>
 
+                        <TableRow
+                            android:layout_width="fill_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:paddingTop="@dimen/_5sdp">
 
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="0"
+
+                                android:layout_margin="1dp"
+                                android:fontFamily="@font/fontfamily"
+                                android:paddingStart="@dimen/_6sdp"
+                                android:text="Growth Monitoring :"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_GMQuantity"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="1"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_GMTotal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="2"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:maxLength="6"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_GMDiscount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:maxLength="6"
+                                android:layout_column="3"
+                                android:layout_gravity="center_vertical"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                        </TableRow>
+
+                        <TableRow
+                            android:layout_width="fill_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:paddingTop="@dimen/_5sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="0"
+
+                                android:layout_margin="1dp"
+                                android:fontFamily="@font/fontfamily"
+                                android:paddingStart="@dimen/_6sdp"
+                                android:text="Vaccination :"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_VacQuantity"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="1"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_VacTotal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_column="2"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:maxLength="6"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_VacDiscount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:maxLength="6"
+                                android:layout_column="3"
+                                android:layout_gravity="center_vertical"
+                                android:layout_margin="1dp"
+                                android:gravity="center"
+                                android:paddingEnd="@dimen/_5sdp"
+                                android:text="0"
+                                android:textColor="@color/dark_blue_color"
+                                android:textSize="@dimen/_11sdp" />
+
+                        </TableRow>
 
                         <View
                             android:layout_width="match_parent"

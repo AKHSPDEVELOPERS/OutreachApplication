@@ -66,6 +66,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
     TextView tv_OPDQuantity, tv_OPDTotal, tv_SHSQuantity, tv_SHSTotal, tv_AHSQuantity, tv_AHSTotal, tv_RefOPDQuantity, tv_RefAHSQuantity, tv_RefSHSQuantity, tv_RefQuantity,
             tvOverallTotalAmount, tv_AHSDiscount, tv_OPDDiscount, tv_SHSDiscount, tv_TotalRefQuantity, tv_TotalAmount, tv_TotalDiscount,tv_TotalRefQuantity2;
 
+    TextView tv_GMQuantity,tv_GMTotal,tv_GMDiscount,tv_VacDiscount,tv_VacTotal,tv_VacQuantity;
     int total_quantity,total_quantity2, total_amount_without_discount, total_amount_with_discount, total_final_received_amount;
 
 
@@ -129,6 +130,14 @@ public class OverallBilling_Activity extends AppCompatActivity {
         tv_TotalDiscount = findViewById(R.id.tv_TotalDiscount);
 
         tvOverallTotalAmount = findViewById(R.id.tvOverallTotalAmount);
+
+
+        tv_GMQuantity = findViewById(R.id.tv_GMQuantity);
+        tv_GMTotal = findViewById(R.id.tv_GMTotal);
+        tv_GMDiscount = findViewById(R.id.tv_GMDiscount);
+        tv_VacQuantity = findViewById(R.id.tv_VacQuantity);
+        tv_VacTotal = findViewById(R.id.tv_VacTotal);
+        tv_VacDiscount = findViewById(R.id.tv_VacDiscount);
 
 
         iv_receipt.setOnClickListener(new View.OnClickListener() {
@@ -582,7 +591,8 @@ public class OverallBilling_Activity extends AppCompatActivity {
                         Log.d("000147", " DISCOUNT AHS !!!!!!!!!: " + ahs_discount);
 
 
-                    } else if (mData_[i][0].equalsIgnoreCase("OPD")) {
+                    }
+                    else if (mData_[i][0].equalsIgnoreCase("OPD")) {
                         Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "OPD Quan: " + mData_[i][1]);
                         Log.d("000147", "OPD Actual Amt: " + mData_[i][2]);
@@ -604,7 +614,8 @@ public class OverallBilling_Activity extends AppCompatActivity {
                         total_final_received_amount += Integer.parseInt(mData_[i][3]);
 
 
-                    } else if (mData_[i][0].equalsIgnoreCase("SHS")) {
+                    }
+                    else if (mData_[i][0].equalsIgnoreCase("SHS")) {
                         Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "SHS Quan: " + mData_[i][1]);
                         Log.d("000147", "SHS Actual Amt: " + mData_[i][2]);
@@ -626,7 +637,55 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                         total_final_received_amount += Integer.parseInt(mData_[i][3]);
 
-                    } else {
+                    }
+                    else if (mData_[i][0].equalsIgnoreCase("Growth Monitoring")) {
+                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                        Log.d("000147", "GM Quan: " + mData_[i][1]);
+                        Log.d("000147", "GM Actual Amt: " + mData_[i][2]);
+                        Log.d("000147", "GM Amt Discount: " + mData_[i][3]);
+
+                        tv_GMQuantity.setText(mData_[i][1]);
+                        tv_GMTotal.setText(mData_[i][2]);
+
+                        int gm_discount = Integer.parseInt(mData_[i][2]) - Integer.parseInt(mData_[i][3]);
+                        total_amount_with_discount += gm_discount;
+                        tv_GMDiscount.setText(Integer.toString(gm_discount));
+
+                        Log.d("000147", " DISCOUNT GM !!!!!!!!!: " + gm_discount);
+
+
+                        total_quantity += Integer.parseInt(mData_[i][1]);
+                        total_amount_without_discount += Integer.parseInt(mData_[i][2]);
+
+
+                        total_final_received_amount += Integer.parseInt(mData_[i][3]);
+
+                    }
+                    else if (mData_[i][0].equalsIgnoreCase("Vaccination")) {
+                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                        Log.d("000147", "VAc Quan: " + mData_[i][1]);
+                        Log.d("000147", "VAc Actual Amt: " + mData_[i][2]);
+                        Log.d("000147", "VAc Amt Discount: " + mData_[i][3]);
+
+                        tv_VacQuantity.setText(mData_[i][1]);
+                        tv_VacTotal.setText(mData_[i][2]);
+
+                        int vac_discount = Integer.parseInt(mData_[i][2]) - Integer.parseInt(mData_[i][3]);
+                        total_amount_with_discount += vac_discount;
+                        tv_GMDiscount.setText(Integer.toString(vac_discount));
+
+                        Log.d("000147", " DISCOUNT Vac !!!!!!!!!: " + vac_discount);
+
+
+                        total_quantity += Integer.parseInt(mData_[i][1]);
+                        total_amount_without_discount += Integer.parseInt(mData_[i][2]);
+
+
+                        total_final_received_amount += Integer.parseInt(mData_[i][3]);
+
+                    }
+
+                    else {
                         Log.d("000147", "ELSEEE: ");
                     }
                 }
