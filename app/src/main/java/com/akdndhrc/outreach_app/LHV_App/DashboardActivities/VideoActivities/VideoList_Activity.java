@@ -601,7 +601,7 @@ public class VideoList_Activity extends AppCompatActivity {
                     jobj.put("AddedBy", "" + login_useruid);
 
 
-                    String ans1 = "insert into VIDEOS (video_name, record_data, data,added_by, is_synced,added_on,is_disable)" +
+                    String ans1 = "insert into VIDEOS (video_name, record_date,metadata,added_by, is_synced,added_on,is_disable)" +
                             "values" +
                             "(" +
                             "'" + videoLink + "'," +

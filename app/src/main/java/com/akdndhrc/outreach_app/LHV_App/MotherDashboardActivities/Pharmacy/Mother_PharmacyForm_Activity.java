@@ -14,22 +14,27 @@ import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckedTextView;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 
+import com.akdndhrc.outreach_app.CustomClass.MedicineItem;
+import com.akdndhrc.outreach_app.CustomClass.MedicineSelectionDialog;
 import com.akdndhrc.outreach_app.DatabaseFiles.Lister;
 import com.akdndhrc.outreach_app.DefaultExceptionHandler;
-import com.akdndhrc.outreach_app.LHV_App.ChildDashboardActivities.Pharmacy.Child_PharmacyRecordList_Activity;
 import com.akdndhrc.outreach_app.LHV_App.HomePage_Activity;
 import com.akdndhrc.outreach_app.R;
 import com.google.android.material.snackbar.Snackbar;
@@ -40,16 +45,18 @@ import org.json.JSONObject;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashSet;
+import java.util.List;
 
 
-public class Mother_PharmacyForm_Activity extends Activity {
+public class Mother_PharmacyForm_Activity extends Activity implements MedicineSelectionDialog.MedicineSelectionListener {
 
     Context ctx = Mother_PharmacyForm_Activity.this;
 
 
     Button btn_submit;
 
-    EditText etMedicinePrice, etSelectMedicine, etSelectDate;
+    EditText etTotalPrice, etSelectMedicine, etSelectDate;
 
     ImageView iv_home;
 
@@ -69,7 +76,12 @@ public class Mother_PharmacyForm_Activity extends Activity {
     String medicine_name, medicine_rate, medicine_code;
 
     Lister ls;
+
     ProgressDialog progressdialog;
+
+    private List<MedicineItem> medicineList;
+    private ArrayList<MedicineItem> selectedMedicines = new ArrayList<>();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,11 +114,17 @@ public class Mother_PharmacyForm_Activity extends Activity {
 
 
         etSelectDate = findViewById(R.id.etSelectDate);
-        etMedicinePrice = findViewById(R.id.etMedicinePrice);
+        etTotalPrice = findViewById(R.id.etMedicinePrice);
         etSelectMedicine = findViewById(R.id.etSelectMedicine);
 
         //Button
         btn_submit = findViewById(R.id.btn_submit);
+
+        medicineList = new ArrayList<>();
+
+        fetchDataFromDatabase();
+
+        etSelectMedicine.setOnClickListener(view -> openMedicineSelectionDialog());
 
         iv_home.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -125,12 +143,12 @@ public class Mother_PharmacyForm_Activity extends Activity {
             }
         });
 
-        etSelectMedicine.setOnClickListener(new View.OnClickListener() {
+     /*   etSelectMedicine.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
 
-                 progressdialog = new ProgressDialog(Mother_PharmacyForm_Activity.this);
+                progressdialog = new ProgressDialog(Child_PharmacyForm_Activity.this);
                 progressdialog.setMessage("Please Wait....");
                 progressdialog.show();
 
@@ -144,10 +162,8 @@ public class Mother_PharmacyForm_Activity extends Activity {
                     }
 
                 }, 1500);
-
-
             }
-        });
+        });*/
 
         btn_submit.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -181,7 +197,7 @@ public class Mother_PharmacyForm_Activity extends Activity {
 
                     JSONObject jobj = new JSONObject();
 
-                    StringBuilder medicineCode = new StringBuilder();
+                   /* StringBuilder medicineCode = new StringBuilder();
                     StringBuilder price = new StringBuilder();
                     StringBuilder expiryDate = new StringBuilder();
                     StringBuilder batchNumber = new StringBuilder();
@@ -223,18 +239,49 @@ public class Mother_PharmacyForm_Activity extends Activity {
                     }
                     if (unit.length() > 0) {
                         unit.setLength(unit.length() - 2);  // Remove the last ", "
+                    }*/
+
+                    StringBuilder uid = new StringBuilder();
+                    StringBuilder itemCode = new StringBuilder();
+                    StringBuilder itemName = new StringBuilder();
+                    StringBuilder price = new StringBuilder();
+                    StringBuilder expiryDate = new StringBuilder();
+                    StringBuilder batchNumber = new StringBuilder();
+                    StringBuilder itemUnit = new StringBuilder();
+                    StringBuilder quantity = new StringBuilder();
+
+                    for (MedicineItem item : selectedMedicines) {
+
+                        uid.append(item.getUid()).append(", ");  // item_code
+                        itemCode.append(item.getItemCode()).append(", ");  // item_code
+                        itemName.append(item.getItemName()).append(", ");  // item_code
+                        price.append(item.getPrice()).append(", ");  // item_code
+                        expiryDate.append(item.getExpiryDate()).append(", ");  // item_code
+                        batchNumber.append(item.getBatchNumber()).append(", ");  // item_code
+                        itemUnit.append(item.getItemUnit()).append(", ");  // item_code
+                        quantity.append(item.getQuantity()).append(", ");  // item_code
                     }
+                   /* Log.d("000123", "UID: " + uid);
+                    Log.d("000123", "ItemCode: " + itemCode);
+                    Log.d("000123", "ItemName: " + itemName);
+                    Log.d("000123", "Price: " + price);
+                    Log.d("000123", "ExpiryDate: " + expiryDate);
+                    Log.d("000123", "BatchNumber: " + batchNumber);*/
+
+
                     try {
                         jobj.put("lat", "0.0");
                         jobj.put("lng", "0.0");
-                        jobj.put("MedicineUID", arrayList_PreviewMedicine.toString());
-                        jobj.put("MedicineName", etSelectMedicine.getText().toString());
-                        jobj.put("MedicineCode", medicineCode.toString());  // Appended item_codes
+                        jobj.put("MedicineUID", uid.toString());
+                        jobj.put("MedicineCode", itemCode.toString());  // Appended item_codes
+                        jobj.put("MedicineName", itemName.toString());
                         jobj.put("MedicinePrice", price.toString());  // Appended prices
-                        jobj.put("MedicineBatchNumber", batchNumber.toString());  // Appended batch numbers
                         jobj.put("MedicineExpiryDate", expiryDate.toString());  // Appended expiry dates
-                        jobj.put("MedicineUnit", unit.toString());  // Appended units
-                        jobj.put("TotalPrice", etMedicinePrice.getText().toString());
+                        jobj.put("MedicineBatchNumber", batchNumber.toString());  // Appended batch numbers
+                        jobj.put("MedicineUnit", itemUnit.toString());  // Appended units
+                        jobj.put("MedicineQuantity", quantity.toString());  // Appended getQuantity
+                        jobj.put("NameWithQuantity", etSelectMedicine.getText().toString());
+                        jobj.put("TotalPrice", etTotalPrice.getText().toString().split(" ")[1]);
                         jobj.put("SelectedDate", etSelectDate.getText().toString());
                         jobj.put("AddedOn", added_on);
                         jobj.put("Datetime", datetime);
@@ -243,17 +290,16 @@ public class Mother_PharmacyForm_Activity extends Activity {
                         e.printStackTrace();
                     }
 
-                   /// Log.d("Generated JSON", jobj.toString());
+                    Log.d("Generated JSON", jobj.toString());
 
 
-                    String ans1 = "insert into PHARMACY (member_uid, member_uid, medicine_name, medicine_code, medicine_price,metadata, record_date, added_on,is_synced,added_by,is_disable)" +
+                    String ans1 = "insert into PHARMACY (member_uid, medicine_name, medicine_code, medicine_price,metadata, record_date, added_on,is_synced,added_by,is_disable)" +
                             "values" +
                             "(" +
                             "'" + mother_uid + "'," +
-                            "'" + arrayList_PreviewMedicine.toString() + "'," +
-                            "'" + etSelectMedicine.getText().toString() + "'," +
-                            "'" + arrayList_Rates.toString().split("@")[1] + "'," +
-                            "'" + etMedicinePrice.getText().toString() + "'," +
+                            "'" + itemName.toString() + "'," +
+                            "'" + itemCode.toString() + "'," +
+                            "'" + etTotalPrice.getText().toString().split(" ")[1] + "'," +
                             "'" + jobj + "'," +
                             "'" + TodayDate + "'," +
                             "'" + added_on + "'," +
@@ -264,7 +310,7 @@ public class Mother_PharmacyForm_Activity extends Activity {
 
                     Boolean res = ls.executeNonQuery(ans1);
                     Log.d("000666", "Query: " + ans1);
-                     //Log.d("000666", "Data: " + res.toString());
+                    Log.d("000666", "Data: " + res.toString());
 
 
                     if (res.toString().equalsIgnoreCase("true")) {
@@ -329,6 +375,69 @@ public class Mother_PharmacyForm_Activity extends Activity {
         });
     }
 
+    private void openMedicineSelectionDialog() {
+        MedicineSelectionDialog dialog = new MedicineSelectionDialog(this, medicineList, selectedMedicines, selectedItems -> {
+            selectedMedicines.clear();
+            selectedMedicines.addAll(selectedItems);
+
+            // Display selected medicines
+            StringBuilder selectedText = new StringBuilder();
+            for (MedicineItem item : selectedMedicines) {
+                selectedText.append(item.getItemName()).append(" (Qty: ").append(item.getQuantity()).append("),\n");
+            }
+            if (selectedText.length() > 2) {
+                selectedText.setLength(selectedText.length() - 2); // Remove last comma
+            }
+
+            etSelectMedicine.setText(selectedText.toString());
+        }, etTotalPrice);
+
+        dialog.show();
+    }
+
+
+    private void fetchDataFromDatabase() {
+        Lister ls = new Lister(this);
+        ls.createAndOpenDB();
+
+        String[][] mData_service = ls.executeReader(
+                "SELECT item_name, uid, price, expiry_date , batch_number, item_code, item_unit FROM CSHOP_ITEM WHERE active = '1' ORDER BY item_name ASC"
+        );
+
+        for (String[] row : mData_service) {
+            String itemName = row[0];
+            String uid = row[1];
+            double price = 0.0;
+            String expiryDate = row[3];
+            String batchNumber = row[4];
+            String itemCode = row[5];
+            String itemUnit = row[6];
+
+            if (row[2] != null && !row[2].trim().isEmpty()) {
+                try {
+                    price = Double.parseDouble(row[2].trim());
+                } catch (NumberFormatException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if(batchNumber == null || batchNumber.isEmpty()) {
+                batchNumber = "N/A";
+            }
+
+            if(expiryDate == null || expiryDate.isEmpty()) {
+                expiryDate = "N/A";
+            }
+
+            medicineList.add(new MedicineItem(uid, itemName, price, expiryDate, batchNumber, itemCode,itemUnit));
+        }
+    }
+
+    @Override
+    public void onMedicinesSelected(ArrayList<MedicineItem> selectedMedicines) {
+        Toast.makeText(this, "Selected Medicines: " + selectedMedicines.size(), Toast.LENGTH_SHORT).show();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -356,24 +465,24 @@ public class Mother_PharmacyForm_Activity extends Activity {
                         String selected_month, selected_day, selected_year = "null";
                         if (monthOfYear <= 8) {
 
-                             selected_month = "0" + String.valueOf(monthOfYear + 1);
+                            selected_month = "0" + String.valueOf(monthOfYear + 1);
 
                             Log.d("000987", "IF Selected Month: " + selected_month);
 
                         } else {
-                             selected_month = String.valueOf(monthOfYear + 1);
+                            selected_month = String.valueOf(monthOfYear + 1);
                             Log.d("000987", "ELSE Selected Month: " + selected_month);
                         }
                         if (dayOfMonth <= 9) {
 
-                             selected_day = "0" + String.valueOf(dayOfMonth);
+                            selected_day = "0" + String.valueOf(dayOfMonth);
                             Log.d("000987", "IF Selected Day: " + selected_day);
 
                         } else {
-                             selected_day = String.valueOf(dayOfMonth);
+                            selected_day = String.valueOf(dayOfMonth);
                             Log.d("000987", "ELSE Selected Day: " + selected_day);
                         }
-                         selected_year = String.valueOf(year);
+                        selected_year = String.valueOf(year);
                         Log.d("000987", "Selected Year: " + selected_year);
 
                         etSelectDate.setText(selected_year + "-" + selected_month + "-" + selected_day);
@@ -391,121 +500,136 @@ public class Mother_PharmacyForm_Activity extends Activity {
         final AlertDialog alertD = new AlertDialog.Builder(this).create();
         alertD.getWindow().requestFeature(Window.FEATURE_NO_TITLE);
         alertD.setView(view);
-
         alertD.setCanceledOnTouchOutside(false);
         alertD.setCancelable(false);
         alertD.show();
 
-        arrayList_SelectedMedicine.clear();  // Clear previous selections
+        arrayList_SelectedMedicine.clear();
         amount = 0;
 
-        // ListView Setup
-        ListView lv = (ListView) view.findViewById(R.id.lv);
+        ListView lv = view.findViewById(R.id.lv);
         lv.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
 
-        // TextViews for Done/Cancel buttons
-        final TextView tvDone = (TextView) view.findViewById(R.id.tvDone);
-        final TextView tvCancel = (TextView) view.findViewById(R.id.tvCancel);
-        TextView tvRecord = (TextView) view.findViewById(R.id.tvRecord);
+        SearchView searchView = view.findViewById(R.id.searchView);
+        TextView tvDone = view.findViewById(R.id.tvDone);
+        TextView tvCancel = view.findViewById(R.id.tvCancel);
 
-        adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_multiple_choice, arrayList_SelectedMedicine);
+        HashSet<String> selectedUIDs = new HashSet<>(arrayList_PreviewMedicine);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_multiple_choice, arrayList_SelectedMedicine) {
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                CheckedTextView checkedTextView = (CheckedTextView) view;
+
+                String itemName = getItem(position);
+                String uid = getUIDFromItemName(itemName);
+
+                checkedTextView.setChecked(selectedUIDs.contains(uid));
+                return view;
+            }
+        };
+
         lv.setAdapter(adapter);
 
         try {
-            // Query to get medicine names, UID, and price
-            final String[][] mData_service = ls.executeReader("SELECT item_name, MIN(uid) AS uid, MIN(price) AS price FROM CSHOP_ITEM WHERE active = '1' GROUP BY item_name ORDER BY item_name ASC");
+            final String[][] mData_service = ls.executeReader("SELECT item_name, uid, price FROM CSHOP_ITEM WHERE active = '1' ORDER BY item_name ASC");
 
-            // Populate the ListView with item names only
-            for (int i = 0; i < mData_service.length; i++) {
-                arrayList_SelectedMedicine.add(mData_service[i][0]);  // Only add item name to the list
+            for (String[] medicine : mData_service) {
+                arrayList_SelectedMedicine.add(medicine[0]);
             }
 
             adapter.notifyDataSetChanged();
-            progressdialog.dismiss();
 
-            // Pre-select items based on previous selection (UID)
             for (int i = 0; i < lv.getCount(); i++) {
                 String itemName = (String) lv.getItemAtPosition(i);
-                String uid = getUIDFromItemName(itemName); // Get the UID for this item
-                if (arrayList_PreviewMedicine.contains(uid)) {
-                    lv.setItemChecked(i, true); // Pre-select item if UID is in the selection list
+                String uid = getUIDFromItemName(itemName);
+                if (selectedUIDs.contains(uid)) {
+                    lv.setItemChecked(i, true);
                 }
             }
-
         } catch (Exception ex) {
-            Log.d("000333", "Exception :  " + ex.getMessage());
+            Log.d("000333", "Exception: " + ex.getMessage());
         }
 
-        // Handle item click (selection or deselection)
-        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                String selectedItem = (String) lv.getItemAtPosition(position); // Get the item name
-                String selectedUID = getUIDFromItemName(selectedItem); // Fetch UID using the name
-                //String price = getPriceFromUID(selectedUID); // Get the price for the selected UID
-                String[] details = getDetailsFromUID(selectedUID);
-                String price = details[0];  // Price
-                String expiry = details[1];  // Expiry
-                String batch = details[2];  // Batch
-                String  code = details[3];  // Batch
-                String  unit  = details[4];  // Batch
-
-                // If UID is already selected, remove it from the list
-                if (arrayList_PreviewMedicine.contains(selectedUID)) {
-                    arrayList_PreviewMedicine.remove(selectedUID);
-                    arrayList_Rates.remove(selectedUID + "@" + price+ "@" + expiry+ "@" + batch+ "@" + code+ "@" + unit);
-                } else {
-                    // If not selected, add the UID to the list
-                    arrayList_PreviewMedicine.add(selectedUID);
-                    arrayList_Rates.add(selectedUID + "@" + price+ "@" + expiry+ "@" + batch+ "@" + code+ "@" + unit);
-                }
-
-                Log.d("000696", "Selected Items: " + arrayList_PreviewMedicine);
-                Log.d("000696", "Selected Rates: " + arrayList_Rates);
+        // Handle SearchView filtering
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                return false;
             }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                adapter.getFilter().filter(newText, count -> {
+                    for (int i = 0; i < lv.getCount(); i++) {
+                        String itemName = (String) lv.getItemAtPosition(i);
+                        String uid = getUIDFromItemName(itemName);
+                        lv.setItemChecked(i, selectedUIDs.contains(uid));
+                    }
+                });
+                return true;
+            }
+        });
+
+        // Handle item selection
+        lv.setOnItemClickListener((parent, view1, position, id) -> {
+            String selectedItem = (String) lv.getItemAtPosition(position);
+            String selectedUID = getUIDFromItemName(selectedItem);
+            String[] details = getDetailsFromUID(selectedUID);
+
+            String price = details[0];
+            String expiry = details[1];
+            String batch = details[2];
+            String code = details[3];
+            String unit = details[4];
+
+            if (selectedUIDs.contains(selectedUID)) {
+                selectedUIDs.remove(selectedUID);
+                arrayList_PreviewMedicine.remove(selectedUID);
+                arrayList_Rates.remove(selectedUID + "@" + price + "@" + expiry + "@" + batch + "@" + code + "@" + unit);
+            } else {
+                selectedUIDs.add(selectedUID);
+                arrayList_PreviewMedicine.add(selectedUID);
+                arrayList_Rates.add(selectedUID + "@" + price + "@" + expiry + "@" + batch + "@" + code + "@" + unit);
+            }
+
+            Log.d("000696", "Selected Items: " + arrayList_PreviewMedicine);
+            Log.d("000696", "Selected Rates: " + arrayList_Rates);
         });
 
         // Handle Done button click
-        tvDone.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                StringBuilder selItems = new StringBuilder();
-                amount = 0;
+        tvDone.setOnClickListener(v -> {
+            StringBuilder selItems = new StringBuilder();
+            amount = 0;
 
-                // Concatenate selected items and calculate the total price
-                for (String uid : arrayList_PreviewMedicine) {
-                    String name = getItemNameFromUID(uid); // Get the name from UID
-                    if (selItems.length() > 0) {
-                        selItems.append("\n");
-                    }
-                    selItems.append("* ").append(name);
+            for (String uid : selectedUIDs) {
+                String name = getItemNameFromUID(uid);
+                if (selItems.length() > 0) {
+                    selItems.append("\n");
                 }
-
-                etSelectMedicine.setText(selItems.toString());
-
-                // Calculate the total amount
-                for (String rate : arrayList_Rates) {
-                    String[] parts = rate.split("@");
-                    try {
-                        double itemPrice = Double.parseDouble(parts[1]); // Parse price as double
-                        amount += itemPrice; // Add to total amount
-                    } catch (NumberFormatException e) {
-                        Log.d("000333", "Error parsing price: " + e.getMessage());
-                    }
-                }
-
-                // Display the total price
-                etMedicinePrice.setText(String.valueOf(amount));
-                alertD.dismiss();
+                selItems.append("* ").append(name);
             }
+
+            etSelectMedicine.setText(selItems.toString());
+
+            for (String rate : arrayList_Rates) {
+                String[] parts = rate.split("@");
+                try {
+                    double itemPrice = Double.parseDouble(parts[1]);
+                    amount += itemPrice;
+                } catch (NumberFormatException e) {
+                    Log.d("000333", "Error parsing price: " + e.getMessage());
+                }
+            }
+
+            etTotalPrice.setText(String.valueOf(amount));
+            alertD.dismiss();
         });
 
         // Handle Cancel button click
-        tvCancel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                alertD.dismiss();
-            }
-        });
+        tvCancel.setOnClickListener(v -> alertD.dismiss());
     }
 
     // Helper method to get UID from item name
@@ -586,10 +710,6 @@ public class Mother_PharmacyForm_Activity extends Activity {
     }
 
 
-
-
-
-
     @Override
     public void onBackPressed() {
 
@@ -597,3 +717,4 @@ public class Mother_PharmacyForm_Activity extends Activity {
         super.onBackPressed();
     }
 }
+

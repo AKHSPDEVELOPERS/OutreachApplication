@@ -54,7 +54,7 @@ public class Child_PharmacyFormView_Activity extends AppCompatActivity {
 
     EditText etMedicinePrice, etSelectMedicine, etSelectDate;
 
-    ImageView iv_home;
+    ImageView iv_home,iv_receipt;
 
     String child_uid, TodayDate, login_useruid,added_on;
 
@@ -102,7 +102,7 @@ public class Child_PharmacyFormView_Activity extends AppCompatActivity {
 
         //ImageView
         iv_home = findViewById(R.id.iv_home);
-        rl_receipt = findViewById(R.id.rl_receipt);
+        iv_receipt = findViewById(R.id.iv_receipt);
 
 
         etSelectDate = findViewById(R.id.etSelectDate);
@@ -113,7 +113,7 @@ public class Child_PharmacyFormView_Activity extends AppCompatActivity {
         btn_submit = findViewById(R.id.btn_submit);
         btn_submit.setVisibility(View.GONE);
 
-        rl_receipt.setOnClickListener(
+        iv_receipt.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -154,7 +154,7 @@ public class Child_PharmacyFormView_Activity extends AppCompatActivity {
                     etSelectMedicine.getText().toString() +
 
                     "\n-----------------------------------------------\n" +
-                    "Total Amount:                          Rs. " + jsonObject.getString("TotalPrice") + "\n" +
+                    "Total Amount:                      Rs. " + jsonObject.getString("TotalPrice") + "\n" +
 
                     "-----------------------------------------------\n\n" +
                     "                    Thank You\n\n\n\n";
@@ -239,14 +239,11 @@ public class Child_PharmacyFormView_Activity extends AppCompatActivity {
             etSelectMedicine.setEnabled(false);
             etSelectMedicine.setTextColor(ctx.getResources().getColor(R.color.grey_color));
 
-
-
-
             jsonObject = new JSONObject(mData[0][0]);
 
             etSelectDate.setText(jsonObject.getString("SelectedDate"));
-            etSelectMedicine.setText(jsonObject.getString("MedicineName"));
-            etMedicinePrice.setText(jsonObject.getString("TotalPrice"));
+            etSelectMedicine.setText(jsonObject.getString("NameWithQuantity"));
+            etMedicinePrice.setText("Rs " + jsonObject.getString("TotalPrice"));
 
 
 

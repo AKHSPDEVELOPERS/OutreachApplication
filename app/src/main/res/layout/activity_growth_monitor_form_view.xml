@@ -2,9 +2,9 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/child_growth_monitor"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".LHV_App.ChildDashboardActivities.GrowthMonitoring.Child_GrowthMonitorForm_Activity">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -61,6 +61,16 @@
 
             </RelativeLayout>
 
+            <ImageView
+                android:id="@+id/iv_receipt"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_receipt_black_24dp" />
+
             <RelativeLayout
 
                 android:id="@+id/rl_home"
@@ -116,7 +126,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:fontFamily="@font/fontfamily"
-                        android:text="Weight in KG's"
+                        android:text="Weight in KG's*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -145,7 +155,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
                         android:fontFamily="@font/fontfamily"
-                        android:text="Height in  CM's"
+                        android:text="Height in  CM's*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -171,7 +181,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
                         android:fontFamily="@font/fontfamily"
-                        android:text="Exclusive Breast Feeding"
+                        android:text="Exclusive Breast Feeding*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -184,23 +194,62 @@
                         android:padding="@dimen/_10sdp"
                         android:spinnerMode="dialog" />
 
+                    <TextView
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/fontfamily"
+                        android:text="Stunted Status*"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <Spinner
+                        android:id="@+id/spStunted"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp"
+                        android:spinnerMode="dialog" />
+
+
+                    <TextView
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/fontfamily"
+                        android:text="Nutritional Status*"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <Spinner
+                        android:id="@+id/spNutritional"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp"
+                        android:spinnerMode="dialog" />
+
                 </LinearLayout>
 
                 <Button
                     android:id="@+id/btn_submit"
-                    android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerInParent="true"
                     android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/_30sdp"
                     android:background="@drawable/login_button_shape_layout"
                     android:fontFamily="@font/poppins_medium"
                     android:text="Submit"
-                    android:layout_centerInParent="true"
-                    android:layout_marginBottom="@dimen/_30sdp"
-                    android:layout_alignParentBottom="true"
                     android:textAllCaps="false"
                     android:textColor="@color/color_white"
-                    android:textSize="@dimen/_14sdp" />
+                    android:textSize="@dimen/_14sdp"
+                    android:visibility="gone" />
 
             </RelativeLayout>
 

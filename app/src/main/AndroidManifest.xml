@@ -248,7 +248,7 @@
             android:name=".LHV_App.DashboardActivities.VideoActivities.VideoPlay_Activity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:theme="@style/fullscreen_theme" /> <!-- Search Activity -->
         <activity
             android:name=".LHV_App.DashboardActivities.SearchActivities.Search_Activity"
@@ -310,6 +310,12 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />
         <activity
+            android:name=".LHV_App.ChildDashboardActivities.GrowthMonitoring.Child_GMService_Activity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
             android:name=".LHV_App.ChildDashboardActivities.GrowthMonitoring.Child_GrowthMonitorRecordList_Activity"
             android:exported="false"
             android:launchMode="singleTask"
@@ -329,6 +335,12 @@
             android:windowSoftInputMode="stateHidden" />
         <activity
             android:name=".LHV_App.ChildDashboardActivities.Vaccination.Child_VaccinationRecordList_Activity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".LHV_App.ChildDashboardActivities.Vaccination.Child_VaccinationService_Activity"
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
@@ -372,6 +384,12 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden" />
         <activity
+            android:name=".LHV_App.MotherDashboardActivities.GrowthMonitoring.Mother_GMService_Activity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
             android:name=".LHV_App.MotherDashboardActivities.GrowthMonitoring.Mother_GrowthMonitorForm_Activity"
             android:exported="false"
             android:launchMode="singleTask"
@@ -385,6 +403,13 @@
             android:windowSoftInputMode="stateHidden" />
         <activity
             android:name=".LHV_App.MotherDashboardActivities.Vaccination.Mother_VaccinationRecordList_Activity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+
+        <activity
+            android:name=".LHV_App.MotherDashboardActivities.Vaccination.Mother_VaccinationService_Activity"
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"

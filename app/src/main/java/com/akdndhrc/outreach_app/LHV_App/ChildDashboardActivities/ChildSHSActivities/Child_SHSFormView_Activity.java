@@ -570,7 +570,6 @@ public class Child_SHSFormView_Activity extends AppCompatActivity {
         });
     }
 
-
     public void generateReceipt() {
         try {
             // Get current date and time

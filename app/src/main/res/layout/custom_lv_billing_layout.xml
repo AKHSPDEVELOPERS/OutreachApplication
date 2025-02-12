@@ -24,7 +24,7 @@
             android:lineSpacingExtra="@dimen/_10sdp"
             android:text="Type"
             android:drawableEnd="@drawable/ic_print_black_24dp"
-            android:drawableTint="@color/uvv_black"
+            android:drawableTint="@color/dark_blue_color"
             android:textColor="@color/dark_blue_color"
             android:textSize="@dimen/_14sdp"
             android:textStyle="bold" />

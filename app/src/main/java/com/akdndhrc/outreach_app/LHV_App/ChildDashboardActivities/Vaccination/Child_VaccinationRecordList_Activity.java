@@ -108,7 +108,7 @@ public class Child_VaccinationRecordList_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(ctx, Child_VaccinationForm_Activity.class);
+                Intent intent = new Intent(ctx, Child_VaccinationService_Activity.class);
                 intent.putExtra("u_id", child_uid);
                 startActivity(intent);
             }
@@ -121,6 +121,7 @@ public class Child_VaccinationRecordList_Activity extends AppCompatActivity {
                 Intent newIntent = new Intent(ctx, Child_VaccinationFormView_Activity.class);
                 newIntent.putExtra("u_id", child_uid);
                 newIntent.putExtra("added_on", mData[position][1]);
+                newIntent.putExtra("bill_id", mData[position][4]);
                 startActivity(newIntent);
 
                 //Log.d("000777", "record_date" + mData[position][0]);
@@ -141,7 +142,7 @@ public class Child_VaccinationRecordList_Activity extends AppCompatActivity {
             Lister ls = new Lister(Child_VaccinationRecordList_Activity.this);
             ls.createAndOpenDB();
 
-            mData = ls.executeReader("Select record_date,added_on,vaccine_name,administered_date from VACCINATION where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
+            mData = ls.executeReader("Select record_date,added_on,vaccine_name,administered_date, bill_id from VACCINATION where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
 
             HashMap<String, String> map;
             for (int i = 0; i < mData.length; i++) {

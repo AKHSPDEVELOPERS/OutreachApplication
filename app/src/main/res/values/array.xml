@@ -32,6 +32,14 @@
         <item>Normal</item>
     </string-array>
 
+    <string-array name="array_nutritional">
+        <item>Normal</item>
+        <item>Underweight</item>
+        <item>SAM</item>
+        <item>MAM</item>
+        <item>Growth Faltering</item>
+    </string-array>
+
 
     <string-array name="array_blood_glucose">
         <item>Fasting</item>

@@ -385,7 +385,7 @@ public class Utils {
 
             ls = new Lister(ctx);
             ls.createAndOpenDB();
-            String[][] mData = ls.executeReader("select vaccine from MR_VACCINE order by vaccine");
+            String[][] mData = ls.executeReader("select vaccine from MR_VACCINE where active = 1 order by vaccine");
 
             List a = new ArrayList();
             for (int i = 0; i < mData.length; i++) {

@@ -412,8 +412,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
             Log.d("000333", "SHS Err: " + e.getMessage());
         }
     }
-
-
     private void print_receipt() {
         final Dialog alertDialog = new Dialog(ctx);
         LayoutInflater layout = LayoutInflater.from(ctx);
@@ -684,7 +682,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         }
     }
 
-
     private void redirectToPlayStore(String packageName) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW);
@@ -720,8 +717,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
         content += String.format("%" + String.valueOf(spaces) + "s", priceF);
         return content;
-
-
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
@@ -790,7 +785,6 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
         }
 
     }
-
 
     private void spinner_data() {
 
@@ -1252,7 +1246,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+
         android.app.AlertDialog.Builder dialogBuilder = new android.app.AlertDialog.Builder(ctx);
         dialogBuilder.setIcon(ctx.getResources().getDrawable(R.drawable.ic_exit_to_app_black_24dp));
         dialogBuilder.setMessage("Are you sure you want to delete this service?");
@@ -1304,7 +1298,7 @@ public class Child_SHSForm_Activity extends AppCompatActivity {
                         }, 1200);
                     } else {
                         alertDialog.dismiss();
-                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_opd), "Something wrong", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_shs), "Something wrong", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));

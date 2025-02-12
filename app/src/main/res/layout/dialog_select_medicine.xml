@@ -10,30 +10,31 @@
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         android:layout_centerInParent="true"
-    android:indeterminate="true" />
+        android:indeterminate="true"
+        android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/tvChoose"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/fontfamily"
-        android:text="Select Multiple Medicines"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/_5sdp"
-        android:textColor="@color/dark_blue_color"
-        android:textSize="@dimen/_14sdp"
-        android:padding="@dimen/_5sdp"
-        android:textStyle="bold"
-        />
+
+
+        <SearchView
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:queryHint="Search"
+
+            android:hint="Search Medicines"
+            android:inputType="textCapWords"
+            android:searchIcon="@drawable/search"
+            />
+
 
     <ListView
         android:id="@+id/lv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/tvCancel"
-        android:layout_below="@+id/tvChoose"
+        android:layout_below="@+id/searchView"
         android:layout_marginTop="@dimen/_10sdp"
         android:layout_marginBottom="@dimen/_5sdp"
         android:dividerHeight="1dp"
@@ -67,8 +68,7 @@
         android:text="Cancel"
         android:textColor="@color/grey_color"
         android:textSize="@dimen/_13sdp"
-        android:textStyle="bold"
-         />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvRecord"
@@ -82,32 +82,32 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
-<!--    <LinearLayout-->
-<!--        android:layout_margin="@dimen/_5sdp"-->
-<!--        android:layout_alignParentBottom="true"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:orientation="horizontal"-->
-<!--        android:weightSum="2">-->
+    <!--    <LinearLayout-->
+    <!--        android:layout_margin="@dimen/_5sdp"-->
+    <!--        android:layout_alignParentBottom="true"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:orientation="horizontal"-->
+    <!--        android:weightSum="2">-->
 
-<!--        <Button-->
-<!--            android:layout_weight="1"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Cancel"-->
-<!--            android:layout_marginRight="@dimen/_5sdp"-->
-<!--            android:textColor="@color/color_white"-->
-<!--            android:background="@color/pink_color" />-->
+    <!--        <Button-->
+    <!--            android:layout_weight="1"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:text="Cancel"-->
+    <!--            android:layout_marginRight="@dimen/_5sdp"-->
+    <!--            android:textColor="@color/color_white"-->
+    <!--            android:background="@color/pink_color" />-->
 
-<!--        <Button-->
-<!--            android:layout_weight="1"-->
-<!--            android:text="Done"-->
-<!--            android:layout_marginLeft="@dimen/_5sdp"-->
-<!--            android:textColor="@color/color_white"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:background="@color/pink_color" />-->
+    <!--        <Button-->
+    <!--            android:layout_weight="1"-->
+    <!--            android:text="Done"-->
+    <!--            android:layout_marginLeft="@dimen/_5sdp"-->
+    <!--            android:textColor="@color/color_white"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:background="@color/pink_color" />-->
 
-<!--    </LinearLayout>-->
+    <!--    </LinearLayout>-->
 
 </RelativeLayout>

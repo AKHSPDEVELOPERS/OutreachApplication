@@ -1148,7 +1148,6 @@ public class Mother_AHSForm_Activity extends AppCompatActivity {
     @Override
     public void onBackPressed() {
 
-        super.onBackPressed();
         AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(ctx);
         dialogBuilder.setIcon(ctx.getResources().getDrawable(R.drawable.ic_exit_to_app_black_24dp));
         dialogBuilder.setMessage("Are you sure you want to delete this service?");

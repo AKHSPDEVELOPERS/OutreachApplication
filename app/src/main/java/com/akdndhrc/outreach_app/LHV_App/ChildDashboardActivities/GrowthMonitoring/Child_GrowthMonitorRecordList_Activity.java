@@ -108,7 +108,7 @@ public class Child_GrowthMonitorRecordList_Activity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(ctx, Child_GrowthMonitorForm_Activity.class);
+                Intent intent = new Intent(ctx, Child_GMService_Activity.class);
                 intent.putExtra("u_id", child_uid);
                 startActivity(intent);
             }
@@ -118,13 +118,15 @@ public class Child_GrowthMonitorRecordList_Activity extends AppCompatActivity {
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Intent newIntent = new Intent(ctx, Child_GrowthMonitorFormView_Activity.class);
+               Intent newIntent = new Intent(ctx, Child_GrowthMonitorFormView_Activity.class);
                 newIntent.putExtra("u_id", child_uid);
                 newIntent.putExtra("added_on", mData[position][1]);
+                newIntent.putExtra("bill_id", mData[position][2]);
                 startActivity(newIntent);
 
                 Log.d("000777", "record_date" + mData[position][0]);
                 Log.d("000777", "added_on" + mData[position][1]);
+                Log.d("000777", "billID" + mData[position][2]);
 
             }
         });
@@ -141,7 +143,7 @@ public class Child_GrowthMonitorRecordList_Activity extends AppCompatActivity {
             Lister ls = new Lister(Child_GrowthMonitorRecordList_Activity.this);
             ls.createAndOpenDB();
 
-            mData = ls.executeReader("Select record_date,added_on from GROWTH_MONITORING where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
+            mData = ls.executeReader("Select record_date,added_on,bill_id from GROWTH_MONITORING where member_uid = '" + child_uid + "' ORDER BY added_on DESC");
 
             HashMap<String, String> map;
             for (int i = 0; i < mData.length; i++) {

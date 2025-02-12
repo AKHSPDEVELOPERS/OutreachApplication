@@ -1,20 +1,30 @@
 package com.akdndhrc.outreach_app.LHV_App.MotherDashboardActivities.GrowthMonitoring;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,6 +40,7 @@ import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
 
 
 public class Mother_GrowthMonitorForm_Activity extends Activity {
@@ -37,16 +48,24 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
     Context ctx = Mother_GrowthMonitorForm_Activity.this;
 
 
-    Spinner spExBreastFeeding;
+    Spinner spExBreastFeeding, spStunted, spNutritional;
     Button btn_submit;
 
     EditText et_Weight, et_Height;
 
-    ImageView iv_home;
+    ImageView iv_home, iv_receipt;
 
-    String mother_uid, TodayDate, login_useruid;
+    String mother_uid, TodayDate, login_useruid, bill_id;
 
+    Lister ls;
 
+    String[][] mData_billing;
+
+    String selectedService, selectedRates, print_servicesNameAndRates;
+
+    JSONObject jsonObject;
+
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,7 +75,7 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
 
 
         mother_uid = getIntent().getExtras().getString("u_id");
-
+        bill_id = getIntent().getExtras().getString("bill_id");
 
         SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd");
         final Calendar c = Calendar.getInstance();
@@ -68,7 +87,7 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-
+            // Log.d("000666", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("000666", "Shared Err:" + e.getMessage());
@@ -76,6 +95,7 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
 
         //ImageView
         iv_home = findViewById(R.id.iv_home);
+        iv_receipt = findViewById(R.id.iv_receipt);
 
 
         spExBreastFeeding = findViewById(R.id.spExBreastFeeding);
@@ -84,6 +104,10 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
 
         //Button
         btn_submit = findViewById(R.id.btn_submit);
+
+
+        spStunted = findViewById(R.id.spStunted);
+        spNutritional = findViewById(R.id.spNutritional);
 
 
         spinner_data();
@@ -95,6 +119,13 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
                 newIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 newIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(newIntent);
+            }
+        });
+
+        iv_receipt.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                print_receipt();
             }
         });
 
@@ -121,10 +152,21 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
                     snackbar.show();
                     return;
                 }
+                if (spStunted.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Stunted", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
+                if (spNutritional.getSelectedItemPosition() == 0) {
+                    final Snackbar snackbar = Snackbar.make(v, "Please Select Nutritional Status", Snackbar.LENGTH_SHORT);
+                    snackbar.setDuration(2000);
+                    snackbar.show();
+                    return;
+                }
 
                 try {
-                    Lister ls = new Lister(Mother_GrowthMonitorForm_Activity.this);
-                    ls.createAndOpenDB();
+
 
                     SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                     Calendar c = Calendar.getInstance();
@@ -134,18 +176,24 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
                     JSONObject jobj = new JSONObject();
                     jobj.put("lat", "" + "0.0");
                     jobj.put("lng", "" + "0.0");
+                    jobj.put("BillId", "" + bill_id);
                     jobj.put("Weight", "" + et_Weight.getText().toString());
                     jobj.put("Height", "" + et_Height.getText().toString());
                     jobj.put("ExclusiveBreastFeeding", "" + spExBreastFeeding.getSelectedItem().toString());
                     jobj.put("ExclusiveBreastFeeding_pos", "" + String.valueOf(spExBreastFeeding.getSelectedItemPosition() - 1));
+                    jobj.put("Stunted", "" + spStunted.getSelectedItem().toString());
+                    jobj.put("Stunted_pos", "" + String.valueOf(spStunted.getSelectedItemPosition() - 1));
+                    jobj.put("Nutritional", "" + spNutritional.getSelectedItem().toString());
+                    jobj.put("Nutritional_pos", "" + String.valueOf(spNutritional.getSelectedItemPosition() - 1));
                     jobj.put("AddedOn", "" + added_on);
                     jobj.put("Datetime", "" + datetime);
                     jobj.put("AddedBy", "" + login_useruid);
 
-                    String ans1 = "insert into GROWTH_MONITORING (member_uid, weight, height, exclusive_breast_feeding, metadata, record_date, added_on,is_synced,added_by,is_disable)" +
+                    String ans1 = "insert into GROWTH_MONITORING (member_uid, bill_id, weight, height, exclusive_breast_feeding, metadata, record_date, added_on,is_synced,added_by,is_disable)" +
                             "values" +
                             "(" +
                             "'" + mother_uid + "'," +
+                            "'" + bill_id + "'," +
                             "'" + et_Weight.getText().toString() + "'," +
                             "'" + et_Height.getText().toString() + "'," +
                             "'" + String.valueOf(spExBreastFeeding.getSelectedItemPosition() - 1) + "'," +
@@ -159,7 +207,7 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
 
                     Boolean res = ls.executeNonQuery(ans1);
                     Log.d("000666", "Query: " + ans1);
-                  //  Log.d("000666", "GM Data: " + res.toString());
+                    //  Log.d("000666", "GM Data: " + res.toString());
 
 
                     if (res.toString().equalsIgnoreCase("true")) {
@@ -217,14 +265,227 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
                     //    pbProgress_card.setVisibility(View.GONE);
                     Log.d("000666", "Growth Monitoring Err: " + e.getMessage());
                     Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
-                } finally {
-
                 }
+            }
+        });
+    }
+    private void print_receipt() {
+        final Dialog alertDialog = new Dialog(ctx);
+        LayoutInflater layout = LayoutInflater.from(ctx);
+        final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
+        alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        alertDialog.setContentView(dialogView);
+        alertDialog.setCanceledOnTouchOutside(false);
+        alertDialog.setCancelable(false);
+        alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        alertDialog.show();
 
+        //Relative Layout
+        RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
+        RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
+
+        //TextView
+        TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
+        TextView tvType = dialogView.findViewById(R.id.tvType);
+        TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
+        TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
+        TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
+        TextView tvTotalDiscount = dialogView.findViewById(R.id.tvTotalDiscount);
+
+        try {
+
+
+            mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob,t0.service_rate from SERVICESPROVIDED t0 " +
+                    " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
+                    " where t0.member_uid='" + mother_uid + "' AND t0.bill_id ='" + bill_id + "'");
+            Log.d("000256", "Length: " + mData_billing.length);
+
+            jsonObject = new JSONObject(mData_billing[0][5]);
+            selectedService = "";
+            selectedRates = "";
+            print_servicesNameAndRates = "";
+
+            for (int i = 0; i < mData_billing.length; i++) {
+
+
+                if (selectedService == "") {
+                    selectedService = mData_billing[i][2];
+                    selectedRates = mData_billing[i][9];
+//                    print_servicesNameAndRates=  mData_billing[i][2]+"      "+" Rs " +mData_billing[i][9];
+
+//                    if (mData_billing[i][])
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
+
+                    Log.d("000256", "selectedService IF: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
+
+                } else {
+                    selectedService += "\n" + mData_billing[i][2];
+                    selectedRates += "\n" + mData_billing[i][9];
+//                    print_servicesNameAndRates += "\n" + mData_billing[i][2]+"                 "+" Rs. " +mData_billing[i][9];
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
+
+                    Log.d("000256", "selectedService  ELSE: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
+                }
+            }
+
+            tvBillingId.setText(mData_billing[0][0]);
+            tvType.setText(mData_billing[0][1]);
+            tvServiceName.setText(selectedService);
+            tvConductedBy.setText(jsonObject.getString("ConductedBy"));
+            tvTotalDiscount.setText(jsonObject.getString("Discount"));
+            tvTotalRate.setText(mData_billing[0][4] + " Rs");
+
+        } catch (Exception e) {
+            Log.d("000369", "Err: " + e.getMessage());
+            Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+        }
+
+        rl_Cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+            }
+        });
+
+        rl_Print.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+                generateReceipt();
             }
         });
     }
 
+    public void generateReceipt() {
+        try {
+            // Get current date and time
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
+
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
+
+            String dataToPrint = "<BAF>" +
+                    "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
+                    "               Outreach Application\n\n" +
+
+                    // Bill Details
+                    "Bill#: " + bill_id + "\n" +
+                    "MR Number: " + mData_billing[0][7] + "\n" +
+                    "Patient Name: " + mData_billing[0][6] + "\n" +
+                    "DOB: " + mData_billing[0][8] + "\n\n" +
+                    "Type: Growth Monitoring\n\n" +
+
+                    "-----------------------------------------------\n" +
+                    "Item                                  Price\n" +
+                    "-----------------------------------------------\n" +
+
+                    print_servicesNameAndRates +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Subtotal", jsonObject.getString("Rate")) + "\n" +
+                    padddString("Discount", jsonObject.getString("Discount")) + "\n" +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Total", mData_billing[0][4]) + "\n" +
+
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
+
+            // Print the receipt
+            printWithBluetoothApp(dataToPrint);
+
+        } catch (Exception e) {
+            Log.d("ReceiptError", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
+    }
     private void spinner_data() {
 
 
@@ -243,7 +504,6 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
             spExBreastFeeding.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-
                 }
 
                 @Override
@@ -255,13 +515,165 @@ public class Mother_GrowthMonitorForm_Activity extends Activity {
             Log.d("000666", "Error spReferBy:  " + e.getMessage());
         }
 
+        ///////////////////////Select SpStunted  ////////////////////////////////////
+        try {
+            final ArrayAdapter<CharSequence> adptr_referred = ArrayAdapter.createFromResource(this, R.array.array_stunted, android.R.layout.simple_spinner_item);
+            adptr_referred.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            spStunted.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            adptr_referred,
+                            R.layout.sp_title_referred,
+                            // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+                            this));
+
+
+            spStunted.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+
+                }
+            });
+        } catch (Exception e) {
+            Log.d("000333", "Error spStunted:  " + e.getMessage());
+        }
+
+
+        ///////////////////////Select SpNutritional  ////////////////////////////////////
+        try {
+            final ArrayAdapter<CharSequence> adptr_nutritional = ArrayAdapter.createFromResource(this, R.array.array_nutritional, android.R.layout.simple_spinner_item);
+            adptr_nutritional.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            spNutritional.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            adptr_nutritional,
+                            R.layout.sp_title_referred,
+                            // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+                            this));
+
+            spNutritional.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+            });
+        } catch (Exception e) {
+            Log.d("000333", "Error spNutritional:  " + e.getMessage());
+        }
     }
 
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (Integer.parseInt(android.os.Build.VERSION.SDK) > 5
+                && keyCode == KeyEvent.KEYCODE_BACK
+                && event.getRepeatCount() == 0) {
+            Log.d("CDA", "onKeyDown Called");
+            onBackPressed();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        ls = new Lister(ctx);
+        ls.createAndOpenDB();
+    }
 
     @Override
     public void onBackPressed() {
+        android.app.AlertDialog.Builder dialogBuilder = new android.app.AlertDialog.Builder(ctx);
+        dialogBuilder.setIcon(ctx.getResources().getDrawable(R.drawable.ic_exit_to_app_black_24dp));
+        dialogBuilder.setMessage("Are you sure you want to delete this service?");
+        dialogBuilder.setPositiveButton("Yes", null);
+        dialogBuilder.setNegativeButton("No", null);
 
-        finish();
-        super.onBackPressed();
+        final android.app.AlertDialog alertDialog = dialogBuilder.create();
+        alertDialog.show();
+
+        Button positiveButton = alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        // override the text color of positive button
+        positiveButton.setTextColor(getResources().getColor(R.color.dark_blue_color));
+
+        positiveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                try {
+                    String delete = "DELETE from SERVICESPROVIDED where bill_id='" + bill_id + "'";
+                    Boolean query = ls.executeNonQuery(delete);
+                    Log.d("000444", "DELETED Query: " + query);
+
+                    if (query == true) {
+                        alertDialog.dismiss();
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_growth_monitor), "Services deleted successfully", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_check_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.green_color));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+
+                        Handler handler = new Handler();
+                        handler.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                Intent intent = new Intent(ctx, Mother_GrowthMonitorRecordList_Activity.class);
+                                intent.putExtra("u_id", mother_uid);
+                                startActivity(intent);
+
+                            }
+                        }, 1200);
+                    } else {
+                        alertDialog.dismiss();
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_growth_monitor), "Something wrong", Snackbar.LENGTH_SHORT);
+                        View mySbView = snackbar.getView();
+                        mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                        mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
+                        TextView textView = mySbView.findViewById(com.google.android.material.R.id.snackbar_text);
+                        textView.setTextColor(Color.WHITE);
+                        textView.setTextSize(15);
+                        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close_black_24dp, 0);
+                        textView.setCompoundDrawablePadding(10);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            textView.setCompoundDrawableTintList(ctx.getResources().getColorStateList(R.color.dark_blue_color));
+                        }
+                        snackbar.setDuration(2000);
+                        snackbar.show();
+                    }
+                } catch (Exception e) {
+                    Log.d("000444", "DELETED Err: " + e.getMessage());
+                }
+            }
+        });
+
+        Button negativeButton = alertDialog.getButton(DialogInterface.BUTTON_NEGATIVE);
+        // override the text color of negative button
+        negativeButton.setTextColor(getResources().getColor(R.color.grey_color));
+        // provides login_dialog_shape implementation to negative button click
+        negativeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Toast.makeText(getApplicationContext(),"Work ok Cancel",Toast.LENGTH_SHORT).show();
+                alertDialog.dismiss();
+            }
+        });
     }
 }

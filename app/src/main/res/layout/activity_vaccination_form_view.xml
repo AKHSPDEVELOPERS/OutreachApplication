@@ -82,6 +82,17 @@
                     android:tint="@color/color_white" />
 
             </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/iv_receipt"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_receipt_black_24dp" />
+
         </RelativeLayout>
 
         <com.github.captain_miao.optroundcardview.OptRoundCardView

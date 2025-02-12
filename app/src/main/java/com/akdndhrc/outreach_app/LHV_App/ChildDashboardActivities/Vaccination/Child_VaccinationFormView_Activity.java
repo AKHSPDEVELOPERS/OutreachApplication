@@ -4,15 +4,19 @@ import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -20,6 +24,7 @@ import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -35,14 +40,17 @@ import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONObject;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class Child_VaccinationFormView_Activity extends AppCompatActivity {
 
 
     Context ctx = Child_VaccinationFormView_Activity.this;
-    ImageView iv_editform;
+    ImageView iv_editform,iv_receipt;
     Lister ls;
 
     Spinner spVaccineName, spAdministeredInHC;
@@ -51,13 +59,17 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
     EditText etAdministeredDate, etFollowUpDate;
 
 
-    String child_uid, TodayDate, login_useruid, added_on;
+    String child_uid, TodayDate, login_useruid, added_on,bill_id;
 
     ProgressBar pbProgress;
 
     Dialog alertDialog;
     JSONObject jsonObject;
     String[][] mData_Vaccination;
+
+    String[][] mData_billing;
+    String selectedService, selectedRates, print_servicesNameAndRates;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +81,7 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
 
         child_uid = getIntent().getExtras().getString("u_id");
         added_on = getIntent().getExtras().getString("added_on");
+        bill_id = getIntent().getExtras().getString("bill_id");
 
         SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd");
         final Calendar c = Calendar.getInstance();
@@ -88,6 +101,7 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
 
         //ImageView
         iv_editform = findViewById(R.id.iv_editform);
+        iv_receipt = findViewById(R.id.iv_receipt);
         pbProgress = findViewById(R.id.pbProgress);
 
 
@@ -101,6 +115,14 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
         //Button
         btn_submit = findViewById(R.id.btn_submit);
         btn_submit.setVisibility(View.GONE);
+
+        iv_receipt.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                print_receipt();
+            }
+        });
 
         iv_editform.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -405,8 +427,23 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
 
     public void Dialog_FollowUpDate() {
 
+        String dateString = etFollowUpDate.getText().toString();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
-        final Calendar c = Calendar.getInstance();
+        // Parse the string into a Date object
+        Date date = null;
+        try {
+            date = sdf.parse(dateString);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+
+        // Create a Calendar instance and set the parsed date
+        Calendar c = Calendar.getInstance();
+        if (date != null) {
+            c.setTime(date);
+        }
+
         int mYear = c.get(Calendar.YEAR);
         int mMonth = c.get(Calendar.MONTH);
         int mDay = c.get(Calendar.DAY_OF_MONTH);
@@ -445,7 +482,7 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
                         etFollowUpDate.setText(selected_year + "-" + selected_month + "-" + selected_day);
                     }
                 }, mYear, mMonth, mDay);
-        datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
+       // datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
         datePickerDialog.show();
     }
 
@@ -484,7 +521,226 @@ public class Child_VaccinationFormView_Activity extends AppCompatActivity {
         }
     }
 
+    private void print_receipt() {
+        final Dialog alertDialog = new Dialog(ctx);
+        LayoutInflater layout = LayoutInflater.from(ctx);
+        final View dialogView = layout.inflate(R.layout.dialog_receipt, null);
+        alertDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        alertDialog.setContentView(dialogView);
+        alertDialog.setCanceledOnTouchOutside(false);
+        alertDialog.setCancelable(false);
+        alertDialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        alertDialog.show();
 
+        //Relative Layout
+        RelativeLayout rl_Print = dialogView.findViewById(R.id.rl_Print);
+        RelativeLayout rl_Cancel = dialogView.findViewById(R.id.rl_Cancel);
+
+        //TextView
+        TextView tvBillingId = dialogView.findViewById(R.id.tvBillingId);
+        TextView tvType = dialogView.findViewById(R.id.tvType);
+        TextView tvServiceName = dialogView.findViewById(R.id.tvServiceName);
+        TextView tvConductedBy = dialogView.findViewById(R.id.tvConductedBy);
+        TextView tvTotalRate = dialogView.findViewById(R.id.tvTotalRate);
+        TextView tvTotalDiscount = dialogView.findViewById(R.id.tvTotalDiscount);
+
+
+        try {
+            mData_billing = ls.executeReader("SELECT t0.bill_id,t0.type,t0.service_name,t0.performed_by,t0.total_amount,t0.metadata,t1.name,t1.mr_no,t1.dob,t0.service_rate from SERVICESPROVIDED t0 " +
+                    " INNER JOIN REGISTRATION t1 ON t0.member_uid =t1.member_uid" +
+                    " where t0.member_uid='" + child_uid + "' AND t0.bill_id ='" + bill_id + "'");
+            Log.d("000256", "Length: " + mData_billing.length);
+
+            jsonObject = new JSONObject(mData_billing[0][5]);
+            selectedService = "";
+            selectedRates = "";
+            print_servicesNameAndRates = "";
+
+
+            for (int i = 0; i < mData_billing.length; i++) {
+
+                if (selectedService == "") {
+                    selectedService = mData_billing[i][2];
+                    selectedRates = mData_billing[i][9];
+//                    print_servicesNameAndRates=  mData_billing[i][2]+"      "+" Rs " +mData_billing[i][9];
+//                    if (mData_billing[i][])
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
+
+                    Log.d("000256", "selectedService IF: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate IF: " + print_servicesNameAndRates);
+
+
+                } else {
+                    selectedService += "\n" + mData_billing[i][2];
+                    selectedRates += "\n" + mData_billing[i][9];
+//                    print_servicesNameAndRates += "\n" + mData_billing[i][2]+"                 "+" Rs. " +mData_billing[i][9];
+                    print_servicesNameAndRates += padddString(mData_billing[i][2], mData_billing[i][9]) + "\n";
+
+                    Log.d("000256", "selectedService  ELSE: " + selectedService);
+                    Log.d("000256", "selectedServiceAndRate ELSE: " + print_servicesNameAndRates);
+                }
+            }
+            tvBillingId.setText(mData_billing[0][0]);
+            tvType.setText(mData_billing[0][1]);
+            tvServiceName.setText(selectedService);
+            tvConductedBy.setText(jsonObject.getString("ConductedBy"));
+            tvTotalDiscount.setText(jsonObject.getString("Discount"));
+            tvTotalRate.setText(mData_billing[0][4] + " Rs");
+
+        } catch (Exception e) {
+            Log.d("000369", "Err: " + e.getMessage());
+            Toast.makeText(ctx, "Something wrong !!", Toast.LENGTH_SHORT).show();
+        }
+
+        rl_Cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+            }
+        });
+
+        rl_Print.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+
+                generateReceipt();
+            }
+        });
+    }
+
+    public void generateReceipt() {
+        try {
+            // Get current date and time
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yy");
+            SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
+            Calendar calendar = Calendar.getInstance();
+
+            String bill_date = dateFormat.format(calendar.getTime());
+            String bill_time = timeFormat.format(calendar.getTime());
+
+            String dataToPrint = "<BAF>" +
+                    "Date: " + bill_date + "                    Time: " + bill_time + "\n\n" +
+                    "               Outreach Application\n\n" +
+
+                    // Bill Details
+                    "Bill#: " + bill_id + "\n" +
+                    "MR Number: " + mData_billing[0][7] + "\n" +
+                    "Patient Name: " + mData_billing[0][6] + "\n" +
+                    "DOB: " + mData_billing[0][8] + "\n\n" +
+                    "Type: Vaccination\n\n" +
+
+                    "-----------------------------------------------\n" +
+                    "Item                                  Price\n" +
+                    "-----------------------------------------------\n" +
+
+                    print_servicesNameAndRates +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Subtotal", jsonObject.getString("Rate")) + "\n" +
+                    padddString("Discount", jsonObject.getString("Discount")) + "\n" +
+
+                    "-----------------------------------------------\n" +
+                    padddString("Total", mData_billing[0][4]) + "\n" +
+
+                    "-----------------------------------------------\n\n" +
+                    "                    Thank You\n\n\n\n";
+
+            // Print the receipt
+            printWithBluetoothApp(dataToPrint);
+
+        } catch (Exception e) {
+            Log.d("ReceiptError", "Error: " + e.getMessage());
+            Toast.makeText(ctx, "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static String padddString(String item, String price) {
+        int maxLineLength = 48; // Total line length allowed
+        int priceLength = 10;  // Fixed length for the price column, including "Rs." prefix
+        int itemMaxLength = maxLineLength - priceLength; // Maximum length for the item column
+
+        StringBuilder result = new StringBuilder();
+
+        // If the item length exceeds its maximum, split it into multiple lines
+        if (item.length() > itemMaxLength) {
+            String[] words = item.split(" ");
+            StringBuilder line = new StringBuilder();
+
+            for (String word : words) {
+                if (line.length() + word.length() + 1 > itemMaxLength) {
+                    result.append(line.toString().trim()).append("\n");
+                    line.setLength(0); // Clear the line
+                }
+                line.append(word).append(" ");
+            }
+            result.append(line.toString().trim()); // Append the remaining text
+        } else {
+            result.append(item);
+        }
+
+        // Pad the last line with spaces and append the price
+        String lastLine = result.toString().split("\n")[result.toString().split("\n").length - 1];
+        int spaces = maxLineLength - (lastLine.length() + priceLength);
+        for (int i = 0; i < spaces; i++) {
+            result.append(" ");
+        }
+        result.append("Rs.").append(price.trim());
+
+        return result.toString();
+    }
+
+    private void printWithBluetoothApp(String dataToPrint) {
+        String packageName = "mate.bluetoothprint"; // App's package name
+
+        if (isAppInstalled(packageName)) {
+            // App is installed, proceed to print
+            try {
+                Intent intentPrint = new Intent();
+                intentPrint.setAction(Intent.ACTION_SEND);
+                intentPrint.setPackage(packageName); // Target the specific app
+                intentPrint.putExtra(Intent.EXTRA_TEXT, dataToPrint);
+                intentPrint.setType("text/plain");
+                ctx.startActivity(intentPrint);
+            } catch (Exception e) {
+                Log.d("PrintError", "Error: " + e.getMessage());
+            }
+        } else {
+            // App is not installed, redirect to Play Store
+            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+            redirectToPlayStore(packageName);
+        }
+    }
+
+    private boolean isAppInstalled(String packageName) {
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            pm.getPackageInfo(packageName, PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.d("isAppInstalled", "App not found: " + packageName);
+            return false;
+        } catch (Exception e) {
+            Log.d("isAppInstalled", "Error checking app: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+    private void redirectToPlayStore(String packageName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("market://details?id=" + packageName));
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Exception e) {
+            // If Play Store is unavailable, open in a browser
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
+            browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(browserIntent);
+        }
+    }
     @Override
     public void onBackPressed() {
 

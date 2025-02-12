@@ -239,6 +239,7 @@ public class Helper extends SQLiteOpenHelper {
 
     public static String CREATE_TABLE_GROWTH_MONITORING = "CREATE TABLE IF NOT EXISTS GROWTH_MONITORING( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "bill_id varchar(20) NOT NULL," +
             "member_uid varchar(128) NOT NULL," +
             "weight varchar(5) NOT NULL," +
             "height varchar(5) NOT NULL," +
@@ -260,6 +261,7 @@ public class Helper extends SQLiteOpenHelper {
 
     public static String CREATE_TABLE_VACCINATION = "CREATE TABLE IF NOT EXISTS VACCINATION( " +
             "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "bill_id varchar(20) NOT NULL," +
             "member_uid varchar(128) NOT NULL," +
             "vaccine_name varchar(128) NOT NULL," +
             "administered_date varchar(15) NOT NULL," +
