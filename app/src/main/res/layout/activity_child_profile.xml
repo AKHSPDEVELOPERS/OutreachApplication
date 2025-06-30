@@ -211,6 +211,7 @@
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/fontfamily"
                         android:text="MR Number*"
+                        android:visibility="gone"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
 
@@ -220,6 +221,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/edittext_background_layout"
                         android:inputType="number"
+                        android:visibility="gone"
                         android:cursorVisible="false"
                         android:focusableInTouchMode="false"
                         android:lines="1"
