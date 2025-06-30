@@ -1,5 +1,8 @@
 # Version:
-- Last Release build: v1.0.5 (12-Feb-2025 09:10 AM)
+- Last Release build: v1.0.7 (30-June-2025 02:10 PM)
   
   # Changes:
-- Add new chnages which is shared by the akhsp in pdf file
+- Assessment Outcome added in Growth Monitoring Form
+- Pharmacy Form View add Delete form 
+- Pharmacy Print Preview added
+- Pharmacy print layout change to AKHSP layout
