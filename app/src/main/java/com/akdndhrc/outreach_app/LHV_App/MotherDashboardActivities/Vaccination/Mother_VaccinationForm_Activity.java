@@ -491,7 +491,7 @@ public class Mother_VaccinationForm_Activity extends Activity {
             }
         } else {
             // App is not installed, redirect to Play Store
-            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+
             redirectToPlayStore(packageName);
         }
     }
@@ -716,7 +716,7 @@ public class Mother_VaccinationForm_Activity extends Activity {
 
                     if (query == true) {
                         alertDialog.dismiss();
-                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_growth_monitor), "Services deleted successfully", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_vaccination_layout), "Services deleted successfully", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));
@@ -735,7 +735,7 @@ public class Mother_VaccinationForm_Activity extends Activity {
                         handler.postDelayed(new Runnable() {
                             @Override
                             public void run() {
-                                Intent intent = new Intent(ctx, Mother_GrowthMonitorRecordList_Activity.class);
+                                Intent intent = new Intent(ctx, Mother_VaccinationRecordList_Activity.class);
                                 intent.putExtra("u_id", mother_uid);
                                 startActivity(intent);
 
@@ -743,7 +743,7 @@ public class Mother_VaccinationForm_Activity extends Activity {
                         }, 1200);
                     } else {
                         alertDialog.dismiss();
-                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_growth_monitor), "Something wrong", Snackbar.LENGTH_SHORT);
+                        final Snackbar snackbar = Snackbar.make(findViewById(R.id.child_vaccination_layout), "Something wrong", Snackbar.LENGTH_SHORT);
                         View mySbView = snackbar.getView();
                         mySbView.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
                         mySbView.setBackgroundColor(ctx.getResources().getColor(android.R.color.black));

@@ -415,7 +415,7 @@ public class OverallBilling_Activity extends AppCompatActivity {
             }
         } else {
             // App is not installed, redirect to Play Store
-            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+
             redirectToPlayStore(packageName);
         }
     }
@@ -571,10 +571,10 @@ public class OverallBilling_Activity extends AppCompatActivity {
                 for (int i = 0; i < mData_.length; i++) {
 
                     if (mData_[i][0].equalsIgnoreCase("AHS")) {
-                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                       /* Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "AHS Quan: " + mData_[i][1]);
                         Log.d("000147", "AHS Actual Amt: " + mData_[i][2]);
-                        Log.d("000147", "AHS Amt Discount: " + mData_[i][3]);
+                        Log.d("000147", "AHS Amt Discount: " + mData_[i][3]);*/
 
                         tv_AHSQuantity.setText(mData_[i][1]);
                         tv_AHSTotal.setText(mData_[i][2]);
@@ -593,10 +593,10 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                     }
                     else if (mData_[i][0].equalsIgnoreCase("OPD")) {
-                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                       /* Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "OPD Quan: " + mData_[i][1]);
                         Log.d("000147", "OPD Actual Amt: " + mData_[i][2]);
-                        Log.d("000147", "OPD Amt Discount: " + mData_[i][3]);
+                        Log.d("000147", "OPD Amt Discount: " + mData_[i][3]);*/
 
                         tv_OPDQuantity.setText(mData_[i][1]);
                         tv_OPDTotal.setText(mData_[i][2]);
@@ -616,11 +616,11 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                     }
                     else if (mData_[i][0].equalsIgnoreCase("SHS")) {
-                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                      /*  Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "SHS Quan: " + mData_[i][1]);
                         Log.d("000147", "SHS Actual Amt: " + mData_[i][2]);
                         Log.d("000147", "SHS Amt Discount: " + mData_[i][3]);
-
+*/
                         tv_SHSQuantity.setText(mData_[i][1]);
                         tv_SHSTotal.setText(mData_[i][2]);
 
@@ -639,10 +639,10 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                     }
                     else if (mData_[i][0].equalsIgnoreCase("Growth Monitoring")) {
-                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                       /* Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "GM Quan: " + mData_[i][1]);
                         Log.d("000147", "GM Actual Amt: " + mData_[i][2]);
-                        Log.d("000147", "GM Amt Discount: " + mData_[i][3]);
+                        Log.d("000147", "GM Amt Discount: " + mData_[i][3]);*/
 
                         tv_GMQuantity.setText(mData_[i][1]);
                         tv_GMTotal.setText(mData_[i][2]);
@@ -662,10 +662,10 @@ public class OverallBilling_Activity extends AppCompatActivity {
 
                     }
                     else if (mData_[i][0].equalsIgnoreCase("Vaccination")) {
-                        Log.d("000147", "Type Name : " + mData_[i][0]);
+                       /* Log.d("000147", "Type Name : " + mData_[i][0]);
                         Log.d("000147", "VAc Quan: " + mData_[i][1]);
                         Log.d("000147", "VAc Actual Amt: " + mData_[i][2]);
-                        Log.d("000147", "VAc Amt Discount: " + mData_[i][3]);
+                        Log.d("000147", "VAc Amt Discount: " + mData_[i][3]);*/
 
                         tv_VacQuantity.setText(mData_[i][1]);
                         tv_VacTotal.setText(mData_[i][2]);

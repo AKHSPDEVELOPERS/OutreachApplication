@@ -16,6 +16,8 @@ import com.google.android.material.snackbar.Snackbar;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,11 +39,17 @@ import com.akdndhrc.outreach_app.NothingSelectedSpinnerAdapter;
 import com.akdndhrc.outreach_app.R;
 
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
 
@@ -50,12 +58,12 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
     ImageView iv_editform, iv_receipt;
     Lister ls;
 
-    Spinner spExBreastFeeding, spStunted, spNutritional;
+    Spinner spExBreastFeeding, spStunted, spNutritional, spAssessmentOutcome;
     Button btn_submit;
 
     EditText et_Weight, et_Height;
 
-    String child_uid, TodayDate, login_useruid, added_on, bill_id;
+    String child_uid, TodayDate, login_useruid, added_on, bill_id, dateOfBirth, gender;
 
     ProgressBar pbProgress;
 
@@ -103,6 +111,7 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
         spExBreastFeeding = findViewById(R.id.spExBreastFeeding);
         spStunted = findViewById(R.id.spStunted);
         spNutritional = findViewById(R.id.spNutritional);
+        spAssessmentOutcome = findViewById(R.id.spAssessmentOutcome);
 
         et_Height = findViewById(R.id.et_Height);
         et_Weight = findViewById(R.id.et_Weight);
@@ -137,6 +146,7 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
                         spExBreastFeeding.setEnabled(true);
                         spStunted.setEnabled(true);
                         spNutritional.setEnabled(true);
+                        spAssessmentOutcome.setEnabled(true);
 
 
                         et_Weight.setTextColor(ctx.getResources().getColor(R.color.dark_blue_color));
@@ -150,6 +160,32 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
                     }
                 }, 1500);
 
+            }
+        });
+
+        et_Weight.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                triggerZScoreCalculation(); // safe method call
+            }
+        });
+
+        et_Height.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                triggerZScoreCalculation(); // safe method call
             }
         });
 
@@ -195,6 +231,156 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
         });
     }
 
+    private void triggerZScoreCalculation() {
+        String height = et_Height.getText().toString().trim();
+        String weight = et_Weight.getText().toString().trim();
+
+        if (!height.isEmpty() && !weight.isEmpty()) {
+            try {
+                double h = Double.parseDouble(height);
+                double w = Double.parseDouble(weight);
+
+                // Only proceed if values are positive
+                if (h > 0 && w > 0) {
+                    calcLW(height, weight);
+                }
+            } catch (NumberFormatException e) {
+                // Optionally handle invalid number format
+            }
+        }
+    }
+    public void calcLW(String heightInput, String weightInput) {
+
+        try {
+            Log.d("calcLW", "---------------> LENGTH TO WEIGHT <-------------------");
+
+            // Step 1: Parse original yyyy-MM-dd format
+            SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+            Date dobDate = isoFormat.parse(dateOfBirth);
+            Date todayDate = isoFormat.parse(TodayDate);
+
+            // Step 2: Convert to dd-MM-yyyy (for display only if needed)
+            SimpleDateFormat displayFormat = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
+            String formattedDob = displayFormat.format(dobDate);
+            String formattedToday = displayFormat.format(todayDate);
+
+            Log.d("calcLW", "DOB (dd-MM-yyyy): " + formattedDob);
+            Log.d("calcLW", "Today (dd-MM-yyyy): " + formattedToday);
+
+            // Step 3: Calculate difference in days
+            long diffInMillis = todayDate.getTime() - dobDate.getTime();
+            int days = (int) TimeUnit.MILLISECONDS.toDays(diffInMillis);
+            Log.d("calcLW", "Days between DOB and Visit: " + days);
+
+            int genderSelected = gender.equals("1") ? 1 : 2;
+            Log.d("calcLW", "GENDER: " + genderSelected);
+
+            String jsonString = loadJSONFromAsset("zScore_LW.json");
+            JSONArray jsonArray = new JSONArray(jsonString);
+
+            double height = Double.parseDouble(heightInput);
+            double weight = Double.parseDouble(weightInput);
+
+            String category = (days >= 0 && days <= 730) ? "WL" : "WH";
+
+            if (category.equals("WL")) {
+                Log.d("calcLW", "DAYS BETWEEN 0 TO 730  ITS RECUMBENT CHILD!!!!!!");
+            } else {
+                Log.d("calcLW", "ELSE DAYS GREATER THAN 730  ITS STANDARD CHILD!!!!!!");
+            }
+
+            double zScore = -1;
+            boolean found = false;
+
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject entry = jsonArray.getJSONObject(i);
+
+                if (entry.getString("cat").equals(category) &&
+                        entry.getString("measure").equals(String.valueOf(height)) &&
+                        entry.getInt("sex") == genderSelected) {
+
+                    double l = entry.getDouble("l");
+                    double m = entry.getDouble("m");
+                    double s = entry.getDouble("s");
+
+                    Log.d("calcLW", "l: " + l + ", m: " + m + ", s: " + s);
+
+                    zScore = calZScore(weight, l, m, s);
+                    Log.d("calcLW", "ZScore of LW ---- " + zScore);
+
+
+                    if (zScore < -3) {
+                        Log.d("calcLW", "SAM");
+                        spAssessmentOutcome.setSelection(1);
+
+                    } else if (zScore > -3 && zScore < -2) {
+                        Log.d("calcLW", "MAM");
+                        spAssessmentOutcome.setSelection(2);
+
+                    } else {
+                        Log.d("calcLW", "Normal Growth");
+                        spAssessmentOutcome.setSelection(3);
+                    }
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                Log.d("calcLW", "Z-Score Data Not Found");
+                spAssessmentOutcome.setSelection(0);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Log.d("calcLW", "Error in Calculation: " + e.getMessage());
+        }
+    }
+    public double calZScore(double y, double l, double m, double s) {
+        double zIndex = (Math.pow(y / m, l) - 1) / (s * l);
+        double zScore;
+
+        double sd3Pos = calSD(3, l, m, s);
+        double sd3Neg = calSD(-3, l, m, s);
+        double sd23Pos = sd3Pos - calSD(2, l, m, s);
+        double sd23Neg = calSD(-2, l, m, s) - sd3Neg;
+
+        if (zIndex >= -3 && zIndex <= 3) {
+            zScore = zIndex;
+        } else if (zIndex > 3) {
+            zScore = 3 + ((y - sd3Pos) / sd23Pos);
+        } else {
+            zScore = -3 + ((y - sd3Neg) / sd23Neg);
+        }
+
+        return zScore;
+    }
+    public double calSD(int num, double l, double m, double s) {
+        double step1 = 1 + (l * s * num);
+        double step2;
+        double sd;
+
+        if (step1 < 0) {
+            step2 = Math.pow(Math.abs(step1), 1.0 / l);
+            sd = m * step2 * -1;
+        } else {
+            step2 = Math.pow(step1, 1.0 / l);
+            sd = m * step2;
+        }
+
+        return sd;
+    }
+    public String loadJSONFromAsset(String fileName) {
+        try (InputStream is = ctx.getAssets().open(fileName)) {
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            return new String(buffer, StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            return null;
+        }
+    }
 
     public void update_data(final View v) {
 
@@ -222,6 +408,8 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
 
                 jsonObject.put("Weight", "" + et_Weight.getText().toString());
                 jsonObject.put("Height", "" + et_Height.getText().toString());
+                jsonObject.put("AssessmentOutcome", "" + spAssessmentOutcome.getSelectedItem().toString());
+                jsonObject.put("AssessmentOutcome_pos", "" + String.valueOf(spAssessmentOutcome.getSelectedItemPosition() - 1));
                 jsonObject.put("ExclusiveBreastFeeding", "" + spExBreastFeeding.getSelectedItem().toString());
                 jsonObject.put("ExclusiveBreastFeeding_pos", "" + String.valueOf(spExBreastFeeding.getSelectedItemPosition() - 1));
                 jsonObject.put("Stunted", "" + spStunted.getSelectedItem().toString());
@@ -398,6 +586,31 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
             Log.d("000333", "Error spNutritional: " + e.getMessage());
         }
 
+        ///////////////////////Select SpAssessment Outcome  ////////////////////////////////////
+        try {
+            final ArrayAdapter<CharSequence> adpt_assessment_outcome = ArrayAdapter.createFromResource(this, R.array.array_assessment_outcome, android.R.layout.simple_spinner_item);
+            adpt_assessment_outcome.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+            spAssessmentOutcome.setAdapter(
+                    new NothingSelectedSpinnerAdapter(
+                            adpt_assessment_outcome,
+                            R.layout.sp_title_referred,
+                            // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+                            this));
+
+            spAssessmentOutcome.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+            });
+        } catch (Exception e) {
+            Log.d("000333", "Error spNutritional:  " + e.getMessage());
+        }
+
     }
 
     @Override
@@ -420,6 +633,7 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
             spExBreastFeeding.setEnabled(false);
             spStunted.setEnabled(false);
             spNutritional.setEnabled(false);
+            spAssessmentOutcome.setEnabled(false);
 
             Log.d("000100", "mData_GM: " + mData_GM.toString());
 
@@ -430,6 +644,25 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
             spExBreastFeeding.setSelection(Integer.parseInt(jsonObject.getString("ExclusiveBreastFeeding_pos")) + 1);
             spStunted.setSelection(Integer.parseInt(jsonObject.getString("Stunted_pos")) + 1);
             spNutritional.setSelection(Integer.parseInt(jsonObject.getString("Nutritional_pos")) + 1);
+
+            if(jsonObject.has("AssessmentOutcome")){
+                spAssessmentOutcome.setSelection(Integer.parseInt(jsonObject.getString("AssessmentOutcome_pos")) + 1);
+            }
+
+
+            String[][] mData = ls.executeReader("SELECT dob, gender from REGISTRATION" +
+                    " where member_uid='" + child_uid + "'");
+            Log.d("000256", "Length: " + mData.length);
+
+            if (mData.length > 0) {
+                dateOfBirth = mData[0][0];
+                gender = mData[0][1];
+
+                Log.d("000256", "Date of Birth: " + dateOfBirth);
+                Log.d("000256", "Gender: " + gender);
+                Log.d("000256", "TodayDate: " + TodayDate);
+            }
+
 
         } catch (Exception e) {
             Log.d("00a0100", "Error: " + e.getMessage());
@@ -626,7 +859,7 @@ public class Child_GrowthMonitorFormView_Activity extends AppCompatActivity {
             }
         } else {
             // App is not installed, redirect to Play Store
-            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+
             redirectToPlayStore(packageName);
         }
     }

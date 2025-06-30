@@ -381,7 +381,7 @@ public class Mother_OPDServiceFormView_Activity extends AppCompatActivity {
             }
         } else {
             // App is not installed, redirect to Play Store
-            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+
             redirectToPlayStore(packageName);
         }
     }

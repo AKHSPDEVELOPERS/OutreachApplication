@@ -153,8 +153,7 @@ public class Child_PharmacyForm_Activity extends Activity implements MedicineSel
      /*   etSelectMedicine.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-
+            
                 progressdialog = new ProgressDialog(Child_PharmacyForm_Activity.this);
                 progressdialog.setMessage("Please Wait....");
                 progressdialog.show();
@@ -162,7 +161,7 @@ public class Child_PharmacyForm_Activity extends Activity implements MedicineSel
 
                 Handler handler = new Handler();
                 handler.postDelayed(new Runnable() {
-                    @Override
+                    @Overr ide
                     public void run() {
 
                         DialogSelectMedicine();

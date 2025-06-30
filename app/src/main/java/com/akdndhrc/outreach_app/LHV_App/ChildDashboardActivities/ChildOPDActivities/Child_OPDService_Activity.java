@@ -1055,7 +1055,7 @@ public class Child_OPDService_Activity extends AppCompatActivity {
             }
         } else {
             // App is not installed, redirect to Play Store
-            Toast.makeText(ctx, "aaa", Toast.LENGTH_SHORT).show();
+
             redirectToPlayStore(packageName);
         }
     }

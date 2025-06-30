@@ -129,10 +129,29 @@ public class Mother_PharmacyRecordList_Activity extends AppCompatActivity {
     }
 
     @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 1 && resultCode == RESULT_OK) {
+            // Refresh the list
+
+            Log.d("000777", "Refresh the list");
+            onResume(); // or extract list-fetching logic to a separate method and call it here
+        }
+        else{
+            Log.d("000777", "No refresh");
+        }
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
 
         hashMapArrayList.clear();
+        if (adt != null) {
+            adt.notifyDataSetChanged();  // Clear old data in UI
+        }
+
 
         try {
 

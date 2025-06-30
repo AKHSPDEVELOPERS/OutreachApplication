@@ -184,7 +184,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/fontfamily"
                     android:layout_marginLeft="@dimen/_5sdp"
-                    android:text="12-Feb-2025"
+                    android:text="30-June-2025"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/_12sdp" />
 

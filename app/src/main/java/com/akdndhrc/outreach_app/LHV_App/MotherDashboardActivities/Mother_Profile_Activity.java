@@ -48,7 +48,7 @@ public class Mother_Profile_Activity extends AppCompatActivity {
 
     Context ctx = Mother_Profile_Activity.this;
 
-    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber,etVillage;
+    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber,etVillage,et_register_MRNumber;
     Spinner spGender, spDistrict, spUnionCouncil, spVillage;
     Button btn_submit;
     Switch switch_qrcode;
@@ -105,6 +105,7 @@ public class Mother_Profile_Activity extends AppCompatActivity {
         et_registerPhoneNumber = findViewById(R.id.register_PhoneNumber);
         et_registerCNICNumber = findViewById(R.id.register_CNICNumber);
         etVillage = findViewById(R.id.etVillage);
+        et_register_MRNumber = findViewById(R.id.register_MRNumber);
 
         //Spinner
         spGender = findViewById(R.id.spGender);
@@ -671,13 +672,13 @@ public class Mother_Profile_Activity extends AppCompatActivity {
             final Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
 
-            mDatachild = ls.executeReader("Select  name, cnic_number, phone_number,dob, age, gender, metadata,qr_code from REGISTRATION where member_uid = '" + mother_uid + "'");
+            mDatachild = ls.executeReader("Select  name, cnic_number, phone_number,dob, age, gender, metadata,qr_code,mr_no from REGISTRATION where member_uid = '" + mother_uid + "'");
 
             String json = mDatachild[0][6];
 
             jsonObject = new JSONObject(json);
 
-            Log.d("000123", "FullName: " + mDatachild[0][0]);
+         /*   Log.d("000123", "FullName: " + mDatachild[0][0]);
             Log.d("000123", "CNIC: " + mDatachild[0][1]);
             Log.d("000123", "PhoneNumber: " + mDatachild[0][2]);
             Log.d("000123", "DOB: " + mDatachild[0][3]);
@@ -685,7 +686,7 @@ public class Mother_Profile_Activity extends AppCompatActivity {
             Log.d("000123", "Gender: " + mDatachild[0][5]);
             Log.d("000123", "JSON Data: " + mDatachild[0][6]);
             Log.d("000123", "QR Data: " + mDatachild[0][7]);
-
+*/
 
             et_registerName.setEnabled(false);
             et_registerCNICNumber.setEnabled(false);
@@ -698,6 +699,7 @@ public class Mother_Profile_Activity extends AppCompatActivity {
             etVillage.setEnabled(false);
 
             switch_qrcode.setEnabled(false);
+            et_register_MRNumber.setEnabled(false);
 
 
             et_registerName.setText(mDatachild[0][0]);
@@ -705,6 +707,7 @@ public class Mother_Profile_Activity extends AppCompatActivity {
             et_registerPhoneNumber.setText(mDatachild[0][2]);
             et_registerDOB.setText(mDatachild[0][3]);
             et_registerAge.setText(mDatachild[0][4]);
+            et_register_MRNumber.setText(mDatachild[0][8]);
 
             spGender.setSelection(Integer.parseInt(mDatachild[0][5 ]) + 1);
 

@@ -182,6 +182,44 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_15sdp"
                         android:fontFamily="@font/fontfamily"
+                        android:text="Assessment Outcome"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <Spinner
+                        android:id="@+id/spAssessmentOutcome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp"
+                        android:spinnerMode="dialog" />
+
+                    <TextView
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/fontfamily"
+                        android:text="Nutritional Status*"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <Spinner
+                        android:id="@+id/spNutritional"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/edittext_background_layout"
+                        android:padding="@dimen/_10sdp"
+                        android:spinnerMode="dialog" />
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:fontFamily="@font/fontfamily"
                         android:text="Exclusive Breast Feeding*"
                         android:textColor="@color/dark_blue_color"
                         android:textSize="@dimen/_12sdp" />
@@ -215,24 +253,6 @@
                         android:spinnerMode="dialog" />
 
 
-                    <TextView
-
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_15sdp"
-                        android:fontFamily="@font/fontfamily"
-                        android:text="Nutritional Status*"
-                        android:textColor="@color/dark_blue_color"
-                        android:textSize="@dimen/_12sdp" />
-
-                    <Spinner
-                        android:id="@+id/spNutritional"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:background="@drawable/edittext_background_layout"
-                        android:padding="@dimen/_10sdp"
-                        android:spinnerMode="dialog" />
 
                 </LinearLayout>
 

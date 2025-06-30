@@ -1,67 +1,96 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#FFFFFF">
+    android:background="@android:color/white"
+    android:padding="8dp">
 
-    <TextView
-        android:id="@+id/tvDateTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Date: 25-11-24    Time: 06:14 AM"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center" />
-
-    <TextView
-        android:id="@+id/tvBillHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Outreach App"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:paddingTop="8dp"
-        android:paddingBottom="16dp" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#000000" />
-
-    <!-- Add dynamic sections for items -->
     <LinearLayout
-        android:id="@+id/llItems"
-        android:layout_width="match_parent"
+        android:id="@+id/receiptContainer"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="16dp" />
+        android:gravity="center_horizontal">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#000000"
-        android:layout_marginTop="8dp" />
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="@dimen/_80sdp"
+            android:src="@drawable/receipt_logo"
+            android:contentDescription="Logo" />
 
-    <TextView
-        android:id="@+id/tvTotal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Total: Rs. 350"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:gravity="end"
-        android:paddingTop="16dp" />
+        <!-- Title -->
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Outreach Application"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"/>
 
-    <TextView
-        android:id="@+id/tvFooter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Thank You"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:paddingTop="16dp" />
-</LinearLayout>
+        <!-- Bill Details -->
+        <TextView
+            android:id="@+id/txtDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MR #: 27312\nName: OUT PT"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/black"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Table Layout -->
+        <TableLayout
+            android:id="@+id/tableItems"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:stretchColumns="*">
+
+            <TableRow>
+                <TextView android:text="Item" android:textStyle="bold" />
+                <TextView android:text="Qty" android:textStyle="bold" />
+                <TextView android:text="Price" android:textStyle="bold" />
+                <TextView android:text="Amount" android:textStyle="bold" />
+            </TableRow>
+
+            <!-- rows added dynamically -->
+
+        </TableLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/black"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Total -->
+        <TextView
+            android:id="@+id/txtTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Amount: Rs. 647"
+            android:textStyle="bold"
+            android:gravity="end"
+            android:textSize="16sp"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Thank you -->
+        <TextView
+            android:id="@+id/txtThankYou"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thank You"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"/>
+    </LinearLayout>
+</ScrollView>

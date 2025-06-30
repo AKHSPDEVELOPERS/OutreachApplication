@@ -46,6 +46,7 @@ app:cardBackgroundColor="@color/color_white"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Expiry: date"
+                    android:visibility="gone"
                     android:textSize="14sp"
                     android:textColor="#000"/>
 
@@ -62,6 +63,7 @@ app:cardBackgroundColor="@color/color_white"
                     android:layout_height="wrap_content"
                     android:text="Batch"
                     android:textSize="14sp"
+                    android:visibility="gone"
                     android:textColor="#000"/>
             </LinearLayout>
 

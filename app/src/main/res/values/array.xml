@@ -52,4 +52,11 @@
         <item>No</item>
     </string-array>
 
+    <string-array name="array_assessment_outcome">
+        <item>SAM</item>
+        <item>MAM</item>
+        <item>Normal Growth</item>
+    </string-array>
+
+
 </resources>

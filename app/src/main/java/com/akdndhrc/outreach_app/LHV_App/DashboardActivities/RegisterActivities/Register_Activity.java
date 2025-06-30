@@ -10,7 +10,9 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+
 import com.google.android.material.snackbar.Snackbar;
+
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -37,7 +39,10 @@ import com.akdndhrc.outreach_app.Utils;
 import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
+import java.util.Locale;
 import java.util.UUID;
 
 public class Register_Activity extends Activity {
@@ -62,7 +67,7 @@ public class Register_Activity extends Activity {
     public static String var_registerform = "0";
 
     boolean isDateSelectedFromCal = false;
-
+    String mrNumber = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,7 +89,7 @@ public class Register_Activity extends Activity {
             SharedPreferences prefelse = getApplicationContext().getSharedPreferences("UserLogin", 0); // 0 - for private mode
             String shared_useruid = prefelse.getString("login_userid", null); // getting String
             login_useruid = shared_useruid;
-           // Log.d("reg", "USER UID: " + login_useruid);
+            // Log.d("reg", "USER UID: " + login_useruid);
 
         } catch (Exception e) {
             Log.d("reg", "Shared Err:" + e.getMessage());
@@ -194,7 +199,7 @@ public class Register_Activity extends Activity {
             @Override
             public void afterTextChanged(Editable s) {
                 int length = s.length();
-                if ((prev < length) && (length == 3 || length == 6|| length == 10)) {
+                if ((prev < length) && (length == 3 || length == 6 || length == 10)) {
                     String data = et_registerMRNumber.getText().toString();
                     et_registerMRNumber.setText(data + "-");
                     et_registerMRNumber.setSelection(length + 1);
@@ -274,13 +279,13 @@ public class Register_Activity extends Activity {
                 //Log.d("000987", "AFTER TEXT LENGTH:" + length);
 
                 if (isDateSelectedFromCal == true) {
-                  //  Log.d("000987", "NO ACTION PER");
+                    //  Log.d("000987", "NO ACTION PER");
                     if (pre < length) {
-                    //    Log.d("000987", "IFF");
-                        isDateSelectedFromCal= false;
+                        //    Log.d("000987", "IFF");
+                        isDateSelectedFromCal = false;
                     } else {
                         find_dob();
-                      //  Log.d("000987", "ELSE");
+                        //  Log.d("000987", "ELSE");
                     }
 
                 } else {
@@ -289,7 +294,7 @@ public class Register_Activity extends Activity {
 
                 }
 
-                            }
+            }
         });
 
 
@@ -327,14 +332,14 @@ public class Register_Activity extends Activity {
             return;
         }
 
-        if (et_registerMRNumber.getText().toString().length() > 0) {
+        /*if (et_registerMRNumber.getText().toString().length() > 0) {
             if (et_registerMRNumber.getText().toString().length() < 9) {
                 final Snackbar snackbar = Snackbar.make(v, "Please Enter a valid MR Number", Snackbar.LENGTH_SHORT);
                 snackbar.setDuration(2000);
                 snackbar.show();
                 return;
             }
-        }
+        }*/
 
         if (et_registerCNICNumber.getText().toString().length() > 0) {
             if (et_registerCNICNumber.getText().toString().length() < 15) {
@@ -356,7 +361,6 @@ public class Register_Activity extends Activity {
         } else {
             Log.d("000987", "ELSE Mobile NUMBER");
         }
-
 
 
         if (spUnit.getSelectedItemPosition() == 0) {
@@ -432,10 +436,10 @@ public class Register_Activity extends Activity {
             }
 
 
-            // Get the MR number from the EditText field
+           /* // Get the MR number from the EditText field
             String mrNumber = et_registerMRNumber.getText().toString();
 
-// Check if the MR number is not null and not empty
+                // Check if the MR number is not null and not empty
             if (mrNumber != null && !mrNumber.isEmpty()) {
                 // Define the query to count the number of entries with the given MR number
                 String query = "SELECT COUNT(*) FROM REGISTRATION WHERE mr_no = ?";
@@ -468,7 +472,7 @@ public class Register_Activity extends Activity {
                 // MR number input is empty or invalid
                 Log.e("Input Error", "Please enter a valid MR Number.");
                 Toast.makeText(ctx, "Please enter a valid MR Number.", Toast.LENGTH_SHORT).show();
-            }
+            }*/
 
 
             String added_on = String.valueOf(System.currentTimeMillis());
@@ -478,7 +482,7 @@ public class Register_Activity extends Activity {
             jobj.put("lat", "" + "0.0");
             jobj.put("lng", "" + "0.0");
             jobj.put("MemberUID", "" + member_uid);
-            jobj.put("MRNumber", "" + et_registerMRNumber.getText().toString());
+            jobj.put("MRNumber", "" + "");
             jobj.put("Name", "" + et_registerName.getText().toString());
             jobj.put("DOB", "" + et_registerDOB.getText().toString());
             jobj.put("Age", "" + et_registerAge.getText().toString());
@@ -507,7 +511,7 @@ public class Register_Activity extends Activity {
                     "'" + member_uid + "'," +
                     "('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
                     //"('" + TodayDate + "' || '-' || substr('000' || (SELECT count(*)+1 FROM REGISTRATION WHERE manual_id LIKE '" + TodayDate + "%'), -3, 3)) ," +
-                    "'" + et_registerMRNumber.getText().toString() + "'," +
+                    "'0'," +
                     "'" + et_registerName.getText().toString() + "'," +
                     "'" + et_registerCNICNumber.getText().toString() + "'," +
                     "'" + et_registerPhoneNumber.getText().toString() + "'," +
@@ -795,6 +799,47 @@ public class Register_Activity extends Activity {
         } else {
             Log.d("000987", " QR ELSE !!!!!!!!!!!!!");
             switch_qrcode.setChecked(false);
+        }
+
+
+        generateMRCode();
+    }
+
+    private void generateMRCode() {
+
+
+        Lister ls = new Lister(ctx);
+        ls.createAndOpenDB();
+
+
+        try {
+            String day;
+            String month;
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                java.time.LocalDate currentDate = java.time.LocalDate.now();
+                month = currentDate.format(java.time.format.DateTimeFormatter.ofPattern("MM"));
+                day = currentDate.format(java.time.format.DateTimeFormatter.ofPattern("dd"));
+            } else {
+                Calendar calendar = Calendar.getInstance();
+                day = new SimpleDateFormat("dd", Locale.getDefault()).format(calendar.getTime());
+                month = new SimpleDateFormat("MM", Locale.getDefault()).format(calendar.getTime());
+            }
+
+           /* String currentPrefix = month + "-" + day;
+            Log.d("000123", "currentPrefix: " + currentPrefix);
+
+            String[][] lastCount = ls.executeReader("SELECT substr('000' || (SELECT count(*)+1 FROM REGISTRATION), -3, 3)");
+            Log.d("000123", "Query: " + lastCount[0][0]);
+
+            mrNumber =  lastCount[0][0] + "-" + currentPrefix;
+            Log.d("000123", "Result: " + mrNumber);
+            et_registerMRNumber.setText(mrNumber);*/
+
+        } catch (Exception e) {
+            Log.d("000123", "Catch:  " + e.getMessage());
+            Toast.makeText(ctx, e.getMessage(), Toast.LENGTH_SHORT).show();
+
         }
     }
 

@@ -205,6 +205,30 @@
                         android:paddingRight="10dp"
                         android:paddingBottom="13dp" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/fontfamily"
+                        android:text="MR Number*"
+                        android:textColor="@color/dark_blue_color"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <EditText
+                        android:id="@+id/register_MRNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/edittext_background_layout"
+                        android:inputType="number"
+                        android:cursorVisible="false"
+                        android:focusableInTouchMode="false"
+                        android:lines="1"
+                        android:maxLength="9"
+                        android:maxLines="1"
+                        android:padding="@dimen/_10sdp"
+                        android:singleLine="true"
+                        android:textSize="@dimen/_12sdp"
+                        android:theme="@style/StyleTIL_Light" />
 
                     <TextView
                         android:layout_width="match_parent"

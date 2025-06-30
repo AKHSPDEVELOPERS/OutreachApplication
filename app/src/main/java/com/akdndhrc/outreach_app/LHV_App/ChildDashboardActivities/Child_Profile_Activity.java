@@ -47,7 +47,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
 
     Context ctx = Child_Profile_Activity.this;
 
-    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber, etVillage;
+    EditText et_registerName, et_registerDOB, et_registerAge, et_registerPhoneNumber, et_registerCNICNumber, etVillage,et_register_MRNumber;
     Spinner spGender, spDistrict, spUnit, spArea;
     Button btn_submit;
     Switch switch_qrcode;
@@ -104,6 +104,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
         et_registerPhoneNumber = findViewById(R.id.register_PhoneNumber);
         et_registerCNICNumber = findViewById(R.id.register_CNICNumber);
         etVillage = findViewById(R.id.etVillage);
+        et_register_MRNumber = findViewById(R.id.register_MRNumber);
 
         //Spinner
         spGender = findViewById(R.id.spGender);
@@ -475,7 +476,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
             final Lister ls = new Lister(ctx);
             ls.createAndOpenDB();
 
-            mDatachild = ls.executeReader("Select  name, cnic_number, phone_number,dob, age, gender, metadata,qr_code from REGISTRATION where member_uid = '" + child_uid + "'");
+            mDatachild = ls.executeReader("Select  name, cnic_number, phone_number,dob, age, gender, metadata,qr_code, mr_no from REGISTRATION where member_uid = '" + child_uid + "'");
 
             String json = mDatachild[0][6];
 
@@ -500,6 +501,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
             spUnit.setEnabled(false);
             spArea.setEnabled(false);
             etVillage.setEnabled(false);
+            et_register_MRNumber.setEnabled(false);
 
             switch_qrcode.setEnabled(false);
 
@@ -509,6 +511,7 @@ public class Child_Profile_Activity extends AppCompatActivity {
             et_registerPhoneNumber.setText(mDatachild[0][2]);
             et_registerDOB.setText(mDatachild[0][3]);
             et_registerAge.setText(mDatachild[0][4]);
+            et_register_MRNumber.setText(mDatachild[0][8]);
 
             spGender.setSelection(Integer.parseInt(mDatachild[0][5]) + 1);
 

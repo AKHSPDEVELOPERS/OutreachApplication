@@ -54,6 +54,7 @@ public class Child_OPDRecordList_Activity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_child_opd_record_list);
 
         Thread.setDefaultUncaughtExceptionHandler(new DefaultExceptionHandler(this, Child_OPDRecordList_Activity.class));
